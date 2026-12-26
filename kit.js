@@ -2,7 +2,7 @@
 export const ku = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
 export const lat = s => String(s ?? '').replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15);
-export const over100 = r => r && r.total ? Math.floor(r.score * 100 / r.total) : 0;
+export const over100 = r => r ? r.mark ?? (r.total ? Math.floor(r.score * 100 / r.total) : 0) : 0;
 
 // A field that shows every digit typed or pasted into it as a Kurdish digit.
 export function digits(props) {
@@ -22,6 +22,35 @@ export function picture(id, call) {
   })().catch(e => { delete pics[id]; throw e; });
 }
 export function photo(id, call, alt = '') { const n = el('img', { alt, className: 'own' }); picture(id, call).then(d => n.src = d, () => n.remove()); return n; }
+// Everything on the site the admin can reword, recolour or replace. An empty value means "use this default".
+export const DEF = {
+  name: 'تەحینی خۆماڵی خاکی', title1: 'پاکترین', title2: 'تەحین', slogan: 'لە دڵی سروشتەوە بۆ خوانەکەت', enter: 'دەستپێبکە',
+  wa: '07731153524', vb: '07731153524', fb: 'https://www.facebook.com/share/1ABNVXgV6f/', fbName: 'پەیجی خاکی', waOn: 'on', vbOn: 'on', fbOn: 'on',
+  tabHome: 'سەرەکی', tabQuiz: 'پێشبڕکێ', tabOrder: 'داواکردن', tabAbout: 'دەربارە', quizOn: 'on', orderOn: 'on', aboutOn: 'on', howOn: 'on', photosOn: 'on', welcomeOn: 'on',
+  openTitle: 'بەشداری بکە و بچۆ ناو تیروپشک', soonTitle: 'پێشبڕکێی نوێ بەم زووانە', soonText: 'چاوەڕێمان بە', soonBtn: 'بەم زووانە دەست پێ دەکات', endTitle: 'خولەکە کۆتایی هات', endText: 'سوپاس بۆ بەشداربووان', startBtn: 'دەستپێکردنی پێشبڕکێ',
+  goodsTitle: 'تەحینەکەمان', howTitle: 'چۆن بەشداری دەکەیت؟', how1: 'ناو و ژمارەکەت بنووسە', how1s: 'هەر ژمارەیەک لە هەر خولێکدا یەک جار', how2: 'وەڵامی پرسیارەکان بدەوە', how3: 'بچۆ ناو تیروپشکەکەوە',
+  entryTitle: 'ناو و ژمارەکەت بنووسە', entryText: 'ئەگەر لە تیروپشکدا دەرچوویت، بەم ژمارەیە پەیوەندیت پێوە دەکەین و ناوەکەت ڕادەگەیەنین. ژمارەکەت بە تەواوی بڵاو ناکرێتەوە.',
+  mcqTitle: 'پرسیارەکانی هەڵبژاردن', mcqText: 'لە هەر پرسیارێکدا یەک وەڵام ڕاستە.', tfTitle: 'پرسیارەکانی ڕاست و هەڵە', tfText: 'ڕستەکە بخوێنەوە و بڕیار بدە.',
+  winText: 'ناوت چووە تیروپشکەوە', loseText: 'سوپاس بۆ بەشداریت', keepText: 'وێنەی شاشەکە هەڵبگرە تا کۆدەکەت لەدەست نەچێت.', shareText: 'لە پێشبڕکێی تەحینی خۆماڵی خاکی نمرەی {نمرە} لە ١٠٠م هێنا. تۆش خۆت تاقی بکەرەوە:',
+  orderMsg: 'سڵاو، دەمەوێت تەحینی خاکی داوا بکەم:', aboutTitle: 'دەربارەی خاکی', wonTitle: 'براوەکان',
+  cMain: '#a86e26', cQuiz: '#8c2f27', cOrder: '#4b5b2a', cAbout: '#22645b', cBg: '#f8f1e5', imgLogo: '', imgHero: '', imgBanner: '', imgAbout: '',
+};
+export const T = (site, k) => (site && site[k]) || DEF[k];
+export const phoneOf = p => { let d = lat(p).replace(/\D/g, '').replace(/^00/, ''); return d.startsWith('0') ? '964' + d.slice(1) : d; };
+export const phoneText = p => { const d = lat(p).replace(/\D/g, ''); return ku(/^0\d{10}$/.test(d) ? `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7)}` : d); };
+// White lettering has to stay readable, so a colour that is too light is deepened.
+export function deep(hex) {
+  let c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); const lum = v => v.map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
+  for (let i = 0; i < 40 && 1.05 / (lum(c) + .05) < 4.2; i++) c = c.map(x => x * .94); return '#' + c.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
+}
+export function paintSite(site, call, root = document.documentElement) {
+  const hex = k => /^#[0-9a-f]{6}$/i.test(T(site, k)) ? T(site, k) : DEF[k], set = (n, v) => root.style.setProperty(n, v), dark = (c, p) => `color-mix(in srgb, ${c} ${p}%, #1b120b)`;
+  for (const [k, n] of [['cMain', '--cta'], ['cQuiz', '--pom'], ['cOrder', '--olive'], ['cAbout', '--pine']]) { if (!site?.[k]) { root.style.removeProperty(n); root.style.removeProperty(n + '2'); continue; } const c = deep(hex(k)); set(n, c); set(n + '2', dark(c, 80)); }
+  site?.cBg ? set('--bg', hex('cBg')) : root.style.removeProperty('--bg');
+  for (const [k, n] of [['imgHero', '--hero'], ['imgBanner', '--banner']]) { if (site?.[k]) picture(site[k], call).then(d => { set(n, `url(${d})`); root.classList.toggle('own-' + k, true); }, () => {}); else { root.style.removeProperty(n); root.classList.remove('own-' + k); } }
+  document.querySelectorAll('[data-img]').forEach(n => { const id = site?.[n.dataset.img], base = n.dataset.base ||= n.getAttribute('src'); if (n.dataset.now === (id || '')) return; n.dataset.now = id || ''; if (id) picture(id, call).then(d => n.src = d, () => {}); else n.src = base; });
+}
+
 export const tel = p => el('span', { className: 'kn' }, ku(p));
 
 export function el(tag, props = {}, ...kids) {

@@ -68,7 +68,7 @@ begin
 end $$;
 
 create or replace function khaki.status(c jsonb) returns text language sql volatile as $$
-  select case when not coalesce((c->'round'->>'opened')::boolean, true) then 'empty'
+  select case when not coalesce((c->'round'->>'opened')::boolean, true) or (c->'round'->>'startsAt')::bigint > khaki.now_ms() then 'empty'
               when (c->'round'->>'closed')::boolean or (c->'round'->>'endsAt')::bigint <= khaki.now_ms() then 'closed'
               when jsonb_array_length(c->'mcq') + jsonb_array_length(c->'tf') = 0 then 'empty' else 'open' end $$;
 create or replace function khaki.need(total int, pct numeric) returns int language sql immutable as $$ select ceil(total * pct / 100)::int $$;
@@ -81,11 +81,11 @@ begin
     select coalesce(jsonb_agg(left(btrim(x), 200) order by n), '[]') into o from jsonb_array_elements_text(khaki.arr(q, 'opts')) with ordinality t(x, n) where btrim(x) <> '';
     a := khaki.num(q, 'a', 0, 9, 0);
     if khaki.txt(q, 'q', 500) = '' or jsonb_array_length(o) not between 2 and 6 or a >= jsonb_array_length(o) then perform khaki.fail('bad_question'); end if;
-    mcq := mcq || jsonb_build_array(jsonb_build_object('id', coalesce(nullif(khaki.txt(q, 'id', 20), ''), khaki.rid(5)), 'q', khaki.txt(q, 'q', 500), 'opts', o, 'a', a));
+    mcq := mcq || jsonb_build_array(jsonb_build_object('id', coalesce(nullif(khaki.txt(q, 'id', 20), ''), khaki.rid(5)), 'q', khaki.txt(q, 'q', 500), 'opts', o, 'a', a, 'pts', khaki.num(q, 'pts', 1, 100, 10)));
   end loop;
   for q in select * from jsonb_array_elements(khaki.arr(c, 'tf')) loop
     if khaki.txt(q, 'q', 500) = '' then perform khaki.fail('bad_question'); end if;
-    tf := tf || jsonb_build_array(jsonb_build_object('id', coalesce(nullif(khaki.txt(q, 'id', 20), ''), khaki.rid(5)), 'q', khaki.txt(q, 'q', 500), 'a', coalesce(q->'a' = 'true'::jsonb, false)));
+    tf := tf || jsonb_build_array(jsonb_build_object('id', coalesce(nullif(khaki.txt(q, 'id', 20), ''), khaki.rid(5)), 'q', khaki.txt(q, 'q', 500), 'a', coalesce(q->'a' = 'true'::jsonb, false), 'pts', khaki.num(q, 'pts', 1, 100, 10)));
   end loop;
   for q in select * from jsonb_array_elements(khaki.arr(c, 'tips')) loop
     if khaki.txt(q, 'text', 1500) = '' then perform khaki.fail('bad_tip'); end if;
@@ -99,7 +99,9 @@ begin
   end loop;
   return jsonb_build_object('mcq', mcq, 'tf', tf, 'tips', tips, 'items', items, 'perQ', khaki.num(c, 'perQ', 0, 600, 0), 'passPercent', khaki.num(c, 'passPercent', 0, 100, 75),
     'prize', khaki.txt(c, 'prize', 200), 'about', khaki.txt(c, 'about', 1200), 'review', case when c->>'review' = 'end' then 'end' else 'now' end,
-    'photos', (select coalesce(jsonb_agg(x order by i), '[]') from jsonb_array_elements_text(khaki.arr(c, 'photos')) with ordinality z(x, i) where x ~ '^[0-9a-f]{20}$' and i <= 12));
+    'photos', (select coalesce(jsonb_agg(x order by i), '[]') from jsonb_array_elements_text(khaki.arr(c, 'photos')) with ordinality z(x, i) where x ~ '^[0-9a-f]{20}$' and i <= 12),
+    -- Every wording, colour, number and picture of the site, as plain text by name.
+    'site', (select coalesce(jsonb_object_agg(key, left(btrim(value), 600)), '{}') from (select key, value from jsonb_each_text(case when jsonb_typeof(c->'site') = 'object' then c->'site' else '{}'::jsonb end) where key ~ '^[A-Za-z0-9]{1,24}$' and btrim(value) <> '' order by key limit 90) z));
 end $$;
 
 create or replace function khaki.winners_of(r text) returns jsonb language sql stable set search_path = '' as
@@ -109,7 +111,7 @@ $$ select coalesce(jsonb_agg(jsonb_build_object('name', name, 'phone', phone, 'a
 
 -- One participant's paper with the right answers beside their own.
 create or replace function khaki.review(rv int, ans jsonb) returns jsonb language sql stable set search_path = '' as
-$$ select jsonb_agg(jsonb_build_object('q', q->'q', 'opts', q->'opts', 'a', q->'a', 'mine', ans->(q->>'id')) order by part, i)
+$$ select jsonb_agg(jsonb_build_object('q', q->'q', 'opts', q->'opts', 'a', q->'a', 'pts', coalesce(q->'pts', '10'), 'mine', ans->(q->>'id')) order by part, i)
    from (select 1 part, q, i from khaki.papers p, jsonb_array_elements(p.body->'mcq') with ordinality z(q, i) where p.rev = rv
          union all select 2, q, i from khaki.papers p, jsonb_array_elements(p.body->'tf') with ordinality z(q, i) where p.rev = rv) y where ans is not null $$;
 
@@ -132,7 +134,7 @@ end $$;
 create or replace function khaki.run(action text, b jsonb, token text, ip text) returns jsonb language plpgsql volatile set search_path = '' as $$
 declare
   c jsonb; r text; p text; nm text; s text; paper jsonb; e khaki.people; w khaki.people; ends bigint; closes bigint;
-  m int; t int; mt int; tt int; needed int; code text; n int; ar jsonb; x jsonb; nx jsonb; closing boolean; was boolean; names jsonb;
+  m int; t int; mt int; tt int; needed int; pe int; pt int; code text; n int; ar jsonb; x jsonb; nx jsonb; closing boolean; was boolean; names jsonb;
   abc constant text := '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 begin
   select v into c from khaki.docs where k = 'cfg'; r := c->'round'->>'id';
@@ -141,9 +143,9 @@ begin
   if action = 'state' then
     x := khaki.winners_of(r);
     if x = '[]' then x := coalesce(khaki.winners_of((select v->0->>'id' from khaki.docs where k = 'archive')), '[]'); end if;
-    return jsonb_build_object('now', khaki.now_ms(), 'status', khaki.status(c), 'round', jsonb_build_object('id', r, 'title', c->'round'->'title', 'endsAt', c->'round'->'endsAt'),
+    return jsonb_build_object('now', khaki.now_ms(), 'status', khaki.status(c), 'round', jsonb_build_object('id', r, 'title', c->'round'->'title', 'endsAt', c->'round'->'endsAt', 'startsAt', case when (c->'round'->>'opened')::boolean then c->'round'->'startsAt' end),
       'counts', jsonb_build_object('mcq', jsonb_array_length(c->'mcq'), 'tf', jsonb_array_length(c->'tf'), 'total', n, 'need', khaki.need(n, (c->>'passPercent')::numeric)),
-      'pass', c->'passPercent', 'perQ', c->'perQ', 'prize', c->'prize', 'about', c->'about', 'items', c->'items', 'photos', coalesce(c->'photos', '[]'),
+      'pass', c->'passPercent', 'perQ', c->'perQ', 'prize', c->'prize', 'about', c->'about', 'items', c->'items', 'photos', coalesce(c->'photos', '[]'), 'site', coalesce(c->'site', '{}'),
       'winners', (select coalesce(jsonb_agg(jsonb_build_object('name', y->>'name', 'phone', left(y->>'phone', 4) || '•••' || right(y->>'phone', 3))), '[]') from jsonb_array_elements(x) y where (y->>'shown')::boolean));
 
   elsif action = 'image' then
@@ -176,8 +178,10 @@ begin
       select count(*), count(*) filter (where x->(q->>'id') = q->'a') into mt, m from jsonb_array_elements(paper->'mcq') q;
       select count(*), count(*) filter (where x->(q->>'id') = q->'a') into tt, t from jsonb_array_elements(paper->'tf') q;
       needed := khaki.need(mt + tt, (paper->>'pass')::numeric);
-      if m + t >= needed then code := 'KH-'; for i in 1..5 loop code := code || substr(abc, khaki.pick(length(abc)) + 1, 1); end loop; end if;
-      e.done := jsonb_build_object('at', khaki.now_ms(), 'm', m, 'mt', mt, 't', t, 'tt', tt, 'score', m + t, 'total', mt + tt, 'ok', m + t >= needed, 'need', needed, 'pass', paper->'pass', 'code', code);
+      select sum(coalesce((q->>'pts')::int, 10)), coalesce(sum(coalesce((q->>'pts')::int, 10)) filter (where x->(q->>'id') = q->'a'), 0) into pt, pe from (select jsonb_array_elements((paper->'mcq') || (paper->'tf')) q) z;
+      was := pe * 100 >= pt * (paper->>'pass')::numeric;
+      if was then code := 'KH-'; for i in 1..5 loop code := code || substr(abc, khaki.pick(length(abc)) + 1, 1); end loop; end if;
+      e.done := jsonb_build_object('at', khaki.now_ms(), 'm', m, 'mt', mt, 't', t, 'tt', tt, 'score', m + t, 'total', mt + tt, 'ok', was, 'mark', floor(pe * 100.0 / pt), 'pts', pe, 'of', pt, 'need', needed, 'pass', paper->'pass', 'code', code);
       select coalesce(jsonb_object_agg(q->>'id', x->(q->>'id')), '{}') into e.ans from (select jsonb_array_elements((paper->'mcq') || (paper->'tf')) q) z where jsonb_typeof(x->(q->>'id')) in ('number', 'boolean');
       update khaki.people set done = e.done, ans = e.ans where round = e.round and phone = e.phone;
     end if;
@@ -214,6 +218,7 @@ begin
   when 'admin/overview' then null;
   when 'admin/save' then
     if (b->>'rev') is distinct from (c->>'rev') then perform khaki.fail('conflict'); end if;
+    if khaki.num(b->'cfg'->'round', 'startsAt', 0, 4000000000000, null) >= khaki.num(b->'cfg'->'round', 'endsAt', 0, 4000000000000, null) then perform khaki.fail('bad_times'); end if;
     nx := khaki.clean(b->'cfg'); x := b->'cfg'->'round'; closing := coalesce((x->>'closed')::boolean, false); was := (c->'round'->>'closed')::boolean;
     -- A round opens only when the admin starts it, and never goes back.
     if not coalesce((c->'round'->>'opened')::boolean, true) and coalesce((x->>'opened')::boolean, false) then
@@ -221,17 +226,26 @@ begin
       c := jsonb_set(jsonb_set(c, '{round,opened}', 'true'), '{round,startedAt}', to_jsonb(khaki.now_ms()));
     end if;
     update khaki.docs set v = nx || jsonb_build_object('rev', (c->>'rev')::int + 1, 'round', (c->'round') || jsonb_build_object(
-      'title', coalesce(nullif(khaki.txt(x, 'title', 80), ''), 'خولی نوێ'), 'endsAt', khaki.num(x, 'endsAt', 0, 4000000000000, null), 'closed', closing,
+      'title', coalesce(nullif(khaki.txt(x, 'title', 80), ''), 'خولی نوێ'), 'endsAt', khaki.num(x, 'endsAt', 0, 4000000000000, null), 'startsAt', khaki.num(x, 'startsAt', 0, 4000000000000, null), 'closed', closing,
       'closedAt', case when closing and not was then to_jsonb(khaki.now_ms()) when closing then c->'round'->'closedAt' end)) where k = 'cfg';
     -- Pictures no longer used by any product or gallery are dropped.
     delete from khaki.images g where g.at < now() - interval '1 hour' and not exists (select from khaki.docs, jsonb_array_elements(khaki.arr(v, 'items')) q where k = 'cfg' and q->>'img' = g.id)
-      and not exists (select from khaki.docs where k = 'cfg' and khaki.arr(v, 'photos') ? g.id);
+      and not exists (select from khaki.docs where k = 'cfg' and khaki.arr(v, 'photos') ? g.id)
+      and not exists (select from khaki.docs, jsonb_each_text(coalesce(v->'site', '{}')) t where k = 'cfg' and t.value = g.id);
   when 'admin/addImage' then
     if length(coalesce(b->>'data', '')) > 700000 or coalesce(b->>'data', '') !~ '^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/]+=*$' then perform khaki.fail('bad_image'); end if;
     if (select count(*) from khaki.images) >= 80 then perform khaki.fail('too_many_images'); end if;
     insert into khaki.images (id, data) values (khaki.rid(10), b->>'data') returning id into s;
     return jsonb_build_object('id', s);
   when 'admin/removePerson' then delete from khaki.people where round = r and phone = b->>'phone';
+  when 'admin/renamePerson' then
+    nm := khaki.txt(b, 'name', 60); if length(nm) < 2 then perform khaki.fail('bad_name'); end if;
+    update khaki.people set name = nm where round = r and phone = b->>'phone'; if not found then perform khaki.fail('gone'); end if;
+    update khaki.winners set body = body || jsonb_build_object('name', nm) where round = r and phone = b->>'phone';
+  when 'admin/person' then
+    select * into e from khaki.people where round = coalesce(b->>'round', r) and phone = b->>'phone'; if not found then perform khaki.fail('gone'); end if;
+    return jsonb_build_object('name', e.name, 'phone', e.phone, 'at', e.at, 'done', e.done, 'review', khaki.review(e.rev, e.ans));
+  when 'admin/clearPeople' then delete from khaki.people where round = r; delete from khaki.winners where round = r;
   when 'admin/newRound' then
     select count(*), count(*) filter (where (done->>'ok')::boolean) into m, t from khaki.people where round = r;
     ar := coalesce((select v from khaki.docs where k = 'archive'), '[]');

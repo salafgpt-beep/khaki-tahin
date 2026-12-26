@@ -13,7 +13,7 @@
 @font-face{font-family:NRT;src:url(num.woff2) format("woff2");font-weight:600 900;font-display:block;unicode-range:U+0660-0669}
 @font-face{font-family:Ku;src:url(ku.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Ku;src:url(la.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0021-009F,U+00A1-00FF,U+2000-200B,U+2012-206F}
-:root{color-scheme:light;--bg:#F8F1E5;--card:#FFFDF9;--ink:#2B1D12;--soft:#7A6756;--line:#EBDFCD;--cta:#A86E26;--cta2:#8B5A2B;--tint:#F3E6D0;--olive:#4B5B2A;--sh:0 1px 2px #6e4b1e0d,0 8px 22px #6e4b1e12;--pom:#8C2F27;--pom2:#6E211B;--olive2:#3C4A1F;--pine:#22645B;--pine2:#174B44;--kufi:Rudaw,NRT,Ku,Tahoma,sans-serif}
+:root{color-scheme:light;--bg:#F8F1E5;--card:#FFFDF9;--ink:#2B1D12;--soft:#7A6756;--line:#EBDFCD;--cta:#A86E26;--cta2:#8B5A2B;--tint:#F3E6D0;--olive:#4B5B2A;--sh:0 1px 2px #6e4b1e0d,0 8px 22px #6e4b1e12;--bad:#8C2F27;--pom:#8C2F27;--pom2:#6E211B;--cta2:#8B5A2B;--olive2:#3C4A1F;--pine:#22645B;--pine2:#174B44;--kufi:Rudaw,NRT,Ku,Tahoma,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
 body{font:400 16.5px/1.75 NRT,Ku,Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -78,11 +78,18 @@ main h2{font-size:25px;color:var(--cta)}main h3{font-size:18px;margin:30px 0 12p
 @media(hover:hover){.btn.bad:not(:disabled):hover{background:#9A2F1C!important;border-color:#9A2F1C!important;color:#fff}}
 .start{background:var(--olive2);color:#fff;padding:20px;border-radius:6px;margin:16px 0;display:grid;gap:6px}.start b{font:700 19px/1.6 var(--kufi)}.start p{color:#E5E9D3}.start .btn{margin-top:10px;background:#D29A48;border-color:#D29A48;color:var(--ink)}
 .when{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 8px}.when label{grid-column:span 2}.when label:nth-child(n+4){grid-column:span 3}.when small{display:block;color:var(--soft);font-size:13.5px}.when select{width:100%;min-height:50px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.sumup div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.two{display:grid;gap:16px}.sumup div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
 .prod{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #D9C9AE;align-items:center}.prod b{display:block;font:700 18px/1.6 var(--kufi)}.prod small{color:var(--soft);display:block}.prod strong{display:block;color:var(--olive);font-size:18px}.prod .acts{display:flex;margin-inline-start:-12px}
 .pic{height:138px;border-radius:6px;overflow:hidden;background:linear-gradient(#F3F4E2,#CFD8AE);display:grid;place-items:center}.pic img{height:120px;width:auto}.pic img.own{width:100%;height:100%;object-fit:cover}.pic.big{height:230px;margin-bottom:10px}.pic.big:has(.own){height:auto;aspect-ratio:1}.pic.big img{height:206px}.pic.big img.own{height:100%}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.gal div{position:relative}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--tint)}.gal .ib{position:absolute;bottom:6px;left:6px;background:#FFFEFB}
 .up{position:relative;cursor:pointer}.file{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.up:has(:focus-visible){outline:2px solid var(--cta);outline-offset:3px}
+.marks{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;padding:4px 0 14px}.marks b{font:700 18px/1.6 var(--kufi);color:var(--olive)}.marks p{color:var(--soft);font-size:15px}
+.pt{margin-inline-end:auto;align-self:center;font-weight:700;color:var(--cta2);padding-inline-start:42px}
+.tap{cursor:pointer;flex:1}.ans{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}.ans span{display:block}.ans .g{color:var(--olive)}.ans s{color:var(--bad);margin-inline-end:10px}
+.groups{margin-top:14px}.groups details{border-bottom:1px solid #D9C9AE}.groups summary{font:700 18px/1.6 var(--kufi);padding:17px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.groups summary::-webkit-details-marker{display:none}.groups summary::after{content:"+";font:400 26px/1 NRT,sans-serif;color:var(--cta)}.groups details[open] summary::after{content:"−"}
+.groups .in{display:grid;gap:18px;padding:4px 0 24px}.col{display:flex;align-items:center;gap:14px;font-weight:600}.col input{width:64px;height:46px;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--card)}
+.one{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}.one .pic{height:120px}.one b{display:block;margin-bottom:8px}
+.stick{position:sticky;bottom:82px;padding:12px 0;background:var(--bg);z-index:3}
 .none{padding:34px 20px;color:var(--soft);text-align:center;background:var(--card);border:1px dashed #D9C6A8;border-radius:18px}
 .set{display:grid;gap:20px;margin-top:18px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
 .note{color:var(--soft);margin-top:4px;font-size:15px}
@@ -112,7 +119,7 @@ fieldset{border:0;padding:0;min-width:0;margin:0}legend{font-weight:600;margin-b
 </style>
 <div id="gate"></div>
 <div id="app" hidden>
-<header class="head"><img src="logo.webp" alt=""><div><b>بەڕێوەبردنی خاکی</b><span id="st"></span></div></header>
+<header class="head"><img src="logo.webp" data-img="imgLogo" alt=""><div><b>بەڕێوەبردنی خاکی</b><span id="st"></span></div></header>
 <main id="view"></main>
 <nav class="tabbar" id="nav" aria-label="بەشەکان"></nav>
 </div>
@@ -120,7 +127,7 @@ fieldset{border:0;padding:0;min-width:0;margin:0}legend{font-weight:600;margin-b
 <div id="toast" role="status" hidden></div>
 
 <style>
-#draw{position:fixed;inset:0;z-index:20;color:var(--ink);background:#EFDDBE url(hero.webp) 52% 0/auto 116%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden auto;padding:max(18px,2.4svh) 20px calc(18px + env(safe-area-inset-bottom))}
+#draw{position:fixed;inset:0;z-index:20;color:var(--ink);background:#EFDDBE var(--hero,url(hero.webp)) 52% 0/auto 116%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden auto;padding:max(18px,2.4svh) 20px calc(18px + env(safe-area-inset-bottom))}
 #draw>img{width:clamp(58px,8.4svh,84px);height:auto;flex:none}
 #draw h2{font:600 17px/1.7 var(--kufi);margin-top:4px;color:var(--cta2)}
 .reel{position:relative;width:min(560px,100%);height:clamp(168px,24svh,260px);flex:none;overflow:hidden;display:grid;place-content:center;-webkit-mask:linear-gradient(#0000,#000 30%,#000 70%,#0000);mask:linear-gradient(#0000,#000 30%,#000 70%,#0000)}
@@ -134,21 +141,21 @@ fieldset{border:0;padding:0;min-width:0;margin:0}legend{font-weight:600;margin-b
 @keyframes in{from{opacity:0}}
 .count{display:grid}.count b{color:var(--pom);font:700 clamp(76px,23vw,130px)/1.35 var(--kufi);letter-spacing:-.05em}.count span{font-weight:600;font-size:17px;color:#5B4532}
 .foot{margin-top:auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;width:min(460px,100%)}
-@media(min-aspect-ratio:11/20){#draw{background-size:cover;background-position:center 60%}}@media(min-aspect-ratio:3/4){#draw{background-image:url(wide.webp);background-position:center 70%}}
+@media(min-aspect-ratio:11/20){#draw{background-size:cover;background-position:center 60%}}@media(min-aspect-ratio:3/4){#draw{background-image:var(--hero,url(wide.webp));background-position:center 70%}}
 </style>
 <div id="draw" hidden role="dialog" aria-modal="true" aria-label="تیروپشک"></div>
 
 <script type="module">
 import { call } from './api.js';
-import { ku, el, store, icon, money, digits, tel, lat, over100, photo } from './kit.js';
+import { ku, el, store, icon, money, digits, tel, lat, over100, photo, DEF, T, paintSite } from './kit.js';
 const $ = i => document.getElementById(i), TK = 'khaki-admin-token';
 let token = store.get(TK), D = null, skew = 0, view = 'q', tab = 'mcq', find = '', only = 'ok';
 const MSG = {
   no_store: 'ماڵپەڕەکە هێشتا نەبەستراوەتەوە. فایلی config.js پڕ بکەوە.', no_sql: 'فایلی supabase.sql هێشتا لە Supabase جێبەجێ نەکراوە.', bad_key: 'کلیلی Supabase لە config.js هەڵەیە.', secret_key: 'ئەم کلیلە نهێنییە و نابێت لە ماڵپەڕدا بێت. لە Supabase بیگۆڕە و کلیلی publishable دابنێ.',
-  offline: 'هێڵی ئینتەرنێت نییە.', wrong_password: 'ژمارەکە یان پاسۆردەکە هەڵەیە.', bad_phone: 'ژمارەکە تەواو نییە. وەک ئەمە بینووسە: ٠٧٧٠١٢٣٤٥٦٧', bad_image: 'ئەم وێنەیە نەخوێندرایەوە. وێنەیەکی JPG یان PNG هەڵبژێرە.', too_many_images: 'وێنەکان زۆر بوون. هەندێکیان بسڕەوە.', past: 'کاتی کۆتایی دەبێت لە داهاتوودا بێت.', no_questions: 'سەرەتا لانیکەم یەک پرسیار زیاد بکە.', wrong_code: 'کۆدی دامەزراندن هەڵەیە.', weak_password: 'پاسۆردەکە لانیکەم ٦ پیت یان ژمارە بێت.',
+  offline: 'هێڵی ئینتەرنێت نییە.', wrong_password: 'ژمارەکە یان پاسۆردەکە هەڵەیە.', bad_phone: 'ژمارەکە تەواو نییە. وەک ئەمە بینووسە: ٠٧٧٠١٢٣٤٥٦٧', bad_image: 'ئەم وێنەیە نەخوێندرایەوە. وێنەیەکی JPG یان PNG هەڵبژێرە.', too_many_images: 'وێنەکان زۆر بوون. هەندێکیان بسڕەوە.', past: 'کاتی کۆتایی دەبێت لە داهاتوودا بێت.', too_many_q: 'پرسیارەکان لە ١٠٠ زیاترن، بۆیە بە یەکسانی دابەش نابن.', bad_times: 'کاتی کردنەوە دەبێت پێش کاتی داخستن بێت.', no_questions: 'سەرەتا لانیکەم یەک پرسیار زیاد بکە.', wrong_code: 'کۆدی دامەزراندن هەڵەیە.', weak_password: 'پاسۆردەکە لانیکەم ٦ پیت یان ژمارە بێت.',
   already_setup: 'پاسۆرد پێشتر دانراوە. پەڕەکە نوێ بکەوە و بچۆ ژوورەوە.', slow_down: 'هەوڵەکان زۆر بوون. ١٠ خولەک چاوەڕێ بکە.',
   conflict: 'لە شوێنێکی ترەوە گۆڕانکاری کراوە. نوێترین زانیاری هێنرایەوە، دووبارە هەوڵ بدەوە.',
-  bad_question: 'پرسیارەکە تەواو نییە. دەقی پرسیار و لانیکەم دوو وەڵام بنووسە.', bad_item: 'ناوی بەرهەمەکە بنووسە.', bad_tip: 'دەقی ئامۆژگارییەکە بنووسە.',
+  bad_question: 'پرسیارەکە تەواو نییە. دەقی پرسیار و لانیکەم دوو وەڵام بنووسە.', bad_name: 'ناوەکە بنووسە.', bad_item: 'ناوی بەرهەمەکە بنووسە.', bad_tip: 'دەقی ئامۆژگارییەکە بنووسە.',
   no_pool: 'هیچ ناوێک بۆ تیروپشک نەماوە.', gone: 'ئەم تۆمارە نەماوە.',
 };
 const msg = e => MSG[e.code] || 'سێرڤەرەکە وەڵامی نەدایەوە. دووبارە هەوڵ بدەوە.';
@@ -157,7 +164,7 @@ const api = async (a, b = {}) => {
   try { return await call('admin/' + a, b, token); }
   catch (e) { if (e.code === 'unauthorized') { token = null; store.set(TK, null); $('draw').hidden = true; if ($('dlg').open) $('dlg').close(); gate(); } throw e; }
 };
-const take = d => { D = d; skew = d.now - Date.now(); paint(); };
+const take = d => { D = d; skew = d.now - Date.now(); paint(); paintSite(d.cfg.site, call); };
 const when = t => t ? ku(new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })).replace(',', '،') : '';
 
 const eye = (...fs) => el('label', { className: 'chk' }, el('input', { type: 'checkbox', onchange: e => fs.forEach(f => f.type = e.target.checked ? 'text' : 'password') }), 'پاسۆردەکە پیشان بدە');
@@ -206,6 +213,16 @@ const field = (label, input, hint) => el('label', { className: 'field' }, el('sp
 /* Questions */
 const ib = (i, label, onclick, disabled, bad) => el('button', { type: 'button', className: 'ib' + (bad ? ' bad' : ''), 'aria-label': label, title: label, onclick, disabled: !!disabled }, icon(i, 20));
 const newId = () => Math.random().toString(36).slice(2, 12);
+let lastPts = null;
+const points = q => digits({ value: q?.pts ?? lastPts ?? 10, maxLength: 3, required: true });
+const ptsOf = f => lastPts = Math.min(100, Math.max(1, +lat(f.value).replace(/\D/g, '') || 10));
+const allQ = c => [...c.mcq, ...c.tf], sumPts = c => allQ(c).reduce((s, q) => s + (q.pts ?? 10), 0);
+// Shares 100 marks out evenly; any left over go one each to the first questions.
+const evenOut = () => save(c => { const l = allQ(c), n = l.length; if (n > 100) throw { code: 'too_many_q' }; l.forEach((q, i) => q.pts = Math.floor(100 / n) + (i < 100 % n ? 1 : 0)); });
+function marks() {
+  const n = allQ(D.cfg).length, s = sumPts(D.cfg); if (!n || tab === 'tips') return null;
+  return el('div', { className: 'marks' }, el('b', {}, `کۆی نمرەکان: ${ku(s)}`), el('p', {}, s === 100 ? 'ڕێک ١٠٠ـە.' : 'نمرەی کۆتایی خۆی دەکرێتە لەسەر ١٠٠.'), s !== 100 && el('button', { className: 'lk', onclick: () => evenOut().catch(e => toast(msg(e))) }, '١٠٠ نمرە بە یەکسانی دابەش بکە'));
+}
 function editMcq(q) {
   const text = el('textarea', { rows: 3, value: q?.q || '', required: true }), box = el('div');
   const add = (v = '', on = false) => {
@@ -215,22 +232,24 @@ function editMcq(q) {
     box.append(r);
   };
   (q?.opts || ['', '', '', '']).forEach((o, i) => add(o, i === (q?.a ?? 0)));
+  const pts = points(q);
   dialog(q ? 'دەستکاریی پرسیار' : 'پرسیارێکی هەڵبژاردن زیاد بکە', el('div', { style: 'display:grid;gap:18px' }, field('پرسیار', text),
-    el('fieldset', {}, el('legend', {}, 'وەڵامەکان (بازنەی وەڵامە ڕاستەکە دیاری بکە)'), box, el('button', { type: 'button', className: 'lk', onclick: () => add() }, 'وەڵامێکی تر زیاد بکە'))),
+    el('fieldset', {}, el('legend', {}, 'وەڵامەکان (بازنەی وەڵامە ڕاستەکە دیاری بکە)'), box, el('button', { type: 'button', className: 'lk', onclick: () => add() }, 'وەڵامێکی تر زیاد بکە')), field('نمرەی ئەم پرسیارە', pts)),
   'پاشەکەوت بکە', () => {
     const rows = [...box.children].map(r => ({ on: r.children[0].checked, v: r.children[1].value.trim() })).filter(r => r.v), a = rows.findIndex(r => r.on);
     if (a < 0 || rows.length < 2 || !text.value.trim()) throw { code: 'bad_question' };
-    const n = { id: q?.id || newId(), q: text.value, opts: rows.map(r => r.v), a };
+    const n = { id: q?.id || newId(), q: text.value, opts: rows.map(r => r.v), a, pts: ptsOf(pts) };
     return save(c => { const i = c.mcq.findIndex(x => x.id === n.id); i < 0 ? c.mcq.push(n) : c.mcq[i] = n; });
   });
 }
 function editTf(q) {
   const text = el('textarea', { rows: 3, value: q?.q || '', required: true });
   const yes = el('input', { type: 'radio', name: 'tf', checked: q ? q.a : true }), no = el('input', { type: 'radio', name: 'tf', checked: q ? !q.a : false });
+  const pts = points(q);
   dialog(q ? 'دەستکاریی ڕستە' : 'ڕستەیەکی ڕاست و هەڵە زیاد بکە', el('div', { style: 'display:grid;gap:18px' }, field('ڕستە', text),
-    el('fieldset', {}, el('legend', {}, 'وەڵامی دروست'), el('div', { className: 'pick' }, el('label', {}, yes, 'ڕاست'), el('label', {}, no, 'هەڵە')))),
+    el('fieldset', {}, el('legend', {}, 'وەڵامی دروست'), el('div', { className: 'pick' }, el('label', {}, yes, 'ڕاست'), el('label', {}, no, 'هەڵە'))), field('نمرەی ئەم پرسیارە', pts)),
   'پاشەکەوت بکە', () => {
-    const n = { id: q?.id || newId(), q: text.value, a: yes.checked };
+    const n = { id: q?.id || newId(), q: text.value, a: yes.checked, pts: ptsOf(pts) };
     return save(c => { const i = c.tf.findIndex(x => x.id === n.id); i < 0 ? c.tf.push(n) : c.tf[i] = n; });
   });
 }
@@ -253,9 +272,10 @@ function questions() {
   const list = D.cfg[tab], [, edit, addL, none] = T[tab];
   return [el('h2', {}, 'پرسیارەکان'), startBox(),
     el('div', { className: 'tabs', role: 'tablist' }, ...Object.entries(T).map(([k, v]) => el('button', { role: 'tab', 'aria-selected': String(k === tab), onclick: () => { tab = k; paint(); } }, `${v[0]} ${ku(D.cfg[k].length)}`))),
+    marks(),
     ...(list.length ? list.map((q, i) => el('div', { className: 'row' }, el('i', {}, ku(i + 1)), el('div', { className: 'q' }, ku(tab === 'tips' ? q.title || 'ئامۆژگاری' : q.q)),
       el('div', { className: 'd' }, tab === 'mcq' ? q.opts.flatMap((o, j) => [j ? '، ' : '', j === q.a ? el('b', {}, ku(o) + ' ✓') : ku(o)]) : tab === 'tf' ? el('b', {}, q.a ? 'ڕاست' : 'هەڵە') : [el('b', {}, placeName(q.place)), el('br'), ku(q.text)]),
-      el('div', { className: 'acts' },
+      el('div', { className: 'acts' }, tab !== 'tips' && el('span', { className: 'pt' }, `${ku(q.pts ?? 10)} نمرە`),
         tab !== 'tips' && ib('arrow-up', 'بۆ سەرەوە', move(tab, i, -1), !i), tab !== 'tips' && ib('arrow-down', 'بۆ خوارەوە', move(tab, i, 1), i === list.length - 1),
         ib('pencil', 'دەستکاری', () => edit(q)),
         ib('trash-2', 'سڕینەوە', () => ask('ئەمە بسڕدرێتەوە؟', tab === 'tips' ? q.title || q.text : q.q, 'بیسڕەوە', () => save(c => { c[tab] = c[tab].filter(x => x.id !== q.id); })), false, true)))) : [el('p', { className: 'none' }, none)]),
@@ -264,16 +284,20 @@ function questions() {
 }
 
 /* Date and time, in Kurdish digits whatever the phone's language is */
-function endField(ms, always) {
-  const d = new Date(ms || Date.now() + skew + 7 * 864e5), y0 = Math.min(d.getFullYear(), new Date().getFullYear());
+function whenField(ms, always, label, hint, ahead = 7) {
+  const d = new Date(ms || Date.now() + skew + ahead * 864e5), y0 = Math.min(d.getFullYear(), new Date().getFullYear());
   const pick = (label, from, to, val, by = 1) => { const s = el('select', { 'aria-label': label }); for (let i = from; i <= to; i += by) s.append(el('option', { value: i, selected: i === val }, ku(String(i).padStart(2, '0')))); if (by > 1 && val % by) s.append(el('option', { value: val, selected: true }, ku(String(val).padStart(2, '0')))); return el('label', {}, el('small', {}, label), s); };
   const w = [pick('ڕۆژ', 1, 31, d.getDate()), pick('مانگ', 1, 12, d.getMonth() + 1), pick('ساڵ', y0, y0 + 3, d.getFullYear()), pick('کاتژمێر', 0, 23, d.getHours()), pick('خولەک', 0, 59, ms ? d.getMinutes() : 0, 5)];
   const v = i => +w[i].querySelector('select').value, on = el('input', { type: 'checkbox', checked: always || !!ms }), grid = el('div', { className: 'when' }, ...w);
   grid.hidden = !on.checked; on.addEventListener('change', () => grid.hidden = !on.checked);
-  return { node: el('div', {}, always === 'only' ? null : el('label', { className: 'chk' }, on, 'کاتی کۆتایی دابنێ'), grid, el('small', { className: 'note' }, 'ئەگەر دایننەنێیت، تەنها بە دەستی خۆت دادەخرێت.')),
+  return { node: el('div', {}, el('label', { className: 'chk' }, on, label), grid, el('small', { className: 'note' }, hint)),
     get() { if (!on.checked) return null; const last = new Date(v(2), v(1), 0).getDate(); return new Date(v(2), v(1) - 1, Math.min(v(0), last), v(3), v(4)).getTime(); } };
 }
 
+const startField = (ms, always) => whenField(ms, always, 'بەروار و کاتی کردنەوە دابنێ', 'لەو کاتەدا خۆی دەکرێتەوە. ئەگەر دایننەنێیت، هەر کە دەستی پێ دەکەیت دەکرێتەوە.', 1);
+const endField = (ms, always) => whenField(ms, always, 'بەروار و کاتی داخستن دابنێ', 'لەو کاتەدا خۆی دادەخرێت. ئەگەر دایننەنێیت، تەنها بە دەستی خۆت دادەخرێت.');
+const later = () => D.cfg.round.opened !== false && D.cfg.round.startsAt > Date.now() + skew;
+const checkTimes = (a, z) => { if (z && z <= Date.now() + skew) throw { code: 'past' }; if (a && z && a >= z) throw { code: 'bad_times' }; };
 /* Starting: nobody can take part until this is pressed */
 function startBox() {
   if (D.cfg.round.opened !== false) return null;
@@ -282,39 +306,70 @@ function startBox() {
     el('button', { className: 'btn', disabled: !n, onclick: begin }, 'پێشبڕکێکە دەست پێ بکە'));
 }
 function begin() {
-  const c = D.cfg, now = Date.now() + skew, e = endField(c.round.endsAt > now ? c.round.endsAt : null, true);
+  const c = D.cfg, now = Date.now() + skew, e = endField(c.round.endsAt > now ? c.round.endsAt : null, true), s0 = startField(c.round.startsAt > now ? c.round.startsAt : null);
   const line = (k, v) => el('div', {}, el('span', {}, k), el('b', {}, v));
-  dialog('دەست پێ بکەین؟', el('div', { style: 'display:grid;gap:16px' }, el('div', { className: 'sumup' }, line('هەڵبژاردن', ku(c.mcq.length) + ' پرسیار'), line('ڕاست و هەڵە', ku(c.tf.length) + ' پرسیار'), line('ئامۆژگاری', ku(c.tips.length)), line('نمرەی دەرچوون', ku(c.passPercent) + ' لە ١٠٠'), line('کاتی هەر پرسیارێک', c.perQ ? ku(c.perQ) + ' چرکە' : 'بێ سنوور')), e.node),
-    'بەڵێ، دەست پێ بکە', async () => { const t = e.get(); if (t && t <= Date.now() + skew) throw { code: 'past' }; await save(x => { x.round.opened = true; x.round.closed = false; x.round.endsAt = t; }); toast('پێشبڕکێکە دەستی پێ کرد'); });
+  dialog('دەست پێ بکەین؟', el('div', { style: 'display:grid;gap:16px' }, el('div', { className: 'sumup' }, line('هەڵبژاردن', ku(c.mcq.length) + ' پرسیار'), line('ڕاست و هەڵە', ku(c.tf.length) + ' پرسیار'), line('ئامۆژگاری', ku(c.tips.length)), line('کۆی نمرەکان', ku(sumPts(c))), line('نمرەی دەرچوون', ku(c.passPercent) + ' لە ١٠٠'), line('کاتی هەر پرسیارێک', c.perQ ? ku(c.perQ) + ' چرکە' : 'بێ سنوور')), s0.node, e.node),
+    'بەڵێ، دەست پێ بکە', async () => { const t = e.get(), f = s0.get(); checkTimes(f, t); await save(x => { x.round.opened = true; x.round.closed = false; x.round.endsAt = t; x.round.startsAt = f; }); toast(later() ? 'کاتی کردنەوە دانرا' : 'پێشبڕکێکە دەستی پێ کرد'); });
 }
 
 /* Time and settings */
+let sub = 'round';
+const GROUPS = [
+  ['ناو و دروشم', [['name', 'ناوی براند'], ['title1', 'سەردێڕی یەکەم، وشەی یەکەم'], ['title2', 'سەردێڕی یەکەم، وشەی دووەم'], ['slogan', 'دروشم'], ['enter', 'دوگمەی پەڕەی پێشوازی']]],
+  ['پەیوەندی', [['wa', 'ژمارەی وەتسئەپ', 'num'], ['waOn', 'وەتسئەپ پیشان بدە', 'on'], ['vb', 'ژمارەی ڤایبەر', 'num'], ['vbOn', 'ڤایبەر پیشان بدە', 'on'], ['fb', 'لینکی فەیسبووک', 'url'], ['fbName', 'ناوی پەیجەکە'], ['fbOn', 'فەیسبووک پیشان بدە', 'on']]],
+  ['لۆگۆ و وێنەکان', [['imgLogo', 'لۆگۆ', 'img', 500, 'logo.webp'], ['imgHero', 'وێنەی پەڕەی پێشوازی', 'img', 1400, 'hero.webp'], ['imgBanner', 'وێنەی کارتی پێشبڕکێ', 'img', 1100, 'banner.webp'], ['imgAbout', 'وێنەی پەڕەی دەربارە', 'img', 1000, 'field.webp']]],
+  ['ڕەنگەکان', [['cMain', 'ڕەنگی سەرەکی', 'color'], ['cQuiz', 'ڕەنگی پێشبڕکێ', 'color'], ['cOrder', 'ڕەنگی داواکردن', 'color'], ['cAbout', 'ڕەنگی دەربارە', 'color'], ['cBg', 'پاشبنەما', 'color']]],
+  ['بەشەکان: پیشاندان و ناوەکانیان', [['welcomeOn', 'پەڕەی پێشوازی', 'on'], ['quizOn', 'بەشی پێشبڕکێ', 'on'], ['orderOn', 'بەشی داواکردن', 'on'], ['aboutOn', 'بەشی دەربارە', 'on'], ['howOn', '«چۆن بەشداری دەکەیت؟»', 'on'], ['photosOn', 'وێنەکانی پەڕەی سەرەکی', 'on'], ['tabHome', 'ناوی بەشی یەکەم'], ['tabQuiz', 'ناوی بەشی پێشبڕکێ'], ['tabOrder', 'ناوی بەشی داواکردن'], ['tabAbout', 'ناوی بەشی دەربارە']]],
+  ['دەقەکانی پەڕەی سەرەکی', [['openTitle', 'کاتێک پێشبڕکێکە کراوەیە'], ['startBtn', 'دوگمەی دەستپێکردن'], ['soonTitle', 'پێش دەستپێکردن'], ['soonText', 'پێش دەستپێکردن، دێڕی دووەم'], ['soonBtn', 'پێش دەستپێکردن، دوگمە'], ['endTitle', 'دوای کۆتاییهاتن'], ['endText', 'دوای کۆتاییهاتن، دێڕی دووەم'], ['goodsTitle', 'سەردێڕی بەرهەمەکان'], ['howTitle', 'سەردێڕی هەنگاوەکان'], ['how1', 'هەنگاوی ١'], ['how1s', 'هەنگاوی ١، ڕوونکردنەوە'], ['how2', 'هەنگاوی ٢'], ['how3', 'هەنگاوی ٣'], ['wonTitle', 'سەردێڕی براوەکان']]],
+  ['دەقەکانی پێشبڕکێ', [['entryTitle', 'پەڕەی ناونووسین'], ['entryText', 'پەڕەی ناونووسین، ڕوونکردنەوە', 'long'], ['mcqTitle', 'ناوی بەشی هەڵبژاردن'], ['mcqText', 'ڕوونکردنەوەی بەشی هەڵبژاردن'], ['tfTitle', 'ناوی بەشی ڕاست و هەڵە'], ['tfText', 'ڕوونکردنەوەی بەشی ڕاست و هەڵە'], ['winText', 'بۆ کەسێک کە دەرچووە'], ['loseText', 'بۆ کەسێک کە دەرنەچووە'], ['keepText', 'ئاگاداری لە ژێر کۆدەکە'], ['shareText', 'نامەی هاوبەشیکردن. {نمرە} دەبێتە نمرەکە', 'long']]],
+  ['داواکردن و دەربارە', [['orderMsg', 'سەرەتای نامەی داواکاری'], ['aboutTitle', 'سەردێڕی دەربارە'], ['about', 'ناساندنی تەحینەکە', 'about']]],
+];
+const openG = new Set();
+function siteForm() {
+  const site = D.cfg.site || {}, get = {};
+  const one = ([k, label, kind, size, base]) => {
+    if (kind === 'on') { const i = el('input', { type: 'checkbox', checked: T(site, k) === 'on' }); get[k] = () => i.checked ? 'on' : 'off'; return el('label', { className: 'chk' }, i, label); }
+    if (kind === 'color') { const i = el('input', { type: 'color', value: T(site, k), oninput: () => dirty = true }); get[k] = () => i.value.toLowerCase(); return el('label', { className: 'col' }, i, el('span', {}, label)); }
+    if (kind === 'img') return el('div', { className: 'one' }, el('div', { className: 'pic' }, site[k] ? photo(site[k], call) : el('img', { src: base, alt: '', className: 'own' })), el('div', {}, el('b', {}, label),
+      chooser('بیگۆڕە', false, async ([f]) => { toast('وێنەکە بار دەکرێت…'); busy = true; try { const { id } = await api('addImage', { data: await shrink(f, size) }); await save(c => { c.site = { ...c.site, [k]: id }; }); } catch (e) { toast(msg(e)); } finally { busy = false; } }),
+      site[k] && el('button', { type: 'button', className: 'lk bad', onclick: () => save(c => { c.site = { ...c.site }; delete c.site[k]; }).catch(e => toast(msg(e))) }, 'وەک سەرەتا')));
+    const v = kind === 'about' ? D.cfg.about : T(site, k), i = kind === 'num' ? digits({ value: v, inputMode: 'tel' }) : kind === 'long' || kind === 'about' ? el('textarea', { rows: kind === 'about' ? 6 : 3, value: v }) : el('input', { type: kind === 'url' ? 'url' : 'text', dir: kind === 'url' ? 'ltr' : null, value: v, maxLength: 300 });
+    get[k] = () => kind === 'num' ? lat(i.value).replace(/\D/g, '') : i.value.trim(); return field(label, i);
+  };
+  return [el('p', { className: 'note' }, 'هەر شتێک لێرە بیگۆڕیت، لە نزیکەی نیو خولەکدا لای خەڵک دەگۆڕێت. ئەگەر خانەیەک بەتاڵ بکەیت، دەقە سەرەتاییەکە دەگەڕێتەوە.'),
+    el('form', { className: 'groups', oninput: () => dirty = true, onsubmit: ev => { ev.preventDefault(); save(c => { const s = { ...c.site }; for (const k in get) { const v = get[k](); if (k === 'about') { c.about = v; continue; } if (!v || v === DEF[k]) delete s[k]; else s[k] = v; } c.site = s; }).catch(e => toast(msg(e))); } },
+      ...GROUPS.map(([g, fs]) => el('details', { open: openG.has(g), ontoggle: e => e.target.open ? openG.add(g) : openG.delete(g) }, el('summary', {}, g), el('div', { className: 'in' }, ...fs.map(one)))),
+      el('div', { className: 'stick' }, el('button', { className: 'btn' }, 'پاشەکەوت بکە'))),
+    el('button', { className: 'lk bad', onclick: () => ask('هەموو دەق و ڕەنگ و وێنەکان بگەڕێنەوە سەرەتا؟', 'پرسیار، بەرهەم و بەشداربووان دەستیان لێ نادرێت.', 'بیگەڕێنەوە', () => save(c => { c.site = {}; })) }, 'هەموو دیزاین و دەقەکان وەک سەرەتا لێ بکەوە')];
+}
 let dirty = false;
 function settings() {
   const c = D.cfg, o = D.status === 'open', n = c.mcq.length + c.tf.length;
-  const f = { title: el('input', { type: 'text', value: c.round.title, maxLength: 80 }), end: endField(c.round.endsAt),
+  const f = { title: el('input', { type: 'text', value: c.round.title, maxLength: 80 }), start: startField(c.round.startsAt), end: endField(c.round.endsAt),
     per: digits({ value: c.perQ || 20, maxLength: 3 }), on: el('input', { type: 'checkbox', checked: c.perQ > 0 }),
-    pass: digits({ value: c.passPercent, maxLength: 3 }), prize: el('input', { type: 'text', value: c.prize }), about: el('textarea', { rows: 5, value: c.about }),
-    rev: el('select', {}, el('option', { value: 'now', selected: c.review !== 'end' }, 'ڕاستەوخۆ دوای تەواوکردن'), el('option', { value: 'end', selected: c.review === 'end' }, 'دوای داخستنی خولەکە')) };
+    pass: digits({ value: c.passPercent, maxLength: 3 }), prize: el('input', { type: 'text', value: c.prize }),     rev: el('select', {}, el('option', { value: 'now', selected: c.review !== 'end' }, 'ڕاستەوخۆ دوای تەواوکردن'), el('option', { value: 'end', selected: c.review === 'end' }, 'دوای داخستنی خولەکە')) };
   const per = field('چرکە بۆ هەر پرسیارێک', f.per); per.hidden = !f.on.checked; f.on.addEventListener('change', () => per.hidden = !f.on.checked);
   const hint = el('small'); const say = () => hint.textContent = n ? `واتە لانیکەم ${ku(Math.ceil(n * (+lat(f.pass.value) || 0) / 100))} وەڵامی ڕاست لە ${ku(n)}.` : ''; say(); f.pass.addEventListener('input', say);
   const pf = field('نمرەی دەرچوون بۆ تیروپشک، لە ١٠٠', f.pass); pf.append(hint);
-  const waiting = c.round.opened === false;
-  return [el('h2', {}, 'کات و ڕێکخستن'), startBox(),
-    !waiting && el('p', { className: 'note' }, o ? 'پێشبڕکێکە ئێستا کراوەیە و خەڵک دەتوانن بەشداری بکەن.' : D.status === 'empty' ? 'هیچ پرسیارێک نییە، بۆیە پێشبڕکێکە لای خەڵک داخراوە.' : 'پێشبڕکێکە ئێستا داخراوە.'),
-    !waiting && el('div', { className: 'acts2' }, o ? el('button', { className: 'btn bad', onclick: () => ask('پێشبڕکێکە ئێستا دابخرێت؟', 'کەس ناتوانێت لە پرسیارەکاندا بەردەوام بێت تا دووبارە نەیکەیتەوە.', 'دایبخە', () => save(c => { c.round.closed = true; })) }, 'ئێستا پێشبڕکێکە دابخە')
+  const waiting = c.round.opened === false, S3 = { round: 'خول و کات', site: 'ماڵپەڕ', acct: 'هەژمار' };
+  const head = [el('h2', {}, 'ڕێکخستن'), el('div', { className: 'tabs s3', role: 'tablist' }, ...Object.entries(S3).map(([k, v]) => el('button', { role: 'tab', 'aria-selected': String(k === sub), onclick: () => { sub = k; dirty = false; paint(); } }, v)))];
+  if (sub === 'site') return [...head, ...siteForm()];
+  if (sub === 'acct') return [...head, el('p', { className: 'note' }, 'بە ژمارەی مۆبایل و پاسۆرد دەچیتە ژوورەوە.'), el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: password }, 'پاسۆرد یان ژمارە بگۆڕە'), el('button', { className: 'btn line', onclick: () => { token = null; store.set(TK, null); gate(); } }, 'چوونەدەرەوە'))];
+  return [...head, startBox(),
+    !waiting && el('p', { className: 'note' }, later() ? `پێشبڕکێکە ئامادەیە و لە ${when(c.round.startsAt)} خۆی دەکرێتەوە.` : o ? 'پێشبڕکێکە ئێستا کراوەیە و خەڵک دەتوانن بەشداری بکەن.' : D.status === 'empty' ? 'هیچ پرسیارێک نییە، بۆیە پێشبڕکێکە لای خەڵک داخراوە.' : 'پێشبڕکێکە ئێستا داخراوە.'),
+    !waiting && later() ? el('div', { className: 'acts2' }, el('button', { className: 'btn', onclick: () => save(x => { x.round.startsAt = null; x.round.closed = false; }).catch(e => toast(msg(e))) }, 'چاوەڕێ مەکە، ئێستا بیکەوە')) : null,
+    !waiting && !later() && el('div', { className: 'acts2' }, o ? el('button', { className: 'btn bad', onclick: () => ask('پێشبڕکێکە ئێستا دابخرێت؟', 'کەس ناتوانێت لە پرسیارەکاندا بەردەوام بێت تا دووبارە نەیکەیتەوە.', 'دایبخە', () => save(c => { c.round.closed = true; })) }, 'ئێستا پێشبڕکێکە دابخە')
       : D.status === 'closed' && el('button', { className: 'btn', onclick: () => c.round.endsAt && c.round.endsAt <= Date.now() + skew ? toast('سەرەتا کاتێکی کۆتایی نوێ دابنێ و پاشەکەوتی بکە') : save(c => { c.round.closed = false; }).catch(e => toast(msg(e))) }, 'پێشبڕکێکە بکەوە')),
     el('form', { className: 'set', oninput: () => dirty = true, onsubmit: ev => { ev.preventDefault(); save(c => {
-      c.round.title = f.title.value; const t = f.end.get(); if (t && t > Date.now() + skew && c.round.endsAt <= Date.now() + skew) c.round.closed = false; c.round.endsAt = t;
-      c.perQ = f.on.checked ? +lat(f.per.value) : 0; c.passPercent = +lat(f.pass.value); c.review = f.rev.value; c.prize = f.prize.value; c.about = f.about.value;
+      c.round.title = f.title.value; const t = f.end.get(), st = f.start.get(); if (st && t && st >= t) throw { code: 'bad_times' }; c.round.startsAt = st; if (t && t > Date.now() + skew && c.round.endsAt <= Date.now() + skew) c.round.closed = false; c.round.endsAt = t;
+      c.perQ = f.on.checked ? +lat(f.per.value) : 0; c.passPercent = +lat(f.pass.value); c.review = f.rev.value; c.prize = f.prize.value;
     }).catch(e => toast(msg(e))); } },
-      field('ناوی خول', f.title), f.end.node,
+      field('ناوی خول', f.title), el('div', { className: 'two' }, f.start.node, f.end.node),
       el('div', {}, el('label', { className: 'chk' }, f.on, 'کات بۆ هەر پرسیارێک دابنێ'), per), pf,
       field('بەشداربوو کەی وەڵامە ڕاستەکان ببینێت؟', f.rev, 'ئەگەر ڕاستەوخۆ بیبینێت، دەتوانێت پێش داخستنی خولەکە وەڵامەکان بۆ کەسانی تر بنێرێت.'),
-      field('خەڵاتەکە', f.prize, 'لە پەڕەی سەرەکی دەردەکەوێت. بەتاڵ بێت، پیشان نادرێت.'), field('ناساندنی تەحینەکە', f.about), el('button', { className: 'btn' }, 'پاشەکەوت بکە')),
+      field('خەڵاتەکە', f.prize, 'لە پەڕەی سەرەکی دەردەکەوێت. بەتاڵ بێت، پیشان نادرێت.'), el('button', { className: 'btn' }, 'پاشەکەوت بکە')),
     el('h3', {}, 'خولی نوێ'), el('p', { className: 'note' }, 'بەشداربووانی ئەم خولە دەچنە ئەرشیفەوە و هەمان ژمارەکان دەتوانن دووبارە بەشداری بکەن. خولە نوێیەکە تا خۆت دەستی پێ نەکەیت، داخراو دەبێت.'),
-    el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: newRound }, 'خولێکی نوێ ئامادە بکە')),
-    el('h3', {}, 'هەژماری بەڕێوەبەر'), el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: password }, 'پاسۆرد یان ژمارە بگۆڕە'), el('button', { className: 'btn line', onclick: () => { token = null; store.set(TK, null); gate(); } }, 'چوونەدەرەوە'))];
+    el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: newRound }, 'خولێکی نوێ ئامادە بکە'))];
 }
 /* Products and pictures */
 // Shrinks a photo on the phone before sending it, so the site stays fast.
@@ -369,9 +424,16 @@ function password() {
 }
 
 /* Participants */
-const person = (p, del) => el('div', { className: 'who' }, el('div', {}, el('b', {}, p.name), el('small', {}, tel(p.phone)), el('small', {}, p.done ? [when(p.done.at), p.done.code && '، ', p.done.code && el('span', { className: 'ltr' }, p.done.code)] : 'تەواوی نەکردووە')),
-  el('div', {}, el('div', { className: 'n' + (p.done?.ok ? ' ok' : '') }, p.done ? ku(over100(p.done)) + ' لە ١٠٠' : '', p.done && el('small', {}, `${ku(p.done.score)} ڕاست لە ${ku(p.done.total)}`)), del && ib('trash-2', 'سڕینەوە', () => ask('ئەم بەشداربووە بسڕدرێتەوە؟', `${p.name}. دوای سڕینەوە، بە هەمان ژمارە دەتوانێت دووبارە بەشداری بکات.`, 'بیسڕەوە', act('removePerson', { phone: p.phone }, 'سڕایەوە')), false, true)));
-const sorted = l => [...l].sort((a, b) => (b.done?.score ?? -1) - (a.done?.score ?? -1) || (a.done?.at || a.at) - (b.done?.at || b.at));
+const person = (p, del) => el('div', { className: 'who' }, el('div', { className: del ? 'tap' : null, role: del && 'button', tabIndex: del ? 0 : -1, onclick: del && (() => onePerson(p)), onkeydown: del && (e => e.key === 'Enter' && onePerson(p)) }, el('b', {}, p.name), el('small', {}, tel(p.phone)), el('small', {}, p.done ? [when(p.done.at), p.done.code && '، ', p.done.code && el('span', { className: 'ltr' }, p.done.code)] : 'تەواوی نەکردووە')),
+  el('div', {}, el('div', { className: 'n' + (p.done?.ok ? ' ok' : '') }, p.done ? ku(over100(p.done)) + ' لە ١٠٠' : '', p.done && el('small', {}, `${ku(p.done.score)} وەڵامی ڕاست لە ${ku(p.done.total)}`)), del && ib('trash-2', 'سڕینەوە', () => ask('ئەم بەشداربووە بسڕدرێتەوە؟', `${p.name}. دوای سڕینەوە، بە هەمان ژمارە دەتوانێت دووبارە بەشداری بکات.`, 'بیسڕەوە', act('removePerson', { phone: p.phone }, 'سڕایەوە')), false, true)));
+const sorted = l => [...l].sort((a, b) => (b.done ? over100(b.done) : -1) - (a.done ? over100(a.done) : -1) || (a.done?.at || a.at) - (b.done?.at || b.at));
+async function onePerson(p) {
+  let r; try { r = await api('person', { phone: p.phone }); } catch (e) { return toast(msg(e)); }
+  const n = el('input', { type: 'text', value: r.name, maxLength: 60, required: true }), say = (q, v) => v == null ? 'وەڵامی نەداوەتەوە' : q.opts ? q.opts[v] : v ? 'ڕاست' : 'هەڵە';
+  dialog('زانیاریی بەشداربوو', el('div', { style: 'display:grid;gap:16px' }, field('ناو', n), el('p', {}, 'ژمارە: ', tel(r.phone)), r.done ? el('p', {}, `نمرە: ${ku(over100(r.done))} لە ١٠٠`) : el('p', {}, 'هێشتا تەواوی نەکردووە.'),
+    r.review ? el('ol', { className: 'ans' }, ...r.review.map((q, i) => el('li', {}, el('span', {}, `${ku(i + 1)}. ${ku(q.q)}`), q.mine === q.a ? el('b', { className: 'g' }, ku(say(q, q.a))) : el('div', {}, q.mine == null ? el('small', {}, say(q, null)) : el('s', {}, ku(say(q, q.mine))), ' ', el('b', { className: 'g' }, ku(say(q, q.a))))))) : null),
+  'پاشەکەوت بکە', async () => { if (n.value.trim() !== r.name) { take(await api('renamePerson', { phone: p.phone, name: n.value })); toast('ناوەکە گۆڕدرا'); } });
+}
 function people() {
   const all = D.people, ok = all.filter(p => p.done?.ok), box = el('div');
   const fill = () => {
@@ -382,6 +444,8 @@ function people() {
   return [el('h2', {}, 'بەشداربووان'), el('div', { className: 'tally' }, el('span', {}, el('b', {}, ku(all.length)), ' بەشداربوو'), el('span', {}, el('b', {}, ku(ok.length)), ' لە تیروپشکدا')),
     el('div', { className: 'tools field' }, el('input', { type: 'search', placeholder: 'ناو یان ژمارە', 'aria-label': 'گەڕان', value: find, oninput: e => { find = e.target.value; fill(); } }),
       el('select', { 'aria-label': 'پیشاندان', onchange: e => { only = e.target.value; fill(); } }, el('option', { value: 'ok', selected: only === 'ok' }, 'دەرچووان'), el('option', { value: 'all', selected: only === 'all' }, 'هەموو'))), box,
+    all.length ? el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: async e => { const text = sorted(all).map(p => [p.name, p.phone, p.done ? over100(p.done) : '', p.done?.code || ''].join('\t')).join('\n'); try { await navigator.clipboard.writeText('ناو\tژمارە\tنمرە\tکۆد\n' + text); toast('لیستەکە کۆپی کرا. دەتوانیت لە Excel دایبنێیت'); } catch { toast('کۆپی نەکرا'); } } }, 'لیستەکە کۆپی بکە'),
+      el('button', { className: 'btn bad', onclick: () => ask('هەموو بەشداربووان بسڕدرێنەوە؟', `${ku(all.length)} بەشداربوو و براوەکانی ئەم خولە بۆ هەمیشە دەسڕێنەوە.`, 'هەموویان بسڕەوە', act('clearPeople', {}, 'سڕانەوە')) }, 'سڕینەوەی هەموو بەشداربووان')) : null,
     el('h3', {}, 'ئەرشیفی خولەکان'), ...(D.archive.length ? D.archive.map(a => el('div', { className: 'who' }, el('div', {}, el('b', {}, a.title), el('small', {}, `${ku(a.people)} بەشداربوو، ${ku(a.passed)} دەرچوو`), el('small', {}, 'تا ' + when(a.to))),
       el('div', {}, el('button', { className: 'lk', onclick: async () => { try { const r = await api('archived', { id: a.id }); dialog(a.title, el('div', {}, ...r.winners.map(w => el('p', {}, 'براوە: ', el('b', {}, w.name))), ...sorted(r.people).slice(0, 300).map(p => person(p))), 'داخستن', async () => {}); } catch (e) { toast(msg(e)); } } }, 'بینین'), ' ',
         el('button', { className: 'lk bad', onclick: () => ask('ئەم ئەرشیفە بسڕدرێتەوە؟', `هەموو ناو و ژمارەکانی «${a.title}» بۆ هەمیشە دەسڕێنەوە.`, 'بیسڕەوە', act('removeArchive', { id: a.id }, 'سڕایەوە')) }, 'سڕینەوە')))) : [el('p', { className: 'note' }, 'کاتێک خولێکی نوێ دەست پێ دەکەیت، خولی کۆن دێتە ئێرە.')])];
@@ -437,7 +501,7 @@ function stage() {
     };
     requestAnimationFrame(frame);
   }
-  $('draw').replaceChildren(el('img', { src: 'logo.webp', alt: '' }), el('h2', {}, 'تیروپشکی ' + D.cfg.round.title), reel, foot);
+  $('draw').replaceChildren(el('img', { src: document.querySelector('.head img').src, alt: '' }), el('h2', {}, 'تیروپشکی ' + D.cfg.round.title), reel, foot);
   $('draw').hidden = false; idle(pool().length);
   navigator.wakeLock?.request('screen').then(l => lock = l).catch(() => {});
 }
@@ -446,7 +510,7 @@ function stage() {
 const V = { q: ['پرسیارەکان', questions, 'list-checks'], g: ['بەرهەم', products, 'shopping-bag'], s: ['ڕێکخستن', settings, 'sliders-horizontal'], p: ['بەشداربووان', people, 'users'], r: ['تیروپشک', raffle, 'gift'] };
 function paint() {
   if (!D) return;
-  $('st').textContent = `${D.cfg.round.title}، ${D.status === 'open' ? (D.cfg.round.endsAt ? 'کراوەیە تا ' + when(D.cfg.round.endsAt) : 'کراوەیە') : D.cfg.round.opened === false ? 'دەستی پێ نەکردووە' : D.status === 'empty' ? 'پرسیاری تێدا نییە' : 'داخراوە'}`;
+  $('st').textContent = `${D.cfg.round.title}، ${D.status === 'open' ? (D.cfg.round.endsAt ? 'کراوەیە تا ' + when(D.cfg.round.endsAt) : 'کراوەیە') : D.cfg.round.opened === false ? 'دەستی پێ نەکردووە' : later() ? 'دەکرێتەوە لە ' + when(D.cfg.round.startsAt) : D.status === 'empty' ? 'پرسیاری تێدا نییە' : 'داخراوە'}`;
   $('st').className = D.status === 'open' ? 'on' : '';
   $('nav').replaceChildren(...Object.entries(V).map(([k, v]) => el('button', { 'aria-current': k === view ? 'page' : null, onclick: () => { view = k; dirty = false; paint(); scrollTo(0, 0); } }, icon(v[2], 23), v[0])));
   $('view').dataset.v = view;

@@ -15,7 +15,7 @@
 @font-face{font-family:NRT;src:url(num.woff2) format("woff2");font-weight:600 900;font-display:block;unicode-range:U+0660-0669}
 @font-face{font-family:Ku;src:url(ku.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Ku;src:url(la.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0021-009F,U+00A1-00FF,U+2000-200B,U+2012-206F}
-:root{color-scheme:light;--bg:#F8F1E5;--card:#FFFDF9;--ink:#2B1D12;--soft:#7A6756;--line:#EBDFCD;--cta:#A86E26;--cta2:#8B5A2B;--tint:#F3E6D0;--olive:#4B5B2A;--sh:0 1px 2px #6e4b1e0d,0 8px 22px #6e4b1e12;--pom:#8C2F27;--pom2:#6E211B;--olive2:#3C4A1F;--pine:#22645B;--pine2:#174B44;--kufi:Rudaw,NRT,Ku,Tahoma,sans-serif}
+:root{color-scheme:light;--bg:#F8F1E5;--card:#FFFDF9;--ink:#2B1D12;--soft:#7A6756;--line:#EBDFCD;--cta:#A86E26;--cta2:#8B5A2B;--tint:#F3E6D0;--olive:#4B5B2A;--sh:0 1px 2px #6e4b1e0d,0 8px 22px #6e4b1e12;--bad:#8C2F27;--pom:#8C2F27;--pom2:#6E211B;--cta2:#8B5A2B;--olive2:#3C4A1F;--pine:#22645B;--pine2:#174B44;--kufi:Rudaw,NRT,Ku,Tahoma,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
 body{font:400 16.5px/1.75 NRT,Ku,Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -57,23 +57,25 @@ ul,ol{list-style:none;padding:0}
 <style>
 .app{max-width:480px;margin-inline:auto;min-height:100dvh;display:flex;flex-direction:column;position:relative}
 .side{display:none}
-#welcome{position:fixed;inset:0;z-index:20;background:#EFDDBE url(hero.webp) center 78%/cover;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(30px,4.6svh) 24px calc(26px + env(safe-area-inset-bottom));transition:opacity .45s,visibility .45s}
+#welcome{position:fixed;inset:0;z-index:20;background:#EFDDBE var(--hero,url(hero.webp)) center 78%/cover;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(30px,4.6svh) 24px calc(26px + env(safe-area-inset-bottom));transition:opacity .45s,visibility .45s}
 #welcome.off{opacity:0;visibility:hidden}
 #welcome img{width:clamp(74px,11svh,104px);height:auto}
 #welcome h1{font:700 clamp(34px,10.4vw,46px)/1.5 var(--kufi);margin-top:1.4svh}
 #welcome p{font-size:17px;color:#5B4532;font-weight:500}
 #welcome h1 span,.side b span{color:var(--olive2)}#welcome h1 span+span,.side b span+span{color:var(--pom)}
 #welcome .btn{margin-top:auto;min-height:58px;max-width:432px;font-size:18px}
-@media(min-aspect-ratio:11/20) and (max-width:899px){#welcome{background-image:url(wide.webp);background-position:center 100%}}
+@media(min-aspect-ratio:11/20) and (max-width:899px){#welcome{background-image:var(--hero,url(wide.webp));background-position:center 100%}}
 @media(min-width:900px){
 body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);box-shadow:-1px 0 0 var(--line)}
 #welcome{display:none}
-.side{display:block;position:fixed;inset:0 auto 0 0;width:calc(100vw - 500px);background:#F0DFC2 url(wide.webp) center 100%/cover}
+.side{display:block;position:fixed;inset:0 auto 0 0;width:calc(100vw - 500px);background:#F0DFC2 var(--hero,url(wide.webp)) center 100%/cover}
+
 .side div{position:absolute;inset:7vh 0 auto;text-align:center}.side b{font:700 clamp(40px,5vw,76px)/1.5 var(--kufi)}.side p{font-size:clamp(18px,1.7vw,25px);color:#5B4532;font-weight:500}
 }
+.own-imgHero #welcome{background-image:linear-gradient(#F8F1E5f5 8%,#F8F1E5b8 27%,#F8F1E500 44%),var(--hero)!important;background-position:center!important}.own-imgHero .side{background-image:linear-gradient(#F8F1E5e6,#F8F1E500 42%),var(--hero)!important;background-position:center}.own-imgHero .side div,.own-imgHero #welcome h1,.own-imgHero #welcome p{text-shadow:0 0 22px #F8F1E5,0 0 8px #F8F1E5}
 </style>
-<div id="welcome"><img src="logo.webp" alt="" width="104" height="104"><h1><span>پاکترین</span> <span>تەحین</span></h1><p>لە دڵی سروشتەوە بۆ خوانەکەت</p><button class="btn" id="enter">دەستپێبکە</button></div>
-<aside class="side" aria-hidden="true"><div><b><span>پاکترین</span> <span>تەحین</span></b><p>لە دڵی سروشتەوە بۆ خوانەکەت</p></div></aside>
+<div id="welcome"><img src="logo.webp" data-img="imgLogo" alt="" width="104" height="104"><h1><span data-w="title1">پاکترین</span> <span data-w="title2">تەحین</span></h1><p data-w="slogan">لە دڵی سروشتەوە بۆ خوانەکەت</p><button class="btn" id="enter" data-w="enter">دەستپێبکە</button></div>
+<aside class="side" aria-hidden="true"><div><b><span data-w="title1">پاکترین</span> <span data-w="title2">تەحین</span></b><p data-w="slogan">لە دڵی سروشتەوە بۆ خوانەکەت</p></div></aside>
 
 <div class="app" id="home">
 <style>
@@ -88,11 +90,11 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .sec{display:flex;align-items:center;justify-content:space-between;margin-top:30px!important}
 .sec h2{font-size:19px}.sec button{border:0;background:none;color:var(--cta);font-weight:700;font-size:15px;padding:8px 0;min-height:44px}
 .promo{position:relative;overflow:hidden;border-radius:22px;background:#4A301D;color:#fff;box-shadow:var(--sh)}
-.promo .pic{height:178px;background:url(banner.webp) 22% 62%/cover;position:relative}
+.promo .pic{height:178px;background:var(--banner,url(banner.webp)) 22% 62%/cover;position:relative}
 .promo .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,#3d2616e6 8%,#3d261600 66%)}
 .promo .txt{position:absolute;top:34px;right:20px;width:56%;z-index:1}
 .promo h2{font-size:22px;line-height:1.55}.promo .rs{color:#F0D9AF;font-size:15px;margin-bottom:8px;font-weight:600}
-#v-quiz .promo{background:#5E1C17}#v-quiz .promo .pic::after{background:linear-gradient(to left,#5e1c17f0 8%,#5e1c1700 70%)}
+#v-quiz .promo{--d:color-mix(in srgb,var(--pom) 64%,#1b0d0a);background:var(--d)}#v-quiz .promo .pic::after{background:linear-gradient(to left,var(--d) 8%,transparent 74%)}
 .promo .low{padding:10px 16px 16px;position:relative}
 .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .clock div{background:#ffffff14;border-radius:12px;text-align:center;padding:7px 0 6px}
@@ -117,23 +119,23 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .lines>*{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;min-height:56px;text-decoration:none}.lines>*+*{border-top:1px solid var(--line)}
 .lines dt,.lines .k{color:var(--soft);display:flex;align-items:center;gap:10px}.lines dt svg{color:var(--pom)}.lines>:nth-child(2) dt svg{color:var(--pine)}.lines>:nth-child(3) dt svg{color:#A86E26}.lines>:nth-child(4) dt svg{color:var(--olive)}.lines a:nth-child(1) b{color:var(--olive)}.lines a:nth-child(2) b{color:#5B4A9A}.lines a:nth-child(3) b{color:#23589B}.lines dd{margin:0;font-weight:700}
 </style>
-<header class="top"><img src="logo.webp" alt="" width="46" height="46"><div><b>تەحینی خۆماڵی خاکی</b><span id="sub">لە دڵی سروشتەوە بۆ خوانەکەت</span></div></header>
+<header class="top"><img src="logo.webp" data-img="imgLogo" alt="" width="46" height="46"><div><b data-w="name">تەحینی خۆماڵی خاکی</b><span id="sub" data-w="slogan">لە دڵی سروشتەوە بۆ خوانەکەت</span></div></header>
 <main class="views">
 
 <section class="view" id="v-home">
 <div class="promo"><div class="pic"></div><div class="txt"><h2 class="rt">پێشبڕکێی خاکی</h2></div><div class="low"><p class="rs"></p><div class="clock" hidden role="timer"></div><button class="btn go" disabled>چاوەڕێ بە…</button></div></div>
-<div class="sec"><h2>تەحینەکەمان</h2><button data-to="order">داواکردن</button></div>
+<div class="sec"><h2 data-w="goodsTitle">تەحینەکەمان</h2><button data-to="order" data-w="tabOrder">داواکردن</button></div>
 <div class="goods" id="goods"></div>
-<div class="sec"><h2>چۆن بەشداری دەکەیت؟</h2></div>
+<div class="sec" id="howSec"><h2 data-w="howTitle">چۆن بەشداری دەکەیت؟</h2></div>
 <ol class="how" id="how"></ol>
 <div id="photos"><img class="ph" src="shelf.webp" alt="ڕیزێک قوتووی تەحینی خاکی لەسەر ڕەفە" style="aspect-ratio:16/9" loading="lazy"></div>
 </section>
 
 <section class="view" id="v-quiz" hidden>
-<h1>پێشبڕکێ</h1>
+<h1 data-w="tabQuiz">پێشبڕکێ</h1>
 <div class="promo"><div class="pic"></div><div class="txt"><h2 class="rt"></h2></div><div class="low"><p class="rs"></p><div class="clock" hidden role="timer"></div><button class="btn go" disabled>چاوەڕێ بە…</button></div></div>
 <dl class="card lines" id="facts"></dl>
-<div id="won" hidden><div class="sec" style="margin-top:12px!important"><h2>براوەکان</h2></div><div class="card lines" id="wonList" style="margin-top:12px"></div></div>
+<div id="won" hidden><div class="sec" style="margin-top:12px!important"><h2 data-w="wonTitle">براوەکان</h2></div><div class="card lines" id="wonList" style="margin-top:12px"></div></div>
 </section>
 
 <style>
@@ -154,7 +156,7 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .sum{display:flex;justify-content:space-between;align-items:center}.sum b{font-size:20px}
 </style>
 <section class="view" id="v-order" hidden>
-<h1>داواکردن</h1>
+<h1 data-w="tabOrder">داواکردن</h1>
 <div class="card cart" id="cart"></div>
 <div class="card box"><h2>زانیاریی داواکار</h2>
 <label class="field"><span>ناو</span><input id="oName" name="name" autocomplete="name" maxlength="60"></label>
@@ -168,13 +170,10 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 </section>
 
 <section class="view" id="v-about" hidden>
-<h1>دەربارەی خاکی</h1>
-<img class="ph" src="field.webp" alt="قوتووی تەحینی خاکی لە کێڵگەیەکدا" style="aspect-ratio:1/1" loading="lazy">
+<h1 data-w="aboutTitle">دەربارەی خاکی</h1>
+<img class="ph" data-img="imgAbout" src="field.webp" alt="قوتووی تەحینی خاکی لە کێڵگەیەکدا" style="aspect-ratio:1/1" loading="lazy">
 <p id="about" style="font-size:18px;line-height:2;white-space:pre-line"></p>
-<div class="card lines">
-<a href="https://wa.me/9647731153524" target="_blank" rel="noopener"><span class="k">وەتسئەپ</span><b class="kn">٠٧٧٣ ١١٥ ٣٥٢٤</b></a>
-<a href="viber://chat?number=%2B9647731153524"><span class="k">ڤایبەر</span><b class="kn">٠٧٧٣ ١١٥ ٣٥٢٤</b></a>
-<a href="https://www.facebook.com/share/1ABNVXgV6f/" target="_blank" rel="noopener"><span class="k">فەیسبووک</span><b>پەیجی خاکی</b></a></div>
+<div class="card lines" id="contact"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><img class="ph" src="pair.webp" alt="دوو قوتووی تەحینی خاکی" style="aspect-ratio:1/1" loading="lazy"><img class="ph" src="shelf.webp" alt="قوتووەکانی خاکی لەسەر ڕەفە" style="aspect-ratio:1/1" loading="lazy"></div>
 </section>
 </main>
@@ -200,14 +199,15 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .opts label:has(:checked){color:var(--cta2);font-weight:700}
 .opts.two{grid-template-columns:1fr 1fr;gap:12px}
 .opts.two label,.opts.two label:first-of-type{justify-content:center;min-height:150px;padding:8px;font:700 34px/1.6 var(--kufi);border:1.5px solid #CDB99B;border-radius:4px;background:#FFFEFB}
-.opts.two label:nth-of-type(1){--cta:var(--olive)}.opts.two label:nth-of-type(2){--cta:var(--pom)}
+.opts.two label:nth-of-type(1){--cta:#4B5B2A}.opts.two label:nth-of-type(2){--cta:var(--bad)}
 .opts.two label:has(:checked){background:var(--cta);border-color:var(--cta);color:#fff}
-.intro{height:46dvh;min-height:260px;background:#4A301D url(banner.webp) 26% 60%/cover;border-radius:0}
+.intro{height:46dvh;min-height:260px;background:#4A301D var(--banner,url(banner.webp)) 26% 60%/cover;border-radius:0}
 .intro.tf{background:#C99B57 url(seeds.webp) center/cover}
 .num{font-family:var(--kufi);color:var(--cta);font-weight:700;font-size:16px}
 .stage>.num+h2{font-size:30px;line-height:1.5}
 .left{margin-top:auto;padding-top:26px;text-align:center;color:var(--soft)}.left b{display:block;font:700 62px/1.25 var(--kufi);color:var(--cta2);font-variant-numeric:tabular-nums}.left.low b{color:#B5401F}
 .opts:has(:checked){pointer-events:none}
+.pts{color:var(--cta);font-weight:700;margin-top:6px}
 .tip{border-inline-start:3px solid var(--olive);padding-inline-start:22px;margin-block:auto}
 .tip h2{font-size:27px;color:var(--olive2)}.tip p{font-size:18.5px;line-height:2.05;margin-top:10px;white-space:pre-line}
 .form{display:grid;gap:18px;margin-top:22px}
@@ -226,14 +226,14 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .rev i{font:700 30px/1.25 var(--kufi);color:#B99B69;font-style:normal}
 .rev h3{font:400 17.5px/1.75 NRT,Ku,sans-serif}
 .rev li p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font:700 20px/1.7 var(--kufi);color:var(--olive);margin-top:3px}
-.rev s{color:var(--pom);text-decoration-thickness:2px}.rev small{font:400 15px/1.7 NRT,Ku,sans-serif;color:var(--soft)}
+.rev s{color:var(--bad);text-decoration-thickness:2px}.rev small{font:400 15px/1.7 NRT,Ku,sans-serif;color:var(--soft)}
 .plain{border:0;background:none;min-height:50px;font-weight:700;color:var(--cta2);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
 </style>
 <div class="app" id="play" hidden></div>
 
 <script type="module">
 import { call } from './api.js';
-import { ku, el, store, icon, money, digits, tel, over100, photo } from './kit.js';
+import { ku, el, store, icon, money, digits, tel, over100, photo, T, phoneOf, phoneText, paintSite } from './kit.js';
 const $ = i => document.getElementById(i), KEY = 'khaki';
 const MSG = {
   no_store: 'ماڵپەڕەکە هێشتا نەبەستراوەتەوە. فایلی config.js پڕ بکەوە.', no_sql: 'فایلی supabase.sql هێشتا لە Supabase جێبەجێ نەکراوە.', bad_key: 'کلیلی Supabase لە config.js هەڵەیە.', secret_key: 'ئەم کلیلە نهێنییە و نابێت لە ماڵپەڕدا بێت. لە Supabase بیگۆڕە و کلیلی publishable دابنێ.',
@@ -249,8 +249,9 @@ const open = () => S && S.status === 'open' && !(S.round.endsAt && now() >= S.ro
 const keep = () => store.set(KEY, me);
 
 /* Tabs */
-const TABS = { home: ['سەرەکی', 'house'], quiz: ['پێشبڕکێ', 'trophy'], order: ['داواکردن', 'shopping-bag'], about: ['دەربارە', 'info'] };
-$('tabs').append(...Object.entries(TABS).map(([k, [t, i]]) => el('button', { id: 't-' + k, onclick: () => tab(k) }, icon(i, 23), t)));
+const TABS = { home: ['tabHome', 'house'], quiz: ['tabQuiz', 'trophy'], order: ['tabOrder', 'shopping-bag'], about: ['tabAbout', 'info'] };
+const t = k => ku(T(S?.site, k)), on = k => T(S?.site, k) === 'on';
+$('tabs').append(...Object.entries(TABS).map(([k, [t, i]]) => el('button', { id: 't-' + k, onclick: () => tab(k) }, icon(i, 23), el('span', { 'data-w': t }))));
 function tab(k) {
   for (const x in TABS) { $('v-' + x).hidden = x !== k; x === k ? $('t-' + x).setAttribute('aria-current', 'page') : $('t-' + x).removeAttribute('aria-current'); }
   scrollTo(0, 0);
@@ -264,26 +265,43 @@ $('enter').onclick = () => { seen.set(); $('welcome').classList.add('off'); };
 /* Home */
 const clocks = [...document.querySelectorAll('.clock')].map(c => { const cells = ['ڕۆژ', 'کاتژمێر', 'خولەک', 'چرکە'].map(t => { const b = el('b', {}, '٠٠'); c.append(el('div', {}, b, el('span', {}, t))); return b; }); return { c, cells }; });
 const gos = [...document.querySelectorAll('.go')], each = (q, t) => document.querySelectorAll(q).forEach(n => n.textContent = t);
-let shownOpen = null;
+let shownOpen = null, asked = 0;
 function paintClock() {
   if (!S) return;
-  const left = Math.max(0, Math.floor(((S.round.endsAt || 0) - now()) / 1000)), v = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
-  clocks.forEach(({ c, cells }) => { c.hidden = !(open() && S.round.endsAt); cells.forEach((b, i) => { const t = ku(String(v[i]).padStart(2, '0')); if (b.textContent !== t) b.textContent = t; }); });
+  const soon = S.status === 'empty' && S.round.startsAt, aim = soon ? S.round.startsAt : S.round.endsAt;
+  if (soon && aim <= now() && Date.now() - asked > 3000) { asked = Date.now(); refresh(); }
+  const left = Math.max(0, Math.floor(((aim || 0) - now()) / 1000)), v = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+  clocks.forEach(({ c, cells }) => { c.hidden = !(soon || (open() && S.round.endsAt)); cells.forEach((b, i) => { const t = ku(String(v[i]).padStart(2, '0')); if (b.textContent !== t) b.textContent = t; }); });
   if (shownOpen !== open()) paintHome();
 }
 const step3 = (i, a, b) => el('li', {}, el('i', {}, ku(i)), el('div', {}, el('b', {}, a), el('span', {}, b)));
+function applySite() {
+  document.querySelectorAll('[data-w]').forEach(n => { const v = t(n.dataset.w); if (n.textContent !== v) n.textContent = v; });
+  document.title = T(S?.site, 'name'); paintSite(S?.site, call);
+  for (const k of ['quiz', 'order', 'about']) $('t-' + k).hidden = !on(k + 'On');
+  document.querySelectorAll('[data-to=order]').forEach(n => n.hidden = !on('orderOn'));
+  document.querySelector('#v-home .promo').hidden = !on('quizOn'); $('howSec').hidden = $('how').hidden = !on('howOn') || !on('quizOn'); $('photos').hidden = !on('photosOn');
+  const cur = Object.keys(TABS).find(k => !$('v-' + k).hidden); if (cur !== 'home' && !on(cur + 'On')) tab('home');
+  if (!on('welcomeOn')) $('welcome').classList.add('off');
+  const row = (k, v, href, ext) => el('a', { href, target: ext && '_blank', rel: ext && 'noopener' }, el('span', { className: 'k' }, k), v), fb = T(S?.site, 'fb');
+  $('contact').replaceChildren(...[on('waOn') && row('وەتسئەپ', el('b', { className: 'kn' }, phoneText(T(S?.site, 'wa'))), 'https://wa.me/' + phoneOf(T(S?.site, 'wa')), true),
+    on('vbOn') && row('ڤایبەر', el('b', { className: 'kn' }, phoneText(T(S?.site, 'vb'))), 'viber://chat?number=%2B' + phoneOf(T(S?.site, 'vb'))),
+    on('fbOn') && /^https:\/\//.test(fb) && row('فەیسبووک', el('b', {}, t('fbName')), fb, true)].filter(Boolean)); $('contact').hidden = !$('contact').children.length;
+  document.querySelectorAll('.pick label').forEach(l => { const i = l.querySelector('input'), ok = on(i.value + 'On'); l.hidden = !ok; if (!ok && i.checked) { const o = [...document.querySelectorAll('[name=via]')].find(x => x !== i && on(x.value + 'On')); if (o) o.checked = true; } }); link();
+}
 function paintHome() {
+  applySite();
   const o = shownOpen = open(), c = S.counts, done = me?.result && me.round === S.round.id;
-  each('.rt', o ? 'بەشداری بکە و بچۆ ناو تیروپشک' : S.status === 'empty' ? 'پێشبڕکێی نوێ بەم زووانە' : `${S.round.title} کۆتایی هات`);
-  each('.rs', o ? (S.round.endsAt ? `${S.round.title} دادەخرێت لە` : S.round.title) : S.status === 'empty' ? 'چاوەڕێمان بە' : 'سوپاس بۆ بەشداربووان');
-  gos.forEach(g => { g.disabled = !(o || done); g.textContent = done ? 'ئەنجامەکەم ببینە' : me?.sess && me.round === S.round.id && o ? 'بەردەوام بە لە پێشبڕکێ' : o ? 'دەستپێکردنی پێشبڕکێ' : S.status === 'empty' ? 'بەم زووانە دەست پێ دەکات' : 'پێشبڕکێ داخراوە'; });
+  each('.rt', t(o ? 'openTitle' : S.status === 'empty' ? 'soonTitle' : 'endTitle'));
+  each('.rs', o ? (S.round.endsAt ? `${ku(S.round.title)} دادەخرێت لە` : ku(S.round.title)) : S.status === 'empty' && S.round.startsAt ? `${ku(S.round.title)} دەکرێتەوە لە` : t(S.status === 'empty' ? 'soonText' : 'endText'));
+  gos.forEach(g => { g.disabled = !(o || done); g.textContent = done ? 'ئەنجامەکەم ببینە' : me?.sess && me.round === S.round.id && o ? 'بەردەوام بە لە پێشبڕکێ' : o ? t('startBtn') : S.status === 'empty' ? t('soonBtn') : 'پێشبڕکێ داخراوە'; });
   const row = (i, k, v) => el('div', {}, el('dt', {}, icon(i, 20), k), el('dd', {}, v));
   $('facts').replaceChildren(...(o ? [
     c.mcq ? row('list-checks', 'هەڵبژاردن', `${ku(c.mcq)} پرسیار`) : '', c.tf ? row('check', 'ڕاست و هەڵە', `${ku(c.tf)} پرسیار`) : '',
     S.perQ ? row('clock', 'کاتی هەر پرسیارێک', S.perQ === 60 ? 'یەک خولەک' : `${ku(S.perQ)} چرکە`) : '', row('ticket', 'بۆ تیروپشک پێویستە', `${ku(S.pass ?? 75)} لە ١٠٠`), S.prize ? row('gift', 'خەڵات', ku(S.prize)) : '',
   ] : [el('p', {}, S.status === 'empty' ? 'پەیجی فەیسبووکمان ببینە بۆ ئاگاداربوونەوە لە کاتی دەستپێکردن.' : 'ئەنجامی تیروپشکەکە لە پەیجی فەیسبووک ڕادەگەیەنرێت، و خولی داهاتوو لێرە دەست پێ دەکات.')]).filter(Boolean));
-  $('how').replaceChildren(step3(1, 'ناو و ژمارەکەت بنووسە', 'هەر ژمارەیەک لە هەر خولێکدا یەک جار'), step3(2, 'وەڵامی پرسیارەکان بدەوە', o ? `${ku(c.total)} پرسیارە` : 'هەڵبژاردن، و ڕاست و هەڵە'),
-    step3(3, 'بچۆ ناو تیروپشکەکەوە', `بە نمرەی ${ku(S.pass ?? 75)} لە ١٠٠ یان زیاتر`));
+  $('how').replaceChildren(step3(1, t('how1'), t('how1s')), step3(2, t('how2'), o ? `${ku(c.total)} پرسیارە` : 'هەڵبژاردن، و ڕاست و هەڵە'),
+    step3(3, t('how3'), `بە نمرەی ${ku(S.pass ?? 75)} لە ١٠٠ یان زیاتر`));
   $('about').textContent = ku(S.about);
   $('won').hidden = !S.winners.length;
   $('wonList').replaceChildren(...S.winners.map(w => el('div', {}, el('b', {}, w.name), tel(w.phone))));
@@ -292,7 +310,6 @@ function paintHome() {
 }
 
 /* Ordering */
-const PHONE = '9647731153524';
 let cart = store.get('khaki-cart') || {};
 const saved = store.get('khaki-who') || {}; $('oName').value = saved.name || ''; $('oAddr').value = saved.addr || '';
 document.querySelectorAll('.pick .dot').forEach(d => d.append(icon('check')));
@@ -315,11 +332,11 @@ function paintGoods() {
 }
 function message() {
   const got = items().filter(qty), all = got.every(i => i.price);
-  return ['سڵاو، دەمەوێت تەحینی خاکی داوا بکەم:', ...got.map(i => `- ${i.name}${i.size ? ` (${i.size})` : ''} × ${ku(qty(i))}`), all ? `کۆی گشتی: ${money(got.reduce((s, i) => s + i.price * qty(i), 0))}` : '',
+  return [t('orderMsg'), ...got.map(i => `- ${i.name}${i.size ? ` (${i.size})` : ''} × ${ku(qty(i))}`), all ? `کۆی گشتی: ${money(got.reduce((s, i) => s + i.price * qty(i), 0))}` : '',
     `ناو: ${$('oName').value.trim()}`, `ناونیشان: ${$('oAddr').value.trim()}`, $('oNote').value.trim() ? `تێبینی: ${$('oNote').value.trim()}` : ''].filter(Boolean).join('\n');
 }
 const via = () => document.querySelector('[name=via]:checked').value;
-function link() { $('send').href = via() === 'wa' ? `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}` : `viber://chat?number=%2B${PHONE}`; $('send').textContent = via() === 'wa' ? 'ناردن بە وەتسئەپ' : 'ناردن بە ڤایبەر'; }
+function link() { $('send').href = via() === 'wa' ? `https://wa.me/${phoneOf(T(S?.site, 'wa'))}?text=${encodeURIComponent(message())}` : `viber://chat?number=%2B${phoneOf(T(S?.site, 'vb'))}`; $('send').textContent = via() === 'wa' ? 'ناردن بە وەتسئەپ' : 'ناردن بە ڤایبەر'; }
 $('v-order').addEventListener('input', () => { $('oErr').textContent = ''; store.set('khaki-who', { name: $('oName').value, addr: $('oAddr').value }); link(); });
 $('send').onclick = ev => {
   const bad = !items().some(qty) ? 'سەرەتا ژمارەی قوتووەکان دیاری بکە.' : !$('oName').value.trim() ? 'ناوەکەت بنووسە.' : !$('oAddr').value.trim() ? 'ناونیشانەکەت بنووسە.' : '';
@@ -330,7 +347,7 @@ $('send').onclick = ev => {
 
 async function refresh() {
   try {
-    S = await call('state'); skew = S.now - Date.now();
+    S = await call('state'); skew = S.now - Date.now(); store.set('khaki-state', S);
     if (me && me.round !== S.round.id && $('play').hidden) { me = null; keep(); }
     paintHome(); paintClock();
   } catch (e) {
@@ -366,8 +383,8 @@ function entry() {
   const n = el('input', { id: 'name', name: 'name', autocomplete: 'name', maxLength: 60, required: true });
   const p = digits({ id: 'phone', name: 'tel', type: 'tel', inputMode: 'tel', autocomplete: 'tel', placeholder: '٠٧٧٠ ١٢٣ ٤٥٦٧', required: true });
   return [bar(S.round.title),
-    el('div', { className: 'stage' }, el('h2', {}, 'ناو و ژمارەکەت بنووسە'),
-      el('p', { style: 'color:var(--soft);margin-top:6px' }, 'ئەگەر لە تیروپشکدا دەرچوویت، بەم ژمارەیە پەیوەندیت پێوە دەکەین و ناوەکەت ڕادەگەیەنین. ژمارەکەت بە تەواوی بڵاو ناکرێتەوە.'),
+    el('div', { className: 'stage' }, el('h2', {}, t('entryTitle')),
+      el('p', { style: 'color:var(--soft);margin-top:6px' }, t('entryText')),
       el('form', { className: 'form', noValidate: true, onsubmit: async ev => {
         ev.preventDefault(); btn.disabled = true; err.textContent = '';
         try {
@@ -391,9 +408,9 @@ function steps() {
     put(p => p.startsWith(kind + ':'));
   };
   const both = mcq.length && tf.length;
-  part('mcq', mcq, both ? 'بەشی یەکەم' : '', 'پرسیارەکانی هەڵبژاردن', 'لە هەر پرسیارێکدا یەک وەڵام ڕاستە.');
+  part('mcq', mcq, both ? 'بەشی یەکەم' : '', t('mcqTitle'), t('mcqText'));
   put(p => p === 'mid');
-  part('tf', tf, both ? 'بەشی دووەم' : '', 'پرسیارەکانی ڕاست و هەڵە', 'ڕستەکە بخوێنەوە و بڕیار بدە.');
+  part('tf', tf, both ? 'بەشی دووەم' : '', t('tfTitle'), t('tfText'));
   put(() => true);
   return out;
 }
@@ -432,7 +449,7 @@ function step() {
     cur.dataset.on = '';
     const secs = el('b'), box = el('fieldset', { className: 'opts' + (s.kind === 'tf' ? ' two' : ''), 'aria-label': 'وەڵامەکان', onkeydown: e => { keyed = e.key.startsWith('Arrow'); if (e.key === 'Enter' && held !== null) { keyed = false; pick(held); } } }, ...list.map(([t, v]) => el('label', {},
         el('input', { type: 'radio', name: 'a', onchange: () => pick(v) }), s.kind === 'mcq' && dot(), ku(t))));
-    show([bar(s.title, info, segs), el('div', { className: 'stage' }, el('div', { className: 'ask' }, el('h2', {}, ku(s.q.q))),
+    show([bar(s.title, info, segs), el('div', { className: 'stage' }, el('div', { className: 'ask' }, el('h2', {}, ku(s.q.q)), s.q.pts ? el('p', { className: 'pts' }, `${ku(s.q.pts)} نمرە`) : null),
       box, me.perQ ? el('div', { className: 'left', role: 'timer' }, secs, el('span', {}, 'چرکە ماوە')) : null)]);
     if (me.perQ) {
       me.until ||= now() + me.perQ * 1000; keep();
@@ -477,13 +494,13 @@ function reviewList(r) {
   if (!r.review?.length) return null;
   const say = (q, v) => v == null ? 'وەڵامت نەدایەوە' : q.opts ? ku(q.opts[v]) : v ? 'ڕاست' : 'هەڵە';
   return el('section', { className: 'rev' }, el('h2', {}, 'وەڵامەکانت'), el('ol', {}, ...r.review.map((q, i) => { const ok = q.mine === q.a; return el('li', {}, el('i', {}, ku(i + 1)), el('div', {}, el('h3', {}, ku(q.q)),
-    ok ? el('p', { className: 'g' }, say(q, q.a), el('small', {}, 'وەڵامت دروست بوو'))
+    ok ? el('p', { className: 'g' }, say(q, q.a), el('small', {}, q.pts ? `${ku(q.pts)} نمرە` : 'وەڵامت دروست بوو'))
       : el('p', {}, q.mine == null ? el('small', {}, 'وەڵامت نەدایەوە') : el('s', { 'aria-label': 'وەڵامی تۆ، هەڵەیە: ' + say(q, q.mine) }, say(q, q.mine)), el('b', { 'aria-label': 'وەڵامی ڕاست: ' + say(q, q.a) }, say(q, q.a))))); })));
 }
 
 function result() {
   const r = me.result;
-  const text = `لە پێشبڕکێی تەحینی خۆماڵی خاکی نمرەی ${ku(over100(r))} لە ١٠٠م هێنا. تۆش خۆت تاقی بکەرەوە:`;
+  const text = t('shareText').replace('{نمرە}', ku(over100(r)));
   const url = new URL('./', location.href).href.split('#')[0], share = el('button', { className: 'btn', onclick: async () => {
     try { if (navigator.share) return await navigator.share({ text, url }); } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text + ' ' + url); share.textContent = 'کۆپی کرا، ئێستا بۆ هاوڕێکانتی بنێرە'; }
@@ -491,14 +508,15 @@ function result() {
   } }, 'هاوبەشی بکە لەگەڵ هاوڕێیان');
   const split = [r.mt && `هەڵبژاردن ${ku(r.m)} لە ${ku(r.mt)}`, r.tt && `ڕاست و هەڵە ${ku(r.t)} لە ${ku(r.tt)}`].filter(Boolean).join('، ');
   return el('div', { className: 'stage paper' },
-    el('article', { className: 'label' }, el('img', { src: 'logo.webp', alt: '', width: 96, height: 96 }),
-      el('h2', {}, r.name), el('p', {}, r.ok ? 'ناوت چووە تیروپشکەوە' : 'سوپاس بۆ بەشداریت'),
+    el('article', { className: 'label' }, el('img', { src: $('welcome').querySelector('img').src, alt: '', width: 96, height: 96 }),
+      el('h2', {}, r.name), el('p', {}, t(r.ok ? 'winText' : 'loseText')),
       el('strong', { className: 'score' }, ku(over100(r)), el('small', {}, 'لە ١٠٠')), split && r.mt && r.tt ? el('p', {}, split) : null,
       r.ok ? el('footer', {}, el('span', {}, 'کۆدی بەشداریکردن'), el('b', { className: 'code', dir: 'ltr' }, r.code)) : el('footer', {}, el('span', {}, `بۆ چوونە ناو تیروپشک نمرەی ${ku(r.pass ?? Math.ceil(r.need * 100 / r.total))} پێویست بوو`))),
-    r.ok ? el('p', { className: 'keep' }, 'وێنەی شاشەکە هەڵبگرە تا کۆدەکەت لەدەست نەچێت.') : null,
+    r.ok ? el('p', { className: 'keep' }, t('keepText')) : null,
     reviewList(r),
     el('div', { className: 'push' }, share, el('button', { className: 'plain', onclick: home }, 'گەڕانەوە بۆ سەرەتا')));
 }
+{ const old = store.get('khaki-state'); if (old) { S = old; S.status = S.status === 'open' ? 'open' : S.status; try { paintHome(); } catch { /* wait for the network */ } gos.forEach(g => g.disabled = true); shownOpen = null; } else applySite(); }
 refresh();
 </script>
 </body>
