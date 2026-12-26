@@ -274,7 +274,7 @@ revoke all on function public.khaki_api(text, jsonb, text) from public;
 grant execute on function public.khaki_api(text, jsonb, text) to anon, authenticated;
 
 -- First run only: an empty round and the setup code.
-insert into khaki.docs values ('cfg', jsonb_build_object('rev', 1, 'perQ', 0, 'passPercent', 75, 'prize', '',
+insert into khaki.docs values ('cfg', jsonb_build_object('rev', 1, 'perQ', 60, 'passPercent', 75, 'prize', '',
   'round', jsonb_build_object('id', 'r' || khaki.rid(4), 'title', 'خولی یەکەم', 'startedAt', khaki.now_ms(), 'endsAt', null, 'closed', false, 'opened', false),
   'about', 'تەحینی خاکی خۆماڵییە و لە کونجییەوە دێت. نیشانەکەی دەستاڕە، ئەو بەردە کۆنەی کە نەوە لە دوای نەوە کونجی پێ هاڕدراوە.',
   'items', '[{"id":"tahin","name":"تەحینی خۆماڵی خاکی","size":"","price":0}]'::jsonb,

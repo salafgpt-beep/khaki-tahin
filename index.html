@@ -206,6 +206,8 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .intro.tf{background:#C99B57 url(seeds.webp) center/cover}
 .num{font-family:var(--kufi);color:var(--cta);font-weight:700;font-size:16px}
 .stage>.num+h2{font-size:30px;line-height:1.5}
+.left{margin-top:auto;padding-top:26px;text-align:center;color:var(--soft)}.left b{display:block;font:700 62px/1.25 var(--kufi);color:var(--cta2);font-variant-numeric:tabular-nums}.left.low b{color:#B5401F}
+.opts:has(:checked){pointer-events:none}
 .tip{border-inline-start:3px solid var(--olive);padding-inline-start:22px;margin-block:auto}
 .tip h2{font-size:27px;color:var(--olive2)}.tip p{font-size:18.5px;line-height:2.05;margin-top:10px;white-space:pre-line}
 .form{display:grid;gap:18px;margin-top:22px}
@@ -278,7 +280,7 @@ function paintHome() {
   const row = (i, k, v) => el('div', {}, el('dt', {}, icon(i, 20), k), el('dd', {}, v));
   $('facts').replaceChildren(...(o ? [
     c.mcq ? row('list-checks', 'هەڵبژاردن', `${ku(c.mcq)} پرسیار`) : '', c.tf ? row('check', 'ڕاست و هەڵە', `${ku(c.tf)} پرسیار`) : '',
-    S.perQ ? row('clock', 'کاتی هەر پرسیارێک', `${ku(S.perQ)} چرکە`) : '', row('ticket', 'بۆ تیروپشک پێویستە', `${ku(S.pass ?? 75)} لە ١٠٠`), S.prize ? row('gift', 'خەڵات', ku(S.prize)) : '',
+    S.perQ ? row('clock', 'کاتی هەر پرسیارێک', S.perQ === 60 ? 'یەک خولەک' : `${ku(S.perQ)} چرکە`) : '', row('ticket', 'بۆ تیروپشک پێویستە', `${ku(S.pass ?? 75)} لە ١٠٠`), S.prize ? row('gift', 'خەڵات', ku(S.prize)) : '',
   ] : [el('p', {}, S.status === 'empty' ? 'پەیجی فەیسبووکمان ببینە بۆ ئاگاداربوونەوە لە کاتی دەستپێکردن.' : 'ئەنجامی تیروپشکەکە لە پەیجی فەیسبووک ڕادەگەیەنرێت، و خولی داهاتوو لێرە دەست پێ دەکات.')]).filter(Boolean));
   $('how').replaceChildren(step3(1, 'ناو و ژمارەکەت بنووسە', 'هەر ژمارەیەک لە هەر خولێکدا یەک جار'), step3(2, 'وەڵامی پرسیارەکان بدەوە', o ? `${ku(c.total)} پرسیارە` : 'هەڵبژاردن، و ڕاست و هەڵە'),
     step3(3, 'بچۆ ناو تیروپشکەکەوە', `بە نمرەی ${ku(S.pass ?? 75)} لە ١٠٠ یان زیاتر`));
@@ -404,6 +406,7 @@ function step() {
   const s = path[me.i];
   if (!s) return finish();
   $('play').dataset.t = s.part || s.kind;
+  if (s.q && s.q.id in me.answers) return next();
   const total = me.paper.mcq.length + me.paper.tf.length;
   const passed = path.slice(0, me.i).filter(x => x.q).length;
   const guard = () => { if (!open()) finish(true); };
@@ -414,28 +417,31 @@ function step() {
 
   if (s.kind === 'intro') {
     show([el('div', { className: 'intro ' + s.part }), el('div', { className: 'stage' }, s.no && el('span', { className: 'num' }, s.no), el('h2', {}, s.title),
-      el('p', { style: 'color:var(--soft);margin-top:6px' }, s.sub, me.perQ ? ` بۆ هەر پرسیارێک ${ku(me.perQ)} چرکەت هەیە.` : ''), el('div', { className: 'push' }, el('button', { className: 'btn', onclick: next }, 'با دەست پێ بکەین')))]);
+      el('p', { style: 'color:var(--soft);margin-top:6px' }, s.sub, me.perQ ? ` بۆ هەر پرسیارێک ${me.perQ === 60 ? 'یەک خولەکت' : ku(me.perQ) + ' چرکەت'} هەیە.` : '', ' کە وەڵامت هەڵبژارد، خۆی دەچێتە پرسیاری دواتر و ناگەڕێیتەوە.'), el('div', { className: 'push' }, el('button', { className: 'btn', onclick: next }, 'با دەست پێ بکەین')))]);
   } else if (s.kind === 'tip') {
     show([bar('ئامۆژگاری', null, segs), el('div', { className: 'stage' },
       el('div', { className: 'tip' }, el('h2', {}, ku(s.t.title || 'ئایا دەزانیت؟')), el('p', {}, ku(s.t.text))),
       el('div', { className: 'push', style: 'margin:0' }, el('button', { className: 'btn', onclick: next }, 'بەردەوام بوون')))]);
   } else {
-    const go = el('button', { className: 'btn', disabled: !(s.q.id in me.answers), onclick: next }, passed + 1 === total ? 'تەواوکردن' : 'دواتر');
+    let gone = false, keyed = false;
+    // A tap answers and moves on. Arrow keys only move the choice; Enter confirms it.
+    const pick = v => { if (gone) return; if (keyed) { keyed = false; held = v; return; } gone = true; clearInterval(tick); me.answers[s.q.id] = v; keep(); setTimeout(() => { if (box.isConnected) next(); }, 420); };
+    let held = null;
     const list = s.kind === 'tf' ? [['ڕاست', true], ['هەڵە', false]] : s.q.opts.map((o, i) => [o, i]);
     const info = el('span', {}, `${ku(s.n)} لە ${ku(s.of)}`);
     cur.dataset.on = '';
+    const secs = el('b'), box = el('fieldset', { className: 'opts' + (s.kind === 'tf' ? ' two' : ''), 'aria-label': 'وەڵامەکان', onkeydown: e => { keyed = e.key.startsWith('Arrow'); if (e.key === 'Enter' && held !== null) { keyed = false; pick(held); } } }, ...list.map(([t, v]) => el('label', {},
+        el('input', { type: 'radio', name: 'a', onchange: () => pick(v) }), s.kind === 'mcq' && dot(), ku(t))));
     show([bar(s.title, info, segs), el('div', { className: 'stage' }, el('div', { className: 'ask' }, el('h2', {}, ku(s.q.q))),
-      el('fieldset', { className: 'opts' + (s.kind === 'tf' ? ' two' : ''), 'aria-label': 'وەڵامەکان' }, ...list.map(([t, v]) => el('label', {},
-        el('input', { type: 'radio', name: 'a', checked: me.answers[s.q.id] === v, onchange: () => { me.answers[s.q.id] = v; keep(); go.disabled = false; } }), s.kind === 'mcq' && dot(), ku(t)))),
-      el('div', { className: 'push' }, go))]);
+      box, me.perQ ? el('div', { className: 'left', role: 'timer' }, secs, el('span', {}, 'چرکە ماوە')) : null)]);
     if (me.perQ) {
       me.until ||= now() + me.perQ * 1000; keep();
       segs.classList.add('run');
       const paint = () => {
         const left = Math.max(0, me.until - now()), sec = Math.ceil(left / 1000);
-        cur.style.setProperty('--v', 1 - left / (me.perQ * 1000)); segs.classList.toggle('low', sec <= 5);
-        info.textContent = `${ku(sec)} چرکە ماوە`;
-        if (!left) next(); else guard();
+        cur.style.setProperty('--v', 1 - left / (me.perQ * 1000)); segs.classList.toggle('low', sec <= 10);
+        secs.textContent = ku(sec); secs.parentNode.classList.toggle('low', sec <= 10);
+        if (!left) { gone = true; next(); } else guard();
       };
       tick = setInterval(paint, 100); paint();
       return;
