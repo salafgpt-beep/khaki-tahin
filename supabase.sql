@@ -19,6 +19,9 @@ create table if not exists khaki.hits    (k text primary key, n int not null, un
 create table if not exists khaki.images  (id text primary key, data text not null, at timestamptz not null default now());
 alter table khaki.images enable row level security;
 alter table khaki.people add column if not exists ans jsonb;
+-- "phone" is the key of a participant: a mobile number in old rounds, now "d" + the id of the device.
+alter table khaki.people add column if not exists city text not null default '';
+alter table khaki.people add column if not exists note text not null default '';
 alter table khaki.docs enable row level security;    alter table khaki.papers enable row level security;
 alter table khaki.people enable row level security;  alter table khaki.winners enable row level security;
 alter table khaki.logins enable row level security;  alter table khaki.hits enable row level security;
@@ -107,7 +110,7 @@ end $$;
 create or replace function khaki.winners_of(r text) returns jsonb language sql stable set search_path = '' as
 $$ select coalesce(jsonb_agg(body order by (body->>'at')::bigint desc), '[]') from khaki.winners where round = r $$;
 create or replace function khaki.people_of(r text) returns jsonb language sql stable set search_path = '' as
-$$ select coalesce(jsonb_agg(jsonb_build_object('name', name, 'phone', phone, 'at', at, 'done', done) order by at), '[]') from khaki.people where round = r $$;
+$$ select coalesce(jsonb_agg(jsonb_build_object('name', name, 'city', city, 'note', note, 'phone', phone, 'at', at, 'done', done) order by at), '[]') from khaki.people where round = r $$;
 
 -- One participant's paper with the right answers beside their own.
 create or replace function khaki.review(rv int, ans jsonb) returns jsonb language sql stable set search_path = '' as
@@ -146,7 +149,7 @@ begin
     return jsonb_build_object('now', khaki.now_ms(), 'status', khaki.status(c), 'round', jsonb_build_object('id', r, 'title', c->'round'->'title', 'endsAt', c->'round'->'endsAt', 'startsAt', case when (c->'round'->>'opened')::boolean then c->'round'->'startsAt' end),
       'counts', jsonb_build_object('mcq', jsonb_array_length(c->'mcq'), 'tf', jsonb_array_length(c->'tf'), 'total', n, 'need', khaki.need(n, (c->>'passPercent')::numeric)),
       'pass', c->'passPercent', 'perQ', c->'perQ', 'prize', c->'prize', 'about', c->'about', 'items', c->'items', 'photos', coalesce(c->'photos', '[]'), 'site', coalesce(c->'site', '{}'),
-      'winners', (select coalesce(jsonb_agg(jsonb_build_object('name', y->>'name', 'phone', left(y->>'phone', 4) || '•••' || right(y->>'phone', 3))), '[]') from jsonb_array_elements(x) y where (y->>'shown')::boolean));
+      'winners', (select coalesce(jsonb_agg(jsonb_build_object('name', y->>'name', 'city', coalesce(y->>'city', ''), 'phone', case when y->>'phone' like '0%' then left(y->>'phone', 4) || '•••' || right(y->>'phone', 3) else '' end)), '[]') from jsonb_array_elements(x) y where (y->>'shown')::boolean));
 
   elsif action = 'image' then
     select data into s from khaki.images where id = b->>'id'; if not found then perform khaki.fail('gone'); end if;
@@ -156,17 +159,28 @@ begin
     perform khaki.limit_hits('s:' || ip, 60, 60);
     if khaki.status(c) <> 'open' then perform khaki.fail('closed'); end if;
     nm := khaki.txt(b, 'name', 60); if length(nm) < 2 then perform khaki.fail('bad_name'); end if;
-    p := khaki.phone(b->>'phone'); if p is null then perform khaki.fail('bad_phone'); end if;
+    if b ? 'dev' then
+      if length(khaki.txt(b, 'city', 40)) < 2 then perform khaki.fail('bad_city'); end if;
+      if coalesce(b->>'dev', '') !~ '^[0-9a-f]{20}$' then perform khaki.fail('bad_device'); end if;
+      p := 'd' || (b->>'dev');
+    else p := khaki.phone(b->>'phone'); if p is null then perform khaki.fail('bad_phone'); end if;
+    end if;
     s := khaki.rid(12);
     insert into khaki.papers values ((c->>'rev')::int, jsonb_build_object('mcq', c->'mcq', 'tf', c->'tf', 'pass', c->'passPercent')) on conflict do nothing;
-    insert into khaki.people (round, phone, name, sess, rev, at) values (r, p, nm, s, (c->>'rev')::int, khaki.now_ms()) on conflict do nothing;
+    insert into khaki.people (round, phone, name, city, sess, rev, at) values (r, p, nm, khaki.txt(b, 'city', 40), s, (c->>'rev')::int, khaki.now_ms()) on conflict do nothing;
     if not found then perform khaki.fail('already'); end if;
-    return jsonb_build_object('sess', s, 'phone', p, 'name', nm, 'round', r, 'perQ', c->'perQ', 'tips', c->'tips',
+    return jsonb_build_object('sess', s, 'phone', p, 'name', nm, 'city', khaki.txt(b, 'city', 40), 'round', r, 'perQ', c->'perQ', 'tips', c->'tips',
       'mcq', (select coalesce(jsonb_agg(q - 'a' order by i), '[]') from jsonb_array_elements(c->'mcq') with ordinality z(q, i)),
       'tf', (select coalesce(jsonb_agg(q - 'a' order by i), '[]') from jsonb_array_elements(c->'tf') with ordinality z(q, i)));
 
+  elsif action = 'note' then
+    perform khaki.limit_hits('n:' || ip, 30, 60);
+    update khaki.people set note = khaki.txt(b, 'note', 600) where round = b->>'round' and phone = b->>'phone' and sess = b->>'sess';
+    if not found then perform khaki.fail('gone'); end if;
+    return '{"ok":true}';
+
   elsif action = 'submit' then
-    p := khaki.phone(b->>'phone');
+    p := coalesce(khaki.phone(b->>'phone'), b->>'phone');
     select * into e from khaki.people where round = b->>'round' and phone = p and sess = b->>'sess' for update;
     if not found then perform khaki.fail('gone'); end if;
     if e.done is null then
@@ -240,11 +254,12 @@ begin
   when 'admin/removePerson' then delete from khaki.people where round = r and phone = b->>'phone';
   when 'admin/renamePerson' then
     nm := khaki.txt(b, 'name', 60); if length(nm) < 2 then perform khaki.fail('bad_name'); end if;
-    update khaki.people set name = nm where round = r and phone = b->>'phone'; if not found then perform khaki.fail('gone'); end if;
-    update khaki.winners set body = body || jsonb_build_object('name', nm) where round = r and phone = b->>'phone';
+    s := khaki.txt(b, 'city', 40);
+    update khaki.people set name = nm, city = s where round = r and phone = b->>'phone'; if not found then perform khaki.fail('gone'); end if;
+    update khaki.winners set body = body || jsonb_build_object('name', nm, 'city', s) where round = r and phone = b->>'phone';
   when 'admin/person' then
     select * into e from khaki.people where round = coalesce(b->>'round', r) and phone = b->>'phone'; if not found then perform khaki.fail('gone'); end if;
-    return jsonb_build_object('name', e.name, 'phone', e.phone, 'at', e.at, 'done', e.done, 'review', khaki.review(e.rev, e.ans));
+    return jsonb_build_object('name', e.name, 'city', e.city, 'note', e.note, 'phone', e.phone, 'at', e.at, 'done', e.done, 'review', khaki.review(e.rev, e.ans));
   when 'admin/clearPeople' then delete from khaki.people where round = r; delete from khaki.winners where round = r;
   when 'admin/newRound' then
     select count(*), count(*) filter (where (done->>'ok')::boolean) into m, t from khaki.people where round = r;
@@ -264,7 +279,7 @@ begin
     select count(*), jsonb_agg(q.name order by q.at, q.phone) into n, names from khaki.people q where q.round = r and (q.done->>'ok')::boolean and not exists (select from khaki.winners v where v.round = r and v.phone = q.phone);
     if n = 0 then perform khaki.fail('no_pool'); end if;
     select q.* into w from khaki.people q where q.round = r and (q.done->>'ok')::boolean and not exists (select from khaki.winners v where v.round = r and v.phone = q.phone) order by q.at, q.phone offset khaki.pick(n) limit 1;
-    x := jsonb_build_object('name', w.name, 'phone', w.phone, 'code', w.done->'code', 'at', khaki.now_ms(), 'from', n, 'shown', false);
+    x := jsonb_build_object('name', w.name, 'city', w.city, 'phone', w.phone, 'code', w.done->'code', 'at', khaki.now_ms(), 'from', n, 'shown', false);
     insert into khaki.winners values (r, w.phone, x);
     return jsonb_build_object('winner', x, 'names', names, 'count', n);
   when 'admin/showWinner' then

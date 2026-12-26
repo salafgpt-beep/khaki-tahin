@@ -78,7 +78,7 @@ main h2{font-size:25px;color:var(--cta)}main h3{font-size:18px;margin:30px 0 12p
 @media(hover:hover){.btn.bad:not(:disabled):hover{background:#9A2F1C!important;border-color:#9A2F1C!important;color:#fff}}
 .start{background:var(--olive2);color:#fff;padding:20px;border-radius:6px;margin:16px 0;display:grid;gap:6px}.start b{font:700 19px/1.6 var(--kufi)}.start p{color:#E5E9D3}.start .btn{margin-top:10px;background:#D29A48;border-color:#D29A48;color:var(--ink)}
 .when{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 8px}.when label{grid-column:span 2}.when label:nth-child(n+4){grid-column:span 3}.when small{display:block;color:var(--soft);font-size:13.5px}.when select{width:100%;min-height:50px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.two{display:grid;gap:16px}.sumup div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.said{white-space:pre-line;overflow-wrap:anywhere;border-inline-start:2px solid var(--olive);padding-inline-start:10px;margin:6px 0}.dup{color:var(--bad)}.two{display:grid;gap:16px}.sumup div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
 .prod{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #D9C9AE;align-items:center}.prod b{display:block;font:700 18px/1.6 var(--kufi)}.prod small{color:var(--soft);display:block}.prod strong{display:block;color:var(--olive);font-size:18px}.prod .acts{display:flex;margin-inline-start:-12px}
 .pic{height:138px;border-radius:6px;overflow:hidden;background:linear-gradient(#F3F4E2,#CFD8AE);display:grid;place-items:center}.pic img{height:120px;width:auto}.pic img.own{width:100%;height:100%;object-fit:cover}.pic.big{height:230px;margin-bottom:10px}.pic.big:has(.own){height:auto;aspect-ratio:1}.pic.big img{height:206px}.pic.big img.own{height:100%}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.gal div{position:relative}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--tint)}.gal .ib{position:absolute;bottom:6px;left:6px;background:#FFFEFB}
@@ -320,8 +320,8 @@ const GROUPS = [
   ['لۆگۆ و وێنەکان', [['imgLogo', 'لۆگۆ', 'img', 500, 'logo.webp'], ['imgHero', 'وێنەی پەڕەی پێشوازی', 'img', 1400, 'hero.webp'], ['imgBanner', 'وێنەی کارتی پێشبڕکێ', 'img', 1100, 'banner.webp'], ['imgAbout', 'وێنەی پەڕەی دەربارە', 'img', 1000, 'field.webp']]],
   ['ڕەنگەکان', [['cMain', 'ڕەنگی سەرەکی', 'color'], ['cQuiz', 'ڕەنگی پێشبڕکێ', 'color'], ['cOrder', 'ڕەنگی داواکردن', 'color'], ['cAbout', 'ڕەنگی دەربارە', 'color'], ['cBg', 'پاشبنەما', 'color']]],
   ['بەشەکان: پیشاندان و ناوەکانیان', [['welcomeOn', 'پەڕەی پێشوازی', 'on'], ['quizOn', 'بەشی پێشبڕکێ', 'on'], ['orderOn', 'بەشی داواکردن', 'on'], ['aboutOn', 'بەشی دەربارە', 'on'], ['howOn', '«چۆن بەشداری دەکەیت؟»', 'on'], ['photosOn', 'وێنەکانی پەڕەی سەرەکی', 'on'], ['tabHome', 'ناوی بەشی یەکەم'], ['tabQuiz', 'ناوی بەشی پێشبڕکێ'], ['tabOrder', 'ناوی بەشی داواکردن'], ['tabAbout', 'ناوی بەشی دەربارە']]],
-  ['دەقەکانی پەڕەی سەرەکی', [['openTitle', 'کاتێک پێشبڕکێکە کراوەیە'], ['startBtn', 'دوگمەی دەستپێکردن'], ['soonTitle', 'پێش دەستپێکردن'], ['soonText', 'پێش دەستپێکردن، دێڕی دووەم'], ['soonBtn', 'پێش دەستپێکردن، دوگمە'], ['endTitle', 'دوای کۆتاییهاتن'], ['endText', 'دوای کۆتاییهاتن، دێڕی دووەم'], ['goodsTitle', 'سەردێڕی بەرهەمەکان'], ['howTitle', 'سەردێڕی هەنگاوەکان'], ['how1', 'هەنگاوی ١'], ['how1s', 'هەنگاوی ١، ڕوونکردنەوە'], ['how2', 'هەنگاوی ٢'], ['how3', 'هەنگاوی ٣'], ['wonTitle', 'سەردێڕی براوەکان']]],
-  ['دەقەکانی پێشبڕکێ', [['entryTitle', 'پەڕەی ناونووسین'], ['entryText', 'پەڕەی ناونووسین، ڕوونکردنەوە', 'long'], ['mcqTitle', 'ناوی بەشی هەڵبژاردن'], ['mcqText', 'ڕوونکردنەوەی بەشی هەڵبژاردن'], ['tfTitle', 'ناوی بەشی ڕاست و هەڵە'], ['tfText', 'ڕوونکردنەوەی بەشی ڕاست و هەڵە'], ['winText', 'بۆ کەسێک کە دەرچووە'], ['loseText', 'بۆ کەسێک کە دەرنەچووە'], ['keepText', 'ئاگاداری لە ژێر کۆدەکە'], ['shareText', 'نامەی هاوبەشیکردن. {نمرە} دەبێتە نمرەکە', 'long']]],
+  ['دەقەکانی پەڕەی سەرەکی', [['openTitle', 'کاتێک پێشبڕکێکە کراوەیە'], ['startBtn', 'دوگمەی دەستپێکردن'], ['soonTitle', 'پێش دەستپێکردن'], ['soonText', 'پێش دەستپێکردن، دێڕی دووەم'], ['soonBtn', 'پێش دەستپێکردن، دوگمە'], ['endTitle', 'دوای کۆتاییهاتن'], ['endText', 'دوای کۆتاییهاتن، دێڕی دووەم'], ['goodsTitle', 'سەردێڕی بەرهەمەکان'], ['howTitle', 'سەردێڕی هەنگاوەکان'], ['how1', 'هەنگاوی ١'], ['how1s', 'هەنگاوی ١، ڕوونکردنەوە'], ['how2', 'هەنگاوی ٢'], ['how3', 'هەنگاوی ٣'], ['wonTitle', 'سەردێڕی براوەکان'], ['wonText', 'ڕێنمایی بۆ براوەکان']]],
+  ['دەقەکانی پێشبڕکێ', [['entryTitle', 'پەڕەی ناونووسین'], ['entryText', 'پەڕەی ناونووسین، ڕوونکردنەوە', 'long'], ['mcqTitle', 'ناوی بەشی هەڵبژاردن'], ['mcqText', 'ڕوونکردنەوەی بەشی هەڵبژاردن'], ['tfTitle', 'ناوی بەشی ڕاست و هەڵە'], ['tfText', 'ڕوونکردنەوەی بەشی ڕاست و هەڵە'], ['winText', 'بۆ کەسێک کە دەرچووە'], ['loseText', 'بۆ کەسێک کە دەرنەچووە'], ['keepText', 'ئاگاداری لە ژێر کۆدەکە'], ['noteOn', 'خەڵک بتوانن تێبینی بنووسن', 'on'], ['noteTitle', 'سەردێڕی تێبینی'], ['noteText', 'ڕوونکردنەوەی تێبینی'], ['shareText', 'نامەی هاوبەشیکردن. {نمرە} دەبێتە نمرەکە', 'long']]],
   ['داواکردن و دەربارە', [['orderMsg', 'سەرەتای نامەی داواکاری'], ['aboutTitle', 'سەردێڕی دەربارە'], ['about', 'ناساندنی تەحینەکە', 'about']]],
 ];
 const openG = new Set();
@@ -368,7 +368,7 @@ function settings() {
       el('div', {}, el('label', { className: 'chk' }, f.on, 'کات بۆ هەر پرسیارێک دابنێ'), per), pf,
       field('بەشداربوو کەی وەڵامە ڕاستەکان ببینێت؟', f.rev, 'ئەگەر ڕاستەوخۆ بیبینێت، دەتوانێت پێش داخستنی خولەکە وەڵامەکان بۆ کەسانی تر بنێرێت.'),
       field('خەڵاتەکە', f.prize, 'لە پەڕەی سەرەکی دەردەکەوێت. بەتاڵ بێت، پیشان نادرێت.'), el('button', { className: 'btn' }, 'پاشەکەوت بکە')),
-    el('h3', {}, 'خولی نوێ'), el('p', { className: 'note' }, 'بەشداربووانی ئەم خولە دەچنە ئەرشیفەوە و هەمان ژمارەکان دەتوانن دووبارە بەشداری بکەن. خولە نوێیەکە تا خۆت دەستی پێ نەکەیت، داخراو دەبێت.'),
+    el('h3', {}, 'خولی نوێ'), el('p', { className: 'note' }, 'بەشداربووانی ئەم خولە دەچنە ئەرشیفەوە و هەمان کەسەکان دەتوانن دووبارە بەشداری بکەن. خولە نوێیەکە تا خۆت دەستی پێ نەکەیت، داخراو دەبێت.'),
     el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: newRound }, 'خولێکی نوێ ئامادە بکە'))];
 }
 /* Products and pictures */
@@ -424,31 +424,34 @@ function password() {
 }
 
 /* Participants */
-const person = (p, del) => el('div', { className: 'who' }, el('div', { className: del ? 'tap' : null, role: del && 'button', tabIndex: del ? 0 : -1, onclick: del && (() => onePerson(p)), onkeydown: del && (e => e.key === 'Enter' && onePerson(p)) }, el('b', {}, p.name), el('small', {}, tel(p.phone)), el('small', {}, p.done ? [when(p.done.at), p.done.code && '، ', p.done.code && el('span', { className: 'ltr' }, p.done.code)] : 'تەواوی نەکردووە')),
-  el('div', {}, el('div', { className: 'n' + (p.done?.ok ? ' ok' : '') }, p.done ? ku(over100(p.done)) + ' لە ١٠٠' : '', p.done && el('small', {}, `${ku(p.done.score)} وەڵامی ڕاست لە ${ku(p.done.total)}`)), del && ib('trash-2', 'سڕینەوە', () => ask('ئەم بەشداربووە بسڕدرێتەوە؟', `${p.name}. دوای سڕینەوە، بە هەمان ژمارە دەتوانێت دووبارە بەشداری بکات.`, 'بیسڕەوە', act('removePerson', { phone: p.phone }, 'سڕایەوە')), false, true)));
+// Old rounds were entered with a phone number, new ones with a city.
+const from = p => p.city || (/^0/.test(p.phone) ? tel(p.phone) : '');
+const same = p => (p.name + '|' + (p.city || '')).replace(/\s+/g, ' ').trim(), twin = p => D.people.filter(x => same(x) === same(p)).length > 1;
+const person = (p, del) => el('div', { className: 'who' }, el('div', { className: del ? 'tap' : null, role: del && 'button', tabIndex: del ? 0 : -1, onclick: del && (() => onePerson(p)), onkeydown: del && (e => e.key === 'Enter' && onePerson(p)) }, el('b', {}, p.name), el('small', {}, from(p), del && twin(p) && el('span', { className: 'dup' }, '، ناوێکی هاوشێوە هەیە')), p.note && el('p', { className: 'said' }, p.note), el('small', {}, p.done ? [when(p.done.at), p.done.code && '، ', p.done.code && el('span', { className: 'ltr' }, p.done.code)] : 'تەواوی نەکردووە')),
+  el('div', {}, el('div', { className: 'n' + (p.done?.ok ? ' ok' : '') }, p.done ? ku(over100(p.done)) + ' لە ١٠٠' : '', p.done && el('small', {}, `${ku(p.done.score)} وەڵامی ڕاست لە ${ku(p.done.total)}`)), del && ib('trash-2', 'سڕینەوە', () => ask('ئەم بەشداربووە بسڕدرێتەوە؟', `${p.name}. ئەنجام و کۆدەکەی بۆ هەمیشە دەسڕێنەوە.`, 'بیسڕەوە', act('removePerson', { phone: p.phone }, 'سڕایەوە')), false, true)));
 const sorted = l => [...l].sort((a, b) => (b.done ? over100(b.done) : -1) - (a.done ? over100(a.done) : -1) || (a.done?.at || a.at) - (b.done?.at || b.at));
 async function onePerson(p) {
   let r; try { r = await api('person', { phone: p.phone }); } catch (e) { return toast(msg(e)); }
-  const n = el('input', { type: 'text', value: r.name, maxLength: 60, required: true }), say = (q, v) => v == null ? 'وەڵامی نەداوەتەوە' : q.opts ? q.opts[v] : v ? 'ڕاست' : 'هەڵە';
-  dialog('زانیاریی بەشداربوو', el('div', { style: 'display:grid;gap:16px' }, field('ناو', n), el('p', {}, 'ژمارە: ', tel(r.phone)), r.done ? el('p', {}, `نمرە: ${ku(over100(r.done))} لە ١٠٠`) : el('p', {}, 'هێشتا تەواوی نەکردووە.'),
+  const n = el('input', { type: 'text', value: r.name, maxLength: 60, required: true }), city = el('input', { type: 'text', value: r.city || '', maxLength: 40 }), say = (q, v) => v == null ? 'وەڵامی نەداوەتەوە' : q.opts ? q.opts[v] : v ? 'ڕاست' : 'هەڵە';
+  dialog('زانیاریی بەشداربوو', el('div', { style: 'display:grid;gap:16px' }, field('ناو', n), field('شار', city), /^0/.test(r.phone) && el('p', {}, 'ژمارە: ', tel(r.phone)), r.done?.code && el('p', {}, 'کۆد: ', el('span', { className: 'ltr' }, r.done.code)), r.note && el('p', { className: 'said' }, r.note), r.done ? el('p', {}, `نمرە: ${ku(over100(r.done))} لە ١٠٠`) : el('p', {}, 'هێشتا تەواوی نەکردووە.'),
     r.review ? el('ol', { className: 'ans' }, ...r.review.map((q, i) => el('li', {}, el('span', {}, `${ku(i + 1)}. ${ku(q.q)}`), q.mine === q.a ? el('b', { className: 'g' }, ku(say(q, q.a))) : el('div', {}, q.mine == null ? el('small', {}, say(q, null)) : el('s', {}, ku(say(q, q.mine))), ' ', el('b', { className: 'g' }, ku(say(q, q.a))))))) : null),
-  'پاشەکەوت بکە', async () => { if (n.value.trim() !== r.name) { take(await api('renamePerson', { phone: p.phone, name: n.value })); toast('ناوەکە گۆڕدرا'); } });
+  'پاشەکەوت بکە', async () => { if (n.value.trim() !== r.name || city.value.trim() !== (r.city || '')) { take(await api('renamePerson', { phone: p.phone, name: n.value, city: city.value })); toast('پاشەکەوت کرا'); } });
 }
 function people() {
-  const all = D.people, ok = all.filter(p => p.done?.ok), box = el('div');
+  const all = D.people, ok = all.filter(p => p.done?.ok), noted = all.filter(p => p.note), box = el('div');
   const fill = () => {
-    const s = lat(find.trim()), l = sorted(only === 'ok' ? ok : all).filter(p => !s || p.name.includes(s) || p.phone.includes(s));
-    box.replaceChildren(...(l.length ? l.slice(0, 300).map(p => person(p, true)) : [el('p', { className: 'none' }, s ? 'هیچ ناوێک نەدۆزرایەوە.' : only === 'ok' ? 'هێشتا کەس بۆ تیروپشک دەرنەچووە.' : 'هێشتا کەس بەشداری نەکردووە.')]), l.length > 300 ? el('p', { className: 'note' }, `٣٠٠ ناوی یەکەم لە ${ku(l.length)} پیشان دراوە. بۆ ئەوانی تر بگەڕێ.`) : '');
+    const s = lat(find.trim()), l = sorted(only === 'ok' ? ok : only === 'note' ? noted : all).filter(p => !s || p.name.includes(find.trim()) || (p.city || '').includes(find.trim()) || (/^0/.test(p.phone) && p.phone.includes(s)) || (p.done?.code || '').includes(s.toUpperCase()));
+    box.replaceChildren(...(l.length ? l.slice(0, 300).map(p => person(p, true)) : [el('p', { className: 'none' }, s ? 'هیچ ناوێک نەدۆزرایەوە.' : only === 'note' ? 'هێشتا کەس تێبینی نەنووسیوە.' : only === 'ok' ? 'هێشتا کەس بۆ تیروپشک دەرنەچووە.' : 'هێشتا کەس بەشداری نەکردووە.')]), l.length > 300 ? el('p', { className: 'note' }, `٣٠٠ ناوی یەکەم لە ${ku(l.length)} پیشان دراوە. بۆ ئەوانی تر بگەڕێ.`) : '');
   };
   fill();
   return [el('h2', {}, 'بەشداربووان'), el('div', { className: 'tally' }, el('span', {}, el('b', {}, ku(all.length)), ' بەشداربوو'), el('span', {}, el('b', {}, ku(ok.length)), ' لە تیروپشکدا')),
-    el('div', { className: 'tools field' }, el('input', { type: 'search', placeholder: 'ناو یان ژمارە', 'aria-label': 'گەڕان', value: find, oninput: e => { find = e.target.value; fill(); } }),
-      el('select', { 'aria-label': 'پیشاندان', onchange: e => { only = e.target.value; fill(); } }, el('option', { value: 'ok', selected: only === 'ok' }, 'دەرچووان'), el('option', { value: 'all', selected: only === 'all' }, 'هەموو'))), box,
-    all.length ? el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: async e => { const text = sorted(all).map(p => [p.name, p.phone, p.done ? over100(p.done) : '', p.done?.code || ''].join('\t')).join('\n'); try { await navigator.clipboard.writeText('ناو\tژمارە\tنمرە\tکۆد\n' + text); toast('لیستەکە کۆپی کرا. دەتوانیت لە Excel دایبنێیت'); } catch { toast('کۆپی نەکرا'); } } }, 'لیستەکە کۆپی بکە'),
+    el('div', { className: 'tools field' }, el('input', { type: 'search', placeholder: 'ناو، شار یان کۆد', 'aria-label': 'گەڕان', value: find, oninput: e => { find = e.target.value; fill(); } }),
+      el('select', { 'aria-label': 'پیشاندان', onchange: e => { only = e.target.value; fill(); } }, el('option', { value: 'ok', selected: only === 'ok' }, 'دەرچووان'), el('option', { value: 'all', selected: only === 'all' }, 'هەموو'), el('option', { value: 'note', selected: only === 'note' }, `تێبینییەکان (${ku(noted.length)})`))), box,
+    all.length ? el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: async e => { const text = sorted(all).map(p => [p.name, p.city || (/^0/.test(p.phone) ? p.phone : ''), p.done ? over100(p.done) : '', p.done?.code || '', (p.note || '').replace(/\s+/g, ' ')].join('\t')).join('\n'); try { await navigator.clipboard.writeText('ناو\tشار\tنمرە\tکۆد\tتێبینی\n' + text); toast('لیستەکە کۆپی کرا. دەتوانیت لە Excel دایبنێیت'); } catch { toast('کۆپی نەکرا'); } } }, 'لیستەکە کۆپی بکە'),
       el('button', { className: 'btn bad', onclick: () => ask('هەموو بەشداربووان بسڕدرێنەوە؟', `${ku(all.length)} بەشداربوو و براوەکانی ئەم خولە بۆ هەمیشە دەسڕێنەوە.`, 'هەموویان بسڕەوە', act('clearPeople', {}, 'سڕانەوە')) }, 'سڕینەوەی هەموو بەشداربووان')) : null,
     el('h3', {}, 'ئەرشیفی خولەکان'), ...(D.archive.length ? D.archive.map(a => el('div', { className: 'who' }, el('div', {}, el('b', {}, a.title), el('small', {}, `${ku(a.people)} بەشداربوو، ${ku(a.passed)} دەرچوو`), el('small', {}, 'تا ' + when(a.to))),
       el('div', {}, el('button', { className: 'lk', onclick: async () => { try { const r = await api('archived', { id: a.id }); dialog(a.title, el('div', {}, ...r.winners.map(w => el('p', {}, 'براوە: ', el('b', {}, w.name))), ...sorted(r.people).slice(0, 300).map(p => person(p))), 'داخستن', async () => {}); } catch (e) { toast(msg(e)); } } }, 'بینین'), ' ',
-        el('button', { className: 'lk bad', onclick: () => ask('ئەم ئەرشیفە بسڕدرێتەوە؟', `هەموو ناو و ژمارەکانی «${a.title}» بۆ هەمیشە دەسڕێنەوە.`, 'بیسڕەوە', act('removeArchive', { id: a.id }, 'سڕایەوە')) }, 'سڕینەوە')))) : [el('p', { className: 'note' }, 'کاتێک خولێکی نوێ دەست پێ دەکەیت، خولی کۆن دێتە ئێرە.')])];
+        el('button', { className: 'lk bad', onclick: () => ask('ئەم ئەرشیفە بسڕدرێتەوە؟', `هەموو ناو و ئەنجامەکانی «${a.title}» بۆ هەمیشە دەسڕێنەوە.`, 'بیسڕەوە', act('removeArchive', { id: a.id }, 'سڕایەوە')) }, 'سڕینەوە')))) : [el('p', { className: 'note' }, 'کاتێک خولێکی نوێ دەست پێ دەکەیت، خولی کۆن دێتە ئێرە.')])];
 }
 
 /* Raffle */
@@ -458,13 +461,12 @@ function raffle() {
   return [el('h2', {}, 'تیروپشک'), el('p', { className: 'note' }, n ? `${ku(n)} ناو لە تیروپشکەکەدان. هەر ناوێک یەک هەلی یەکسانی هەیە.` : 'هێشتا هیچ ناوێک لە تیروپشکەکەدا نییە.'),
     D.status === 'open' && n ? el('p', { className: 'note' }, 'پێشبڕکێکە هێشتا کراوەیە. باشترە سەرەتا دایبخەیت، تا هەموو بەشداربووان هەلی یەکسانیان هەبێت.') : null,
     el('div', { className: 'acts2' }, el('button', { className: 'btn', disabled: !n, onclick: stage }, 'شاشەی تیروپشک بکەوە')),
-    el('p', { className: 'note' }, 'پێش دەستپێکردن، تۆمارکردنی شاشەی مۆبایلەکەت دابگیرسێنە. لەسەر شاشەکە ژمارە مۆبایلەکان بە تەواوی دەرناکەون.'),
-    el('h3', {}, 'براوەکانی ئەم خولە'), ...(D.winners.length ? D.winners.map(w => el('div', { className: 'who' }, el('div', {}, el('b', {}, w.name), el('small', {}, tel(w.phone), '، ', el('span', { className: 'ltr' }, w.code)), el('small', {}, `${when(w.at)}، لە نێوان ${ku(w.from)} ناودا`),
+    el('p', { className: 'note' }, 'پێش دەستپێکردن، تۆمارکردنی شاشەی مۆبایلەکەت دابگیرسێنە. لەسەر شاشەکە تەنها دوو پیتی کۆتایی کۆدی براوەکە دەردەکەوێت. کاتێک کەسێک دەڵێت براوەیە، داوای کۆدە تەواوەکەی لێ بکە و لەگەڵ ئەوەی خوارەوە بەراوردی بکە.'),
+    el('h3', {}, 'براوەکانی ئەم خولە'), ...(D.winners.length ? D.winners.map(w => el('div', { className: 'who' }, el('div', {}, el('b', {}, w.name), el('small', {}, from(w), '، ', el('span', { className: 'ltr' }, w.code)), el('small', {}, `${when(w.at)}، لە نێوان ${ku(w.from)} ناودا`),
       el('label', { className: 'chk' }, el('input', { type: 'checkbox', checked: w.shown, onchange: e => act('showWinner', { phone: w.phone, shown: e.target.checked }, 'پاشەکەوت کرا')().catch(x => toast(msg(x))) }), 'ناوی لە ماڵپەڕەکە پیشان بدە')),
       el('button', { className: 'lk bad', onclick: () => ask('ئەم براوەیە لاببرێت؟', `${w.name} دەگەڕێتەوە ناو تیروپشکەکە.`, 'لایببە', act('removeWinner', { phone: w.phone }, 'لابرا')) }, 'لابردن'))) : [el('p', { className: 'note' }, 'هێشتا براوە هەڵنەبژێردراوە.')])];
 }
 
-const mask = p => p.slice(0, 4) + '•••' + p.slice(-3);
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let lock = null;
 function stage() {
@@ -486,7 +488,7 @@ function stage() {
     const rows = l.map(n => el('div', {}, n)); reel.className = 'reel'; reel.replaceChildren(...rows);
     const done = () => {
       reel.className = 'reel end';
-      reel.replaceChildren(el('span', { className: 'win' }, el('p', {}, 'براوەی تیروپشک'), el('strong', {}, r.winner.name), el('span', { className: 'c ltr' }, r.winner.code), el('span', { className: 's' }, tel(mask(r.winner.phone))), el('span', { className: 's' }, `لە نێوان ${ku(r.count)} ناودا هەڵبژێردرا`)));
+      reel.replaceChildren(el('span', { className: 'win' }, el('p', {}, 'براوەی تیروپشک'), el('strong', {}, r.winner.name), r.winner.city && el('span', { className: 's' }, r.winner.city), el('span', { className: 'c ltr' }, 'KH-•••' + r.winner.code.slice(-2)), el('span', { className: 's' }, `لە نێوان ${ku(r.count)} ناودا هەڵبژێردرا`)));
       const left = r.count - 1;
       foot.replaceChildren(left > 0 ? el('button', { className: 'btn', onclick: () => idle(left) }, 'براوەیەکی تر') : '', out('تەواو'));
     };
