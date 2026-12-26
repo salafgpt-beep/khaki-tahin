@@ -252,14 +252,12 @@ revoke all on all functions in schema khaki from public;
 revoke all on function public.khaki_api(text, jsonb, text) from public;
 grant execute on function public.khaki_api(text, jsonb, text) to anon, authenticated;
 
--- First run only: sample questions and the setup code.
+-- First run only: an empty round and the setup code.
 insert into khaki.docs values ('cfg', jsonb_build_object('rev', 1, 'perQ', 0, 'passPercent', 75, 'prize', '',
   'round', jsonb_build_object('id', 'r' || khaki.rid(4), 'title', 'خولی یەکەم', 'startedAt', khaki.now_ms(), 'endsAt', khaki.now_ms() + 604800000, 'closed', false),
   'about', 'تەحینی خاکی خۆماڵییە و لە کونجییەوە دێت. نیشانەکەی دەستاڕە، ئەو بەردە کۆنەی کە نەوە لە دوای نەوە کونجی پێ هاڕدراوە.',
   'items', '[{"id":"tahin","name":"تەحینی خۆماڵی خاکی","size":"","price":0}]'::jsonb,
-  'mcq', '[{"id":"m1","q":"تەحین لە چی دروست دەکرێت؟","opts":["کونجی","گەنم","نۆک","بادەم"],"a":0},{"id":"m2","q":"ئەو بەردەی لە کۆندا دانەوێڵەی پێ دەهاڕدرا، چی پێ دەگوترێت؟","opts":["تەنوور","دەستاڕ","مەشکە","سێڵ"],"a":1}]'::jsonb,
-  'tf', '[{"id":"t1","q":"جیابوونەوەی ڕۆن لەسەر ڕووی تەحین شتێکی ئاساییە و مانای خراپبوونی نییە.","a":true},{"id":"t2","q":"حومس بەبێ نۆک دروست دەکرێت.","a":false}]'::jsonb,
-  'tips', '[{"id":"p1","title":"پێش خواردن تێکی بدە","text":"ئەگەر ڕۆنەکە لەسەر ڕووی تەحینەکە کۆبووەوە، بە کەوچکێکی وشک باش تێکی بدە تا وەک خۆی لێ بێتەوە.","place":"mid"}]'::jsonb))
+  'mcq', '[]'::jsonb, 'tf', '[]'::jsonb, 'tips', '[]'::jsonb))
 on conflict do nothing;
 insert into khaki.docs select 'setup', jsonb_build_object('code', upper(khaki.rid(4))) where not exists (select from khaki.docs where k = 'auth') on conflict do nothing;
 
