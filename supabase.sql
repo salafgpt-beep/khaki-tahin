@@ -56,7 +56,8 @@ begin
 end $$;
 
 create or replace function khaki.status(c jsonb) returns text language sql volatile as $$
-  select case when (c->'round'->>'closed')::boolean or (c->'round'->>'endsAt')::bigint <= khaki.now_ms() then 'closed'
+  select case when not coalesce((c->'round'->>'opened')::boolean, true) then 'empty'
+              when (c->'round'->>'closed')::boolean or (c->'round'->>'endsAt')::bigint <= khaki.now_ms() then 'closed'
               when jsonb_array_length(c->'mcq') + jsonb_array_length(c->'tf') = 0 then 'empty' else 'open' end $$;
 create or replace function khaki.need(total int, pct numeric) returns int language sql immutable as $$ select ceil(total * pct / 100)::int $$;
 
@@ -129,7 +130,7 @@ begin
     if x = '[]' then x := coalesce(khaki.winners_of((select v->0->>'id' from khaki.docs where k = 'archive')), '[]'); end if;
     return jsonb_build_object('now', khaki.now_ms(), 'status', khaki.status(c), 'round', jsonb_build_object('id', r, 'title', c->'round'->'title', 'endsAt', c->'round'->'endsAt'),
       'counts', jsonb_build_object('mcq', jsonb_array_length(c->'mcq'), 'tf', jsonb_array_length(c->'tf'), 'total', n, 'need', khaki.need(n, (c->>'passPercent')::numeric)),
-      'perQ', c->'perQ', 'prize', c->'prize', 'about', c->'about', 'items', c->'items',
+      'pass', c->'passPercent', 'perQ', c->'perQ', 'prize', c->'prize', 'about', c->'about', 'items', c->'items',
       'winners', (select coalesce(jsonb_agg(jsonb_build_object('name', y->>'name', 'phone', left(y->>'phone', 4) || '•••' || right(y->>'phone', 3))), '[]') from jsonb_array_elements(x) y where (y->>'shown')::boolean));
 
   elsif action = 'start' then
@@ -159,7 +160,7 @@ begin
       select count(*), count(*) filter (where x->(q->>'id') = q->'a') into tt, t from jsonb_array_elements(paper->'tf') q;
       needed := khaki.need(mt + tt, (paper->>'pass')::numeric);
       if m + t >= needed then code := 'KH-'; for i in 1..5 loop code := code || substr(abc, khaki.pick(length(abc)) + 1, 1); end loop; end if;
-      e.done := jsonb_build_object('at', khaki.now_ms(), 'm', m, 'mt', mt, 't', t, 'tt', tt, 'score', m + t, 'total', mt + tt, 'ok', m + t >= needed, 'need', needed, 'code', code);
+      e.done := jsonb_build_object('at', khaki.now_ms(), 'm', m, 'mt', mt, 't', t, 'tt', tt, 'score', m + t, 'total', mt + tt, 'ok', m + t >= needed, 'need', needed, 'pass', paper->'pass', 'code', code);
       select coalesce(jsonb_object_agg(q->>'id', x->(q->>'id')), '{}') into e.ans from (select jsonb_array_elements((paper->'mcq') || (paper->'tf')) q) z where jsonb_typeof(x->(q->>'id')) in ('number', 'boolean');
       update khaki.people set done = e.done, ans = e.ans where round = e.round and phone = e.phone;
     end if;
@@ -197,6 +198,11 @@ begin
   when 'admin/save' then
     if (b->>'rev') is distinct from (c->>'rev') then perform khaki.fail('conflict'); end if;
     nx := khaki.clean(b->'cfg'); x := b->'cfg'->'round'; closing := coalesce((x->>'closed')::boolean, false); was := (c->'round'->>'closed')::boolean;
+    -- A round opens only when the admin starts it, and never goes back.
+    if not coalesce((c->'round'->>'opened')::boolean, true) and coalesce((x->>'opened')::boolean, false) then
+      if jsonb_array_length(nx->'mcq') + jsonb_array_length(nx->'tf') = 0 then perform khaki.fail('no_questions'); end if;
+      c := jsonb_set(jsonb_set(c, '{round,opened}', 'true'), '{round,startedAt}', to_jsonb(khaki.now_ms()));
+    end if;
     update khaki.docs set v = nx || jsonb_build_object('rev', (c->>'rev')::int + 1, 'round', (c->'round') || jsonb_build_object(
       'title', coalesce(nullif(khaki.txt(x, 'title', 80), ''), 'خولی نوێ'), 'endsAt', khaki.num(x, 'endsAt', 0, 4000000000000, null), 'closed', closing,
       'closedAt', case when closing and not was then to_jsonb(khaki.now_ms()) when closing then c->'round'->'closedAt' end)) where k = 'cfg';
@@ -208,7 +214,7 @@ begin
     insert into khaki.docs values ('archive', ar) on conflict (k) do update set v = excluded.v;
     if (b->>'clearQuestions')::boolean then c := c || '{"mcq":[],"tf":[],"tips":[]}'; end if;
     update khaki.docs set v = c || jsonb_build_object('rev', (c->>'rev')::int + 1, 'round', jsonb_build_object('id', 'r' || khaki.rid(4), 'title', coalesce(nullif(khaki.txt(b, 'title', 80), ''), 'خولی نوێ'),
-      'startedAt', khaki.now_ms(), 'endsAt', khaki.num(b, 'endsAt', 0, 4000000000000, null), 'closed', false)) where k = 'cfg';
+      'startedAt', khaki.now_ms(), 'endsAt', khaki.num(b, 'endsAt', 0, 4000000000000, null), 'closed', false, 'opened', false)) where k = 'cfg';
   when 'admin/archived' then return jsonb_build_object('people', khaki.people_of(b->>'id'), 'winners', khaki.winners_of(b->>'id'));
   when 'admin/removeArchive' then
     ar := coalesce((select v from khaki.docs where k = 'archive'), '[]');
@@ -254,7 +260,7 @@ grant execute on function public.khaki_api(text, jsonb, text) to anon, authentic
 
 -- First run only: an empty round and the setup code.
 insert into khaki.docs values ('cfg', jsonb_build_object('rev', 1, 'perQ', 0, 'passPercent', 75, 'prize', '',
-  'round', jsonb_build_object('id', 'r' || khaki.rid(4), 'title', 'خولی یەکەم', 'startedAt', khaki.now_ms(), 'endsAt', khaki.now_ms() + 604800000, 'closed', false),
+  'round', jsonb_build_object('id', 'r' || khaki.rid(4), 'title', 'خولی یەکەم', 'startedAt', khaki.now_ms(), 'endsAt', null, 'closed', false, 'opened', false),
   'about', 'تەحینی خاکی خۆماڵییە و لە کونجییەوە دێت. نیشانەکەی دەستاڕە، ئەو بەردە کۆنەی کە نەوە لە دوای نەوە کونجی پێ هاڕدراوە.',
   'items', '[{"id":"tahin","name":"تەحینی خۆماڵی خاکی","size":"","price":0}]'::jsonb,
   'mcq', '[]'::jsonb, 'tf', '[]'::jsonb, 'tips', '[]'::jsonb))

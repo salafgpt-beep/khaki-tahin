@@ -41,6 +41,9 @@ ul,ol{list-style:none;padding:0}
 .field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--cta);box-shadow:0 0 0 3px #a86e2626}
 ::placeholder{color:#8B7A69;opacity:1}
 .err{color:#9A2F1C;font-weight:600;min-height:1.75em}.err:empty{min-height:0}
+/* Kurdish digits read left to right as one number, spaces included */
+.kn{direction:ltr;unicode-bidi:bidi-override;display:inline-block;font-variant-numeric:tabular-nums}
+.field input.kn{display:block;text-align:left}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .tabbar{position:sticky;bottom:0;z-index:6;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .tabbar button{border:0;background:none;display:grid;justify-items:center;gap:3px;padding:7px 2px 5px;min-height:58px;font:700 12.5px/1.5 var(--kufi);color:var(--soft);border-radius:12px;position:relative}
@@ -167,8 +170,8 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 <img class="ph" src="field.webp" alt="قوتووی تەحینی خاکی لە کێڵگەیەکدا" style="aspect-ratio:1/1" loading="lazy">
 <p id="about" style="font-size:18px;line-height:2;white-space:pre-line"></p>
 <div class="card lines">
-<a href="https://wa.me/9647731153524" target="_blank" rel="noopener"><span class="k">وەتسئەپ</span><b class="ltr">0773 115 3524</b></a>
-<a href="viber://chat?number=%2B9647731153524"><span class="k">ڤایبەر</span><b class="ltr">0773 115 3524</b></a>
+<a href="https://wa.me/9647731153524" target="_blank" rel="noopener"><span class="k">وەتسئەپ</span><b class="kn">٠٧٧٣ ١١٥ ٣٥٢٤</b></a>
+<a href="viber://chat?number=%2B9647731153524"><span class="k">ڤایبەر</span><b class="kn">٠٧٧٣ ١١٥ ٣٥٢٤</b></a>
 <a href="https://www.facebook.com/share/1ABNVXgV6f/" target="_blank" rel="noopener"><span class="k">فەیسبووک</span><b>پەیجی خاکی</b></a></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><img class="ph" src="pair.webp" alt="دوو قوتووی تەحینی خاکی" style="aspect-ratio:1/1" loading="lazy"><img class="ph" src="shelf.webp" alt="قوتووەکانی خاکی لەسەر ڕەفە" style="aspect-ratio:1/1" loading="lazy"></div>
 </section>
@@ -210,7 +213,7 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .label::after{transform:scaleY(-1)}
 .label img{width:96px;height:96px;margin:-54px auto 12px;position:relative}
 .label h2{font-size:27px;line-height:1.5}.label p{font-size:16.5px;color:#5B4532}
-.label .score{display:flex;justify-content:center;align-items:baseline;gap:12px;font:700 132px/1.18 var(--kufi);color:var(--olive2);margin:6px 0 2px}.label .score small{font-size:25px;color:var(--cta2)}
+.label .score{display:flex;justify-content:center;align-items:baseline;gap:12px;font:700 116px/1.2 var(--kufi);color:var(--olive2);margin:6px 0 2px}.label .score small{font-size:25px;color:var(--cta2)}
 .label footer{border-top:1px solid #2B1D1233;margin-top:18px;padding:14px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#5B4532}
 .label .code{font:700 25px/1.4 NRT,sans-serif;letter-spacing:.05em;color:var(--ink)}
 .keep{font-size:14.5px;color:var(--soft);text-align:center;margin-top:12px}
@@ -226,13 +229,13 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 
 <script type="module">
 import { call } from './api.js';
-import { ku, el, store, icon, money } from './kit.js';
+import { ku, el, store, icon, money, digits, tel, over100 } from './kit.js';
 const $ = i => document.getElementById(i), KEY = 'khaki';
 const MSG = {
   no_store: 'ماڵپەڕەکە هێشتا نەبەستراوەتەوە. فایلی config.js پڕ بکەوە.', no_sql: 'فایلی supabase.sql هێشتا لە Supabase جێبەجێ نەکراوە.', bad_key: 'کلیلی Supabase لە config.js هەڵەیە.', secret_key: 'ئەم کلیلە نهێنییە و نابێت لە ماڵپەڕدا بێت. لە Supabase بیگۆڕە و کلیلی publishable دابنێ.',
   offline: 'هێڵی ئینتەرنێت نییە. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە.', closed: 'ئەم خولە داخراوە.',
   already: 'بەم ژمارەیە پێشتر بەشداری ئەم خولە کراوە. هەر ژمارەیەک یەک جار دەتوانێت بەشداری بکات.',
-  bad_name: 'ناوەکەت بنووسە.', bad_phone: 'ژمارەکە تەواو نییە. وەک ئەمە بینووسە: 0770 123 4567',
+  bad_name: 'ناوەکەت بنووسە.', bad_phone: 'ژمارەکە تەواو نییە. وەک ئەمە بینووسە: ٠٧٧٠١٢٣٤٥٦٧',
   slow_down: 'هەوڵەکان زۆر بوون. خولەکێک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.', gone: 'بەشدارییەکەت نەدۆزرایەوە.',
 };
 const msg = e => MSG[e.code] || 'سێرڤەرەکە وەڵامی نەدایەوە. دوای کەمێک دووبارە هەوڵ بدەوە.';
@@ -269,17 +272,17 @@ function paintHome() {
   const o = shownOpen = open(), c = S.counts, done = me?.result && me.round === S.round.id;
   each('.rt', o ? 'بەشداری بکە و بچۆ ناو تیروپشک' : S.status === 'empty' ? 'پێشبڕکێی نوێ بەم زووانە' : `${S.round.title} کۆتایی هات`);
   each('.rs', o ? (S.round.endsAt ? `${S.round.title} دادەخرێت لە` : S.round.title) : S.status === 'empty' ? 'چاوەڕێمان بە' : 'سوپاس بۆ بەشداربووان');
-  gos.forEach(g => { g.disabled = !(o || done); g.textContent = done ? 'ئەنجامەکەم ببینە' : me?.sess && me.round === S.round.id && o ? 'بەردەوام بە لە پێشبڕکێ' : o ? 'دەستپێکردنی پێشبڕکێ' : 'پێشبڕکێ داخراوە'; });
+  gos.forEach(g => { g.disabled = !(o || done); g.textContent = done ? 'ئەنجامەکەم ببینە' : me?.sess && me.round === S.round.id && o ? 'بەردەوام بە لە پێشبڕکێ' : o ? 'دەستپێکردنی پێشبڕکێ' : S.status === 'empty' ? 'بەم زووانە دەست پێ دەکات' : 'پێشبڕکێ داخراوە'; });
   const row = (i, k, v) => el('div', {}, el('dt', {}, icon(i, 20), k), el('dd', {}, v));
   $('facts').replaceChildren(...(o ? [
     c.mcq ? row('list-checks', 'هەڵبژاردن', `${ku(c.mcq)} پرسیار`) : '', c.tf ? row('check', 'ڕاست و هەڵە', `${ku(c.tf)} پرسیار`) : '',
-    S.perQ ? row('clock', 'کاتی هەر پرسیارێک', `${ku(S.perQ)} چرکە`) : '', row('ticket', 'بۆ تیروپشک پێویستە', `${ku(c.need)} وەڵامی ڕاست`), S.prize ? row('gift', 'خەڵات', S.prize) : '',
+    S.perQ ? row('clock', 'کاتی هەر پرسیارێک', `${ku(S.perQ)} چرکە`) : '', row('ticket', 'بۆ تیروپشک پێویستە', `${ku(S.pass ?? 75)} لە ١٠٠`), S.prize ? row('gift', 'خەڵات', ku(S.prize)) : '',
   ] : [el('p', {}, S.status === 'empty' ? 'پەیجی فەیسبووکمان ببینە بۆ ئاگاداربوونەوە لە کاتی دەستپێکردن.' : 'ئەنجامی تیروپشکەکە لە پەیجی فەیسبووک ڕادەگەیەنرێت، و خولی داهاتوو لێرە دەست پێ دەکات.')]).filter(Boolean));
-  $('how').replaceChildren(step3(1, 'ناو و ژمارەکەت بنووسە', 'هەر ژمارەیەک لە هەر خولێکدا یەک جار'), step3(2, 'وەڵامی پرسیارەکان بدەوە', c.total ? `${ku(c.total)} پرسیارە` : 'پرسیارەکان بەم زووانە دادەنرێن'),
-    step3(3, 'بچۆ ناو تیروپشکەکەوە', c.total ? `بە ${ku(c.need)} وەڵامی ڕاست یان زیاتر` : 'ئەگەر وەڵامەکانت ڕاست بن'));
-  $('about').textContent = S.about;
+  $('how').replaceChildren(step3(1, 'ناو و ژمارەکەت بنووسە', 'هەر ژمارەیەک لە هەر خولێکدا یەک جار'), step3(2, 'وەڵامی پرسیارەکان بدەوە', o ? `${ku(c.total)} پرسیارە` : 'هەڵبژاردن، و ڕاست و هەڵە'),
+    step3(3, 'بچۆ ناو تیروپشکەکەوە', `بە نمرەی ${ku(S.pass ?? 75)} لە ١٠٠ یان زیاتر`));
+  $('about').textContent = ku(S.about);
   $('won').hidden = !S.winners.length;
-  $('wonList').replaceChildren(...S.winners.map(w => el('div', {}, el('b', {}, w.name), el('span', { className: 'ltr', style: 'color:var(--soft)' }, w.phone))));
+  $('wonList').replaceChildren(...S.winners.map(w => el('div', {}, el('b', {}, w.name), tel(w.phone))));
   paintGoods();
 }
 
@@ -296,10 +299,10 @@ function paintGoods() {
   const jar = () => el('img', { src: 'jar.webp', alt: '', width: 454, height: 961 });
   $('goods').className = 'goods' + (items().length > 1 ? ' many' : '');
   $('goods').replaceChildren(...items().map(i => el('article', { className: 'card good' }, el('div', { className: 'tile' }, jar()),
-    el('div', { className: 'meta' }, el('div', {}, el('b', {}, i.name), i.size && el('small', {}, i.size), i.price ? el('span', { className: 'pr' }, money(i.price)) : ''),
+    el('div', { className: 'meta' }, el('div', {}, el('b', {}, i.name), i.size && el('small', {}, ku(i.size)), i.price ? el('span', { className: 'pr' }, money(i.price)) : ''),
       el('button', { className: 'add', 'aria-label': `${i.name}، زیادکردن بۆ داواکاری`, onclick: () => { if (!qty(i)) setQty(i, 1); tab('order'); } }, icon('plus'))))));
   $('cart').replaceChildren(...(items().length ? items().map(i => el('div', { className: 'item' }, el('div', { className: 'th' }, jar()),
-    el('div', {}, el('b', {}, i.name), i.size && el('small', {}, i.size), i.price ? el('span', { className: 'pr' }, money(i.price)) : ''),
+    el('div', {}, el('b', {}, i.name), i.size && el('small', {}, ku(i.size)), i.price ? el('span', { className: 'pr' }, money(i.price)) : ''),
     el('div', { className: 'step' }, el('button', { type: 'button', 'aria-label': 'زیادکردن', onclick: () => setQty(i, qty(i) + 1) }, icon('plus', 18)), el('output', {}, ku(qty(i))), el('button', { type: 'button', 'aria-label': 'کەمکردنەوە', disabled: !qty(i), onclick: () => setQty(i, qty(i) - 1) }, icon('minus', 18))))) : [el('p', { style: 'padding:18px 0' }, 'لە ئێستادا هیچ بەرهەمێک بەردەست نییە.')]));
   const got = items().filter(qty), all = got.length && got.every(i => i.price);
   $('sumK').textContent = all ? 'کۆی گشتی' : 'ژمارەی قوتوو'; $('sumV').textContent = all ? money(got.reduce((s, i) => s + i.price * qty(i), 0)) : ku(got.reduce((s, i) => s + qty(i), 0));
@@ -356,7 +359,7 @@ const dot = () => el('span', { className: 'dot' }, icon('check'));
 function entry() {
   const err = el('p', { className: 'err', role: 'alert' }), btn = el('button', { className: 'btn' }, 'دەست پێ بکە');
   const n = el('input', { id: 'name', name: 'name', autocomplete: 'name', maxLength: 60, required: true });
-  const p = el('input', { id: 'phone', name: 'tel', type: 'tel', inputMode: 'tel', autocomplete: 'tel', dir: 'ltr', placeholder: '0770 123 4567', required: true });
+  const p = digits({ id: 'phone', name: 'tel', type: 'tel', inputMode: 'tel', autocomplete: 'tel', placeholder: '٠٧٧٠ ١٢٣ ٤٥٦٧', required: true });
   return [bar(S.round.title),
     el('div', { className: 'stage' }, el('h2', {}, 'ناو و ژمارەکەت بنووسە'),
       el('p', { style: 'color:var(--soft);margin-top:6px' }, 'ئەگەر لە تیروپشکدا دەرچوویت، بەم ژمارەیە پەیوەندیت پێوە دەکەین و ناوەکەت ڕادەگەیەنین. ژمارەکەت بە تەواوی بڵاو ناکرێتەوە.'),
@@ -411,16 +414,16 @@ function step() {
       el('p', { style: 'color:var(--soft);margin-top:6px' }, s.sub, me.perQ ? ` بۆ هەر پرسیارێک ${ku(me.perQ)} چرکەت هەیە.` : ''), el('div', { className: 'push' }, el('button', { className: 'btn', onclick: next }, 'با دەست پێ بکەین')))]);
   } else if (s.kind === 'tip') {
     show([bar('ئامۆژگاری', null, segs), el('div', { className: 'stage' },
-      el('div', { className: 'tip' }, el('h2', {}, s.t.title || 'ئایا دەزانیت؟'), el('p', {}, s.t.text)),
+      el('div', { className: 'tip' }, el('h2', {}, ku(s.t.title || 'ئایا دەزانیت؟')), el('p', {}, ku(s.t.text))),
       el('div', { className: 'push', style: 'margin:0' }, el('button', { className: 'btn', onclick: next }, 'بەردەوام بوون')))]);
   } else {
     const go = el('button', { className: 'btn', disabled: !(s.q.id in me.answers), onclick: next }, passed + 1 === total ? 'تەواوکردن' : 'دواتر');
     const list = s.kind === 'tf' ? [['ڕاست', true], ['هەڵە', false]] : s.q.opts.map((o, i) => [o, i]);
     const info = el('span', {}, `${ku(s.n)} لە ${ku(s.of)}`);
     cur.dataset.on = '';
-    show([bar(s.title, info, segs), el('div', { className: 'stage' }, el('div', { className: 'ask' }, el('h2', {}, s.q.q)),
+    show([bar(s.title, info, segs), el('div', { className: 'stage' }, el('div', { className: 'ask' }, el('h2', {}, ku(s.q.q))),
       el('fieldset', { className: 'opts' + (s.kind === 'tf' ? ' two' : ''), 'aria-label': 'وەڵامەکان' }, ...list.map(([t, v]) => el('label', {},
-        el('input', { type: 'radio', name: 'a', checked: me.answers[s.q.id] === v, onchange: () => { me.answers[s.q.id] = v; keep(); go.disabled = false; } }), s.kind === 'mcq' && dot(), t))),
+        el('input', { type: 'radio', name: 'a', checked: me.answers[s.q.id] === v, onchange: () => { me.answers[s.q.id] = v; keep(); go.disabled = false; } }), s.kind === 'mcq' && dot(), ku(t)))),
       el('div', { className: 'push' }, go))]);
     if (me.perQ) {
       me.until ||= now() + me.perQ * 1000; keep();
@@ -463,15 +466,15 @@ async function showResult() {
 function reviewList(r) {
   if (r.later) return el('div', { className: 'rev' }, el('p', {}, 'وەڵامە ڕاستەکان دوای داخستنی خولەکە لێرە دەردەکەون. ئەوکات هەمان پەڕە بکەوە.'));
   if (!r.review?.length) return null;
-  const say = (q, v) => v == null ? 'وەڵامت نەدایەوە' : q.opts ? q.opts[v] : v ? 'ڕاست' : 'هەڵە';
-  return el('section', { className: 'rev' }, el('h2', {}, 'وەڵامەکانت'), el('ol', {}, ...r.review.map((q, i) => { const ok = q.mine === q.a; return el('li', {}, el('i', {}, ku(i + 1)), el('div', {}, el('h3', {}, q.q),
+  const say = (q, v) => v == null ? 'وەڵامت نەدایەوە' : q.opts ? ku(q.opts[v]) : v ? 'ڕاست' : 'هەڵە';
+  return el('section', { className: 'rev' }, el('h2', {}, 'وەڵامەکانت'), el('ol', {}, ...r.review.map((q, i) => { const ok = q.mine === q.a; return el('li', {}, el('i', {}, ku(i + 1)), el('div', {}, el('h3', {}, ku(q.q)),
     ok ? el('p', { className: 'g' }, say(q, q.a), el('small', {}, 'وەڵامت دروست بوو'))
       : el('p', {}, q.mine == null ? el('small', {}, 'وەڵامت نەدایەوە') : el('s', { 'aria-label': 'وەڵامی تۆ، هەڵەیە: ' + say(q, q.mine) }, say(q, q.mine)), el('b', { 'aria-label': 'وەڵامی ڕاست: ' + say(q, q.a) }, say(q, q.a))))); })));
 }
 
 function result() {
   const r = me.result;
-  const text = `لە پێشبڕکێی تەحینی خۆماڵی خاکی ${ku(r.score)} لە ${ku(r.total)}م هێنا. تۆش خۆت تاقی بکەرەوە:`;
+  const text = `لە پێشبڕکێی تەحینی خۆماڵی خاکی نمرەی ${ku(over100(r))} لە ١٠٠م هێنا. تۆش خۆت تاقی بکەرەوە:`;
   const url = new URL('./', location.href).href.split('#')[0], share = el('button', { className: 'btn', onclick: async () => {
     try { if (navigator.share) return await navigator.share({ text, url }); } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text + ' ' + url); share.textContent = 'کۆپی کرا، ئێستا بۆ هاوڕێکانتی بنێرە'; }
@@ -481,8 +484,8 @@ function result() {
   return el('div', { className: 'stage paper' },
     el('article', { className: 'label' }, el('img', { src: 'logo.webp', alt: '', width: 96, height: 96 }),
       el('h2', {}, r.name), el('p', {}, r.ok ? 'ناوت چووە تیروپشکەوە' : 'سوپاس بۆ بەشداریت'),
-      el('strong', { className: 'score' }, ku(r.score), el('small', {}, `لە ${ku(r.total)}`)), split && r.mt && r.tt ? el('p', {}, split) : null,
-      r.ok ? el('footer', {}, el('span', {}, 'کۆدی بەشداریکردن'), el('b', { className: 'code', dir: 'ltr' }, r.code)) : el('footer', {}, el('span', {}, `بۆ چوونە ناو تیروپشک ${ku(r.need)} وەڵامی ڕاست پێویست بوو`))),
+      el('strong', { className: 'score' }, ku(over100(r)), el('small', {}, 'لە ١٠٠')), split && r.mt && r.tt ? el('p', {}, split) : null,
+      r.ok ? el('footer', {}, el('span', {}, 'کۆدی بەشداریکردن'), el('b', { className: 'code', dir: 'ltr' }, r.code)) : el('footer', {}, el('span', {}, `بۆ چوونە ناو تیروپشک نمرەی ${ku(r.pass ?? Math.ceil(r.need * 100 / r.total))} پێویست بوو`))),
     r.ok ? el('p', { className: 'keep' }, 'وێنەی شاشەکە هەڵبگرە تا کۆدەکەت لەدەست نەچێت.') : null,
     reviewList(r),
     el('div', { className: 'push' }, share, el('button', { className: 'plain', onclick: home }, 'گەڕانەوە بۆ سەرەتا')));

@@ -1,6 +1,17 @@
 // Small helpers shared by both apps.
 export const ku = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
+export const lat = s => String(s ?? '').replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15);
+export const over100 = r => r && r.total ? Math.floor(r.score * 100 / r.total) : 0;
+
+// A field that shows every digit typed or pasted into it as a Kurdish digit.
+export function digits(props) {
+  const n = el('input', { type: 'text', inputMode: 'numeric', dir: 'ltr', autocomplete: 'off', ...props, className: 'kn', value: ku(props.value ?? '') });
+  n.addEventListener('input', () => { const v = ku(n.value); if (v !== n.value) { const at = n.selectionStart; n.value = v; try { n.setSelectionRange(at, at); } catch { /* not focused */ } } });
+  return n;
+}
+export const tel = p => el('span', { className: 'kn' }, ku(p));
+
 export function el(tag, props = {}, ...kids) {
   const svg = /^(svg|path|g|circle|ellipse|rect|line|text|defs|clipPath|use)$/.test(tag);
   const n = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
