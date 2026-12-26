@@ -160,6 +160,7 @@ const api = async (a, b = {}) => {
 const take = d => { D = d; skew = d.now - Date.now(); paint(); };
 const when = t => t ? ku(new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })).replace(',', '،') : '';
 
+const eye = (...fs) => el('label', { className: 'chk' }, el('input', { type: 'checkbox', onchange: e => fs.forEach(f => f.type = e.target.checked ? 'text' : 'password') }), 'پاسۆردەکە پیشان بدە');
 /* Sign in */
 async function gate() {
   $('app').hidden = true; $('gate').hidden = false; $('gate').replaceChildren(el('img', { src: 'logo.webp', alt: '' }));
@@ -173,7 +174,7 @@ async function gate() {
     catch (e) { err.textContent = msg(e); }
   } }, !h.ready && h.needsCode && el('label', { className: 'field' }, el('span', {}, 'کۆدی دامەزراندن'), code),
   el('label', { className: 'field' }, el('span', {}, 'ژمارەی مۆبایل'), ph),
-  el('label', { className: 'field' }, el('span', {}, 'پاسۆرد'), pw, !h.ready && el('small', {}, 'لانیکەم ٦ پیت یان ژمارە. ناو و ژمارەی خەڵکی لێرەیە، بۆیە پاسۆردێکی ئاسانی وەک ١٢٣٤٥٦ دامەنێ.')),
+  el('label', { className: 'field' }, el('span', {}, 'پاسۆرد'), pw, eye(pw), !h.ready && el('small', {}, 'لانیکەم ٦ پیت یان ژمارە. ناو و ژمارەی خەڵکی لێرەیە، بۆیە پاسۆردێکی ئاسانی وەک ١٢٣٤٥٦ دامەنێ.')),
   err, el('button', { className: 'btn' }, h.ready ? 'چوونەژوورەوە' : 'دروستکردنی هەژمار')));
 }
 async function start() {
@@ -364,7 +365,7 @@ function newRound() {
 }
 function password() {
   const a = el('input', { type: 'password', dir: 'ltr', autocomplete: 'current-password', required: true }), b = el('input', { type: 'password', dir: 'ltr', autocomplete: 'new-password', required: true }), n = digits({ type: 'tel', inputMode: 'tel', autocomplete: 'username' });
-  dialog('گۆڕینی پاسۆرد و ژمارە', el('div', { style: 'display:grid;gap:18px' }, field('پاسۆردی ئێستا', a), field('پاسۆردی نوێ', b), field('ژمارەی مۆبایلی نوێ', n, 'بەتاڵی بهێڵەوە ئەگەر هەمان ژمارە دەمێنێتەوە.')), 'بیگۆڕە', async () => { token = (await api('password', { old: a.value, next: b.value, phone: n.value })).token; store.set(TK, token); toast('پاسۆردەکە گۆڕدرا'); });
+  dialog('گۆڕینی پاسۆرد و ژمارە', el('div', { style: 'display:grid;gap:18px' }, field('پاسۆردی ئێستا', a), field('پاسۆردی نوێ', b), eye(a, b), field('ژمارەی مۆبایلی نوێ', n, 'بەتاڵی بهێڵەوە ئەگەر هەمان ژمارە دەمێنێتەوە.')), 'بیگۆڕە', async () => { token = (await api('password', { old: a.value, next: b.value, phone: n.value })).token; store.set(TK, token); toast('پاسۆردەکە گۆڕدرا'); });
 }
 
 /* Participants */

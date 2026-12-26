@@ -48,6 +48,16 @@ begin
   return case when d ~ '^7[0-9]{9}$' then '0' || d end;
 end $$;
 
+-- The same password typed on a Kurdish, Persian or Latin number row is the same password.
+create or replace function khaki.pw_ok(pw text, h text) returns boolean language plpgsql volatile set search_path = '' as $$
+declare l text := translate(coalesce(pw, ''), '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'); t text;
+begin
+  foreach t in array array(select distinct unnest(array[coalesce(pw, ''), l, translate(l, '0123456789', '٠١٢٣٤٥٦٧٨٩'), translate(l, '0123456789', '۰۱۲۳۴۵۶۷۸۹')])) loop
+    if extensions.crypt(left(t, 72), h) = h then return true; end if;
+  end loop;
+  return false;
+end $$;
+
 create or replace function khaki.limit_hits(key text, max int, secs int) returns void language plpgsql set search_path = '' as $$
 declare c int;
 begin
@@ -191,7 +201,7 @@ begin
     perform khaki.limit_hits('l:' || ip, 10, 600);
     select v->>'hash' into s from khaki.docs where k = 'auth';
     -- Returned, not raised, so the failed try stays counted.
-    if s is null or extensions.crypt(left(coalesce(b->>'password', ''), 72), s) <> s or khaki.phone(b->>'phone') is distinct from (select v->>'phone' from khaki.docs where k = 'auth') then return jsonb_build_object('error', 'wrong_password'); end if;
+    if s is null or not khaki.pw_ok(b->>'password', s) or khaki.phone(b->>'phone') is distinct from (select v->>'phone' from khaki.docs where k = 'auth') then return jsonb_build_object('error', 'wrong_password'); end if;
     return khaki.login();
   end if;
 
@@ -250,7 +260,7 @@ begin
   when 'admin/password' then
     perform khaki.limit_hits('l:' || ip, 10, 600);
     select v->>'hash' into s from khaki.docs where k = 'auth';
-    if extensions.crypt(left(coalesce(b->>'old', ''), 72), s) <> s then return jsonb_build_object('error', 'wrong_password'); end if;
+    if not khaki.pw_ok(b->>'old', s) then return jsonb_build_object('error', 'wrong_password'); end if;
     if length(coalesce(b->>'next', '')) < 6 then perform khaki.fail('weak_password'); end if;
     p := khaki.phone(b->>'phone'); if p is null and btrim(coalesce(b->>'phone', '')) <> '' then perform khaki.fail('bad_phone'); end if;
     update khaki.docs set v = v || jsonb_build_object('phone', coalesce(p, v->>'phone'), 'hash', extensions.crypt(left(b->>'next', 72), extensions.gen_salt('bf', 10))) where k = 'auth';
