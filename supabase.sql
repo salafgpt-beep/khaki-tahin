@@ -16,6 +16,7 @@ create table if not exists khaki.people  (round text, phone text, name text not 
 create table if not exists khaki.winners (round text, phone text, body jsonb not null, primary key (round, phone));
 create table if not exists khaki.logins  (token text primary key, expires timestamptz not null);
 create table if not exists khaki.hits    (k text primary key, n int not null, until timestamptz not null);
+alter table khaki.people add column if not exists ans jsonb;
 alter table khaki.docs enable row level security;    alter table khaki.papers enable row level security;
 alter table khaki.people enable row level security;  alter table khaki.winners enable row level security;
 alter table khaki.logins enable row level security;  alter table khaki.hits enable row level security;
@@ -84,13 +85,19 @@ begin
     items := items || jsonb_build_array(jsonb_build_object('id', coalesce(nullif(khaki.txt(q, 'id', 20), ''), khaki.rid(5)), 'name', khaki.txt(q, 'name', 80), 'size', khaki.txt(q, 'size', 40), 'price', khaki.num(q, 'price', 0, 1000000000, 0)));
   end loop;
   return jsonb_build_object('mcq', mcq, 'tf', tf, 'tips', tips, 'items', items, 'perQ', khaki.num(c, 'perQ', 0, 600, 0), 'passPercent', khaki.num(c, 'passPercent', 0, 100, 75),
-    'prize', khaki.txt(c, 'prize', 200), 'about', khaki.txt(c, 'about', 1200));
+    'prize', khaki.txt(c, 'prize', 200), 'about', khaki.txt(c, 'about', 1200), 'review', case when c->>'review' = 'end' then 'end' else 'now' end);
 end $$;
 
 create or replace function khaki.winners_of(r text) returns jsonb language sql stable set search_path = '' as
 $$ select coalesce(jsonb_agg(body order by (body->>'at')::bigint desc), '[]') from khaki.winners where round = r $$;
 create or replace function khaki.people_of(r text) returns jsonb language sql stable set search_path = '' as
 $$ select coalesce(jsonb_agg(jsonb_build_object('name', name, 'phone', phone, 'at', at, 'done', done) order by at), '[]') from khaki.people where round = r $$;
+
+-- One participant's paper with the right answers beside their own.
+create or replace function khaki.review(rv int, ans jsonb) returns jsonb language sql stable set search_path = '' as
+$$ select jsonb_agg(jsonb_build_object('q', q->'q', 'opts', q->'opts', 'a', q->'a', 'mine', ans->(q->>'id')) order by part, i)
+   from (select 1 part, q, i from khaki.papers p, jsonb_array_elements(p.body->'mcq') with ordinality z(q, i) where p.rev = rv
+         union all select 2, q, i from khaki.papers p, jsonb_array_elements(p.body->'tf') with ordinality z(q, i) where p.rev = rv) y where ans is not null $$;
 
 create or replace function khaki.overview() returns jsonb language plpgsql volatile set search_path = '' as $$
 declare c jsonb := (select v from khaki.docs where k = 'cfg');
@@ -153,9 +160,12 @@ begin
       needed := khaki.need(mt + tt, (paper->>'pass')::numeric);
       if m + t >= needed then code := 'KH-'; for i in 1..5 loop code := code || substr(abc, khaki.pick(length(abc)) + 1, 1); end loop; end if;
       e.done := jsonb_build_object('at', khaki.now_ms(), 'm', m, 'mt', mt, 't', t, 'tt', tt, 'score', m + t, 'total', mt + tt, 'ok', m + t >= needed, 'need', needed, 'code', code);
-      update khaki.people set done = e.done where round = e.round and phone = e.phone;
+      select coalesce(jsonb_object_agg(q->>'id', x->(q->>'id')), '{}') into e.ans from (select jsonb_array_elements((paper->'mcq') || (paper->'tf')) q) z where jsonb_typeof(x->(q->>'id')) in ('number', 'boolean');
+      update khaki.people set done = e.done, ans = e.ans where round = e.round and phone = e.phone;
     end if;
-    return jsonb_build_object('name', e.name) || e.done;
+    -- Right answers are sent only after this person has finished, and only when the admin allows it.
+    if coalesce(c->>'review', 'now') = 'end' and e.round = r and khaki.status(c) = 'open' then return jsonb_build_object('name', e.name, 'later', true) || e.done; end if;
+    return jsonb_build_object('name', e.name, 'review', khaki.review(e.rev, e.ans)) || e.done;
 
   elsif action = 'admin/hello' then
     return jsonb_build_object('ready', exists (select from khaki.docs where k = 'auth'), 'needsCode', true);

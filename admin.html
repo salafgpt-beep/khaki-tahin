@@ -259,7 +259,8 @@ function settings() {
   const c = D.cfg, o = D.status === 'open', n = c.mcq.length + c.tf.length;
   const f = { title: el('input', { type: 'text', value: c.round.title, maxLength: 80 }), end: el('input', { type: 'datetime-local', value: local(c.round.endsAt) }),
     per: el('input', { type: 'number', min: 0, max: 600, inputMode: 'numeric', value: c.perQ || 20, dir: 'ltr' }), on: el('input', { type: 'checkbox', checked: c.perQ > 0 }),
-    pass: el('input', { type: 'number', min: 0, max: 100, inputMode: 'numeric', value: c.passPercent, dir: 'ltr' }), prize: el('input', { type: 'text', value: c.prize }), about: el('textarea', { rows: 5, value: c.about }) };
+    pass: el('input', { type: 'number', min: 0, max: 100, inputMode: 'numeric', value: c.passPercent, dir: 'ltr' }), prize: el('input', { type: 'text', value: c.prize }), about: el('textarea', { rows: 5, value: c.about }),
+    rev: el('select', {}, el('option', { value: 'now', selected: c.review !== 'end' }, 'ڕاستەوخۆ دوای تەواوکردن'), el('option', { value: 'end', selected: c.review === 'end' }, 'دوای داخستنی خولەکە')) };
   const per = field('چرکە بۆ هەر پرسیارێک', f.per); per.hidden = !f.on.checked; f.on.addEventListener('change', () => per.hidden = !f.on.checked);
   const hint = el('small'); const say = () => hint.textContent = n ? `واتە لانیکەم ${ku(Math.ceil(n * (+f.pass.value || 0) / 100))} وەڵامی ڕاست لە ${ku(n)}.` : ''; say(); f.pass.addEventListener('input', say);
   const pf = field('ڕێژەی دەرچوون بۆ تیروپشک (٪)', f.pass); pf.append(hint);
@@ -269,10 +270,11 @@ function settings() {
       : D.status === 'closed' && el('button', { className: 'btn', onclick: () => c.round.endsAt && c.round.endsAt <= Date.now() + skew ? toast('سەرەتا کاتێکی کۆتایی نوێ دابنێ و پاشەکەوتی بکە') : save(c => { c.round.closed = false; }).catch(e => toast(msg(e))) }, 'پێشبڕکێکە بکەوە')),
     el('form', { className: 'set', oninput: () => dirty = true, onsubmit: ev => { ev.preventDefault(); save(c => {
       c.round.title = f.title.value; const t = f.end.value ? new Date(f.end.value).getTime() : null; if (t && t > Date.now() + skew && c.round.endsAt <= Date.now() + skew) c.round.closed = false; c.round.endsAt = t;
-      c.perQ = f.on.checked ? +f.per.value : 0; c.passPercent = +f.pass.value; c.prize = f.prize.value; c.about = f.about.value;
+      c.perQ = f.on.checked ? +f.per.value : 0; c.passPercent = +f.pass.value; c.review = f.rev.value; c.prize = f.prize.value; c.about = f.about.value;
     }).catch(e => toast(msg(e))); } },
       field('ناوی خول', f.title), field('بەروار و کاتی کۆتایی', f.end, 'بەتاڵی بهێڵەوە ئەگەر دەتەوێت تەنها بە دەستی دایبخەیت.'),
       el('div', {}, el('label', { className: 'chk' }, f.on, 'کات بۆ هەر پرسیارێک دابنێ'), per), pf,
+      field('بەشداربوو کەی وەڵامە ڕاستەکان ببینێت؟', f.rev, 'ئەگەر ڕاستەوخۆ بیبینێت، دەتوانێت پێش داخستنی خولەکە وەڵامەکان بۆ کەسانی تر بنێرێت.'),
       field('خەڵاتەکە', f.prize, 'لە پەڕەی سەرەکی دەردەکەوێت. بەتاڵ بێت، پیشان نادرێت.'), field('ناساندنی تەحینەکە', f.about), el('button', { className: 'btn' }, 'پاشەکەوت بکە')),
     el('h3', {}, 'بەرهەم و نرخ'),
     ...(c.items || []).map((p, i) => el('div', { className: 'who' }, el('div', {}, el('b', {}, p.name), el('small', {}, [p.size, p.price ? money(p.price) : 'نرخ دانەنراوە'].filter(Boolean).join('، '))),

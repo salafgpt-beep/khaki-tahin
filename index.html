@@ -209,6 +209,10 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .res .ok{width:72px;height:72px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
 .res h2{font-size:21px}.res h2{color:var(--cta)}.res strong{font-family:var(--kufi);display:block;font-size:60px;line-height:1.35;font-weight:800;color:var(--cta2);margin-top:6px}
 .res>span{color:var(--soft)}
+.rev{display:grid;gap:12px}.rev h2{font-size:20px;margin-top:10px}
+.rv{padding:16px 18px;border-inline-start:5px solid var(--c)}.rv.y{--c:var(--olive)}.rv.n{--c:var(--pom)}
+.rv b{display:block;font:700 16.5px/1.75 var(--kufi);margin-bottom:8px}
+.rv p{display:flex;gap:9px;align-items:flex-start;padding:5px 0}.rv p svg{margin-top:5px}.rv .g{color:var(--olive);font-weight:700}.rv .x{color:var(--pom);font-weight:700}.rv p span{color:var(--soft);font-weight:400}
 .stub{border:2px dashed #CFAE7C;background:#FBF0DC;border-radius:18px;padding:16px;text-align:center}
 .stub b{display:block;font-size:35px;line-height:1.5;letter-spacing:.06em;font-weight:700}.stub p{color:var(--soft);font-size:14.5px}
 </style>
@@ -325,7 +329,7 @@ document.addEventListener('visibilitychange', () => document.hidden || refresh()
 
 gos.forEach(g => g.onclick = () => {
   $('play').dataset.t = me?.result ? 'done' : 'entry';
-  if (me?.result) return show(result());
+  if (me?.result) return showResult();
   if (me?.sess) return run();
   show(entry());
 });
@@ -444,6 +448,21 @@ async function finish(late) {
   }
 }
 
+// The answers may not have been open yet when this result was saved, so ask again.
+async function showResult() {
+  show(result());
+  if (me.result.review) return;
+  try { const n = await call('submit', { round: me.round, phone: me.phone, sess: me.sess }); if (n.review && me) { me.result = n; keep(); if (!$('play').hidden) show(result()); } } catch { /* the score stays on screen */ }
+}
+function reviewList(r) {
+  if (r.later) return el('div', { className: 'card box' }, el('p', {}, 'وەڵامە ڕاستەکان دوای داخستنی خولەکە لێرە دەردەکەون. ئەوکات هەمان پەڕە بکەوە.'));
+  if (!r.review?.length) return null;
+  const say = (q, v) => v == null ? 'وەڵامت نەدایەوە' : q.opts ? q.opts[v] : v ? 'ڕاست' : 'هەڵە';
+  return el('section', { className: 'rev' }, el('h2', {}, 'وەڵامەکانت'), ...r.review.map((q, i) => { const ok = q.mine === q.a; return el('div', { className: 'card rv ' + (ok ? 'y' : 'n') }, el('b', {}, `${ku(i + 1)}. ${q.q}`),
+    el('p', { className: ok ? 'g' : 'x' }, icon(ok ? 'check' : 'x', 19), el('div', {}, el('span', {}, ok ? 'وەڵامەکەت ڕاستە: ' : 'وەڵامی تۆ: '), say(q, q.mine))),
+    !ok && el('p', { className: 'g' }, icon('check', 19), el('div', {}, el('span', {}, 'وەڵامی ڕاست: '), say(q, q.a)))); }));
+}
+
 function result() {
   const r = me.result, row = (t, a, b) => el('div', {}, t, el('b', {}, `${ku(a)} لە ${ku(b)}`));
   const text = `لە پێشبڕکێی تەحینی خۆماڵی خاکی ${ku(r.score)} لە ${ku(r.total)}م هێنا. تۆش خۆت تاقی بکەرەوە:`;
@@ -457,6 +476,7 @@ function result() {
       el('strong', {}, `${ku(r.score)} لە ${ku(r.total)}`), el('span', {}, r.ok ? 'کۆی گشتی' : `بۆ تیروپشک ${ku(r.need)} وەڵامی ڕاست پێویست بوو. لە خولی داهاتوودا چاوەڕێتین.`)),
     el('div', { className: 'card lines score' }, r.mt ? row('هەڵبژاردن', r.m, r.mt) : null, r.tt ? row('ڕاست و هەڵە', r.t, r.tt) : null),
     r.ok ? el('div', { className: 'stub' }, el('p', {}, 'کۆدی بەشداریکردنت'), el('b', { dir: 'ltr' }, r.code), el('p', {}, 'وێنەیەکی ئەم پەڕەیە هەڵبگرە.')) : null,
+    reviewList(r),
     el('div', { className: 'push', style: 'padding-top:4px' }, share, el('button', { className: 'btn line', onclick: home }, 'گەڕانەوە بۆ سەرەتا')))];
 }
 refresh();
