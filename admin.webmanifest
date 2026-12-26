@@ -1,0 +1,1 @@
+{"id": "./admin.html", "name": "بەڕێوەبردنی خاکی", "short_name": "بەڕێوەبەری خاکی", "lang": "ckb", "dir": "rtl", "start_url": "./admin.html", "display": "standalone", "background_color": "#F8F1E5", "theme_color": "#F8F1E5", "icons": [{"src": "admin-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "admin-512.png", "sizes": "512x512", "type": "image/png"}]}
