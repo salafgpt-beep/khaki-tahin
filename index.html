@@ -107,6 +107,8 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .good .meta{padding:14px 16px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
 .good b{font-size:17px;line-height:1.6}.good small{color:var(--soft);font-size:14px;display:block}.good{--cta:var(--olive);--cta2:var(--olive2)}.good b{font-family:var(--kufi)}.good .pr{color:var(--cta);font-weight:700;font-size:17px;display:block}
 .many .good .meta{padding:12px;}.many .good b{font-size:15px}.many .good .pr{font-size:15.5px}
+.good .tile img.own,.item .th img.own{width:100%;height:100%;object-fit:cover;filter:none;padding:0}.good .tile:has(.own){padding:0;height:auto;aspect-ratio:1}.item .th{overflow:hidden}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--tint)}.pics img:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:16/10}
 .add{width:46px;height:46px;border-radius:14px;border:0;background:var(--cta);color:#fff;display:grid;place-items:center;align-self:end}
 .how li{display:grid;grid-template-columns:46px 1fr;align-items:start;padding:16px 0;border-top:1px solid #D9C9AE}
 .how i{font:700 38px/1.2 var(--kufi);color:var(--pine)}.how b{display:block;font:700 18px/1.6 var(--kufi)}.how span{color:var(--soft);font-size:15.5px;line-height:1.6;display:block}
@@ -124,7 +126,7 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 <div class="goods" id="goods"></div>
 <div class="sec"><h2>چۆن بەشداری دەکەیت؟</h2></div>
 <ol class="how" id="how"></ol>
-<img class="ph" src="shelf.webp" alt="ڕیزێک قوتووی تەحینی خاکی لەسەر ڕەفە" style="aspect-ratio:16/9" loading="lazy">
+<div id="photos"><img class="ph" src="shelf.webp" alt="ڕیزێک قوتووی تەحینی خاکی لەسەر ڕەفە" style="aspect-ratio:16/9" loading="lazy"></div>
 </section>
 
 <section class="view" id="v-quiz" hidden>
@@ -229,7 +231,7 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 
 <script type="module">
 import { call } from './api.js';
-import { ku, el, store, icon, money, digits, tel, over100 } from './kit.js';
+import { ku, el, store, icon, money, digits, tel, over100, photo } from './kit.js';
 const $ = i => document.getElementById(i), KEY = 'khaki';
 const MSG = {
   no_store: 'ماڵپەڕەکە هێشتا نەبەستراوەتەوە. فایلی config.js پڕ بکەوە.', no_sql: 'فایلی supabase.sql هێشتا لە Supabase جێبەجێ نەکراوە.', bad_key: 'کلیلی Supabase لە config.js هەڵەیە.', secret_key: 'ئەم کلیلە نهێنییە و نابێت لە ماڵپەڕدا بێت. لە Supabase بیگۆڕە و کلیلی publishable دابنێ.',
@@ -284,6 +286,7 @@ function paintHome() {
   $('won').hidden = !S.winners.length;
   $('wonList').replaceChildren(...S.winners.map(w => el('div', {}, el('b', {}, w.name), tel(w.phone))));
   paintGoods();
+  const ph = (S.photos || []).join(); if (ph && $('photos').dataset.k !== ph) { $('photos').dataset.k = ph; $('photos').className = 'pics'; $('photos').replaceChildren(...S.photos.map(i => photo(i, call, 'تەحینی خۆماڵی خاکی'))); }
 }
 
 /* Ordering */
@@ -296,12 +299,12 @@ function setQty(i, n) { cart[i.id] = Math.min(99, Math.max(0, n)); store.set('kh
 let goodsKey = '';
 function paintGoods() {
   const key = JSON.stringify([items(), cart]); if (key === goodsKey) return; goodsKey = key;
-  const jar = () => el('img', { src: 'jar.webp', alt: '', width: 454, height: 961 });
+  const jar = i => i.img ? photo(i.img, call, i.name) : el('img', { src: 'jar.webp', alt: '', width: 454, height: 961 });
   $('goods').className = 'goods' + (items().length > 1 ? ' many' : '');
-  $('goods').replaceChildren(...items().map(i => el('article', { className: 'card good' }, el('div', { className: 'tile' }, jar()),
+  $('goods').replaceChildren(...items().map(i => el('article', { className: 'card good' }, el('div', { className: 'tile' }, jar(i)),
     el('div', { className: 'meta' }, el('div', {}, el('b', {}, i.name), i.size && el('small', {}, ku(i.size)), i.price ? el('span', { className: 'pr' }, money(i.price)) : ''),
       el('button', { className: 'add', 'aria-label': `${i.name}، زیادکردن بۆ داواکاری`, onclick: () => { if (!qty(i)) setQty(i, 1); tab('order'); } }, icon('plus'))))));
-  $('cart').replaceChildren(...(items().length ? items().map(i => el('div', { className: 'item' }, el('div', { className: 'th' }, jar()),
+  $('cart').replaceChildren(...(items().length ? items().map(i => el('div', { className: 'item' }, el('div', { className: 'th' }, jar(i)),
     el('div', {}, el('b', {}, i.name), i.size && el('small', {}, ku(i.size)), i.price ? el('span', { className: 'pr' }, money(i.price)) : ''),
     el('div', { className: 'step' }, el('button', { type: 'button', 'aria-label': 'زیادکردن', onclick: () => setQty(i, qty(i) + 1) }, icon('plus', 18)), el('output', {}, ku(qty(i))), el('button', { type: 'button', 'aria-label': 'کەمکردنەوە', disabled: !qty(i), onclick: () => setQty(i, qty(i) - 1) }, icon('minus', 18))))) : [el('p', { style: 'padding:18px 0' }, 'لە ئێستادا هیچ بەرهەمێک بەردەست نییە.')]));
   const got = items().filter(qty), all = got.length && got.every(i => i.price);

@@ -60,7 +60,7 @@ ul,ol{list-style:none;padding:0}
 .head span::before{content:"";width:8px;height:8px;border-radius:50%;background:#C3B198;flex:none}.head span.on::before{background:#6E8A34}
 main{flex:1;padding:14px 20px 36px}
 main[data-v=r]{--cta:var(--pom);--cta2:var(--pom2)}main[data-v=p]{--cta:var(--olive);--cta2:var(--olive2)}main[data-v=s]{--cta:var(--pine);--cta2:var(--pine2)}
-#nav button:nth-child(2){--cta:var(--pine)}#nav button:nth-child(3){--cta:var(--olive)}#nav button:nth-child(4){--cta:var(--pom)}
+#nav button:nth-child(2){--cta:var(--husk,#8B5A2B)}#nav button:nth-child(3){--cta:var(--pine)}#nav button:nth-child(4){--cta:var(--olive)}#nav button:nth-child(5){--cta:var(--pom)}#nav button{font-size:12px}
 main h2{font-size:25px;color:var(--cta)}main h3{font-size:18px;margin:30px 0 12px}
 .tabs{display:grid;grid-template-columns:repeat(3,auto);background:#EFE2CC;border-radius:14px;padding:4px;margin:14px 0 16px}
 .tabs button{border:0;background:none;font-family:var(--kufi);padding:6px 4px;min-height:46px;font-size:14.5px;font-weight:600;color:#6A5746;border-radius:11px;white-space:nowrap}
@@ -79,6 +79,10 @@ main h2{font-size:25px;color:var(--cta)}main h3{font-size:18px;margin:30px 0 12p
 .start{background:var(--olive2);color:#fff;padding:20px;border-radius:6px;margin:16px 0;display:grid;gap:6px}.start b{font:700 19px/1.6 var(--kufi)}.start p{color:#E5E9D3}.start .btn{margin-top:10px;background:#D29A48;border-color:#D29A48;color:var(--ink)}
 .when{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 8px}.when label{grid-column:span 2}.when label:nth-child(n+4){grid-column:span 3}.when small{display:block;color:var(--soft);font-size:13.5px}.when select{width:100%;min-height:50px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .sumup div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.prod{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #D9C9AE;align-items:center}.prod b{display:block;font:700 18px/1.6 var(--kufi)}.prod small{color:var(--soft);display:block}.prod strong{display:block;color:var(--olive);font-size:18px}.prod .acts{display:flex;margin-inline-start:-12px}
+.pic{height:138px;border-radius:6px;overflow:hidden;background:linear-gradient(#F3F4E2,#CFD8AE);display:grid;place-items:center}.pic img{height:120px;width:auto}.pic img.own{width:100%;height:100%;object-fit:cover}.pic.big{height:230px;margin-bottom:10px}.pic.big:has(.own){height:auto;aspect-ratio:1}.pic.big img{height:206px}.pic.big img.own{height:100%}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.gal div{position:relative}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--tint)}.gal .ib{position:absolute;bottom:6px;left:6px;background:#FFFEFB}
+.up{position:relative;cursor:pointer}.file{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.up:has(:focus-visible){outline:2px solid var(--cta);outline-offset:3px}
 .none{padding:34px 20px;color:var(--soft);text-align:center;background:var(--card);border:1px dashed #D9C6A8;border-radius:18px}
 .set{display:grid;gap:20px;margin-top:18px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
 .note{color:var(--soft);margin-top:4px;font-size:15px}
@@ -136,12 +140,12 @@ fieldset{border:0;padding:0;min-width:0;margin:0}legend{font-weight:600;margin-b
 
 <script type="module">
 import { call } from './api.js';
-import { ku, el, store, icon, money, digits, tel, lat, over100 } from './kit.js';
+import { ku, el, store, icon, money, digits, tel, lat, over100, photo } from './kit.js';
 const $ = i => document.getElementById(i), TK = 'khaki-admin-token';
 let token = store.get(TK), D = null, skew = 0, view = 'q', tab = 'mcq', find = '', only = 'ok';
 const MSG = {
   no_store: 'ماڵپەڕەکە هێشتا نەبەستراوەتەوە. فایلی config.js پڕ بکەوە.', no_sql: 'فایلی supabase.sql هێشتا لە Supabase جێبەجێ نەکراوە.', bad_key: 'کلیلی Supabase لە config.js هەڵەیە.', secret_key: 'ئەم کلیلە نهێنییە و نابێت لە ماڵپەڕدا بێت. لە Supabase بیگۆڕە و کلیلی publishable دابنێ.',
-  offline: 'هێڵی ئینتەرنێت نییە.', wrong_password: 'ژمارەکە یان پاسۆردەکە هەڵەیە.', bad_phone: 'ژمارەکە تەواو نییە. وەک ئەمە بینووسە: ٠٧٧٠١٢٣٤٥٦٧', past: 'کاتی کۆتایی دەبێت لە داهاتوودا بێت.', no_questions: 'سەرەتا لانیکەم یەک پرسیار زیاد بکە.', wrong_code: 'کۆدی دامەزراندن هەڵەیە.', weak_password: 'پاسۆردەکە لانیکەم ٦ پیت یان ژمارە بێت.',
+  offline: 'هێڵی ئینتەرنێت نییە.', wrong_password: 'ژمارەکە یان پاسۆردەکە هەڵەیە.', bad_phone: 'ژمارەکە تەواو نییە. وەک ئەمە بینووسە: ٠٧٧٠١٢٣٤٥٦٧', bad_image: 'ئەم وێنەیە نەخوێندرایەوە. وێنەیەکی JPG یان PNG هەڵبژێرە.', too_many_images: 'وێنەکان زۆر بوون. هەندێکیان بسڕەوە.', past: 'کاتی کۆتایی دەبێت لە داهاتوودا بێت.', no_questions: 'سەرەتا لانیکەم یەک پرسیار زیاد بکە.', wrong_code: 'کۆدی دامەزراندن هەڵەیە.', weak_password: 'پاسۆردەکە لانیکەم ٦ پیت یان ژمارە بێت.',
   already_setup: 'پاسۆرد پێشتر دانراوە. پەڕەکە نوێ بکەوە و بچۆ ژوورەوە.', slow_down: 'هەوڵەکان زۆر بوون. ١٠ خولەک چاوەڕێ بکە.',
   conflict: 'لە شوێنێکی ترەوە گۆڕانکاری کراوە. نوێترین زانیاری هێنرایەوە، دووبارە هەوڵ بدەوە.',
   bad_question: 'پرسیارەکە تەواو نییە. دەقی پرسیار و لانیکەم دوو وەڵام بنووسە.', bad_item: 'ناوی بەرهەمەکە بنووسە.', bad_tip: 'دەقی ئامۆژگارییەکە بنووسە.',
@@ -177,7 +181,7 @@ async function start() {
   try { take(await api('overview')); $('gate').hidden = true; $('app').hidden = false; }
   catch (e) { if (e.code !== 'unauthorized') { gate(); toast(msg(e)); } }
 }
-setInterval(async () => { if (D && token && !document.hidden && !$('dlg').open && $('draw').hidden && !(document.activeElement?.closest('.set,.tools')) && !dirty) try { take(await api('overview')); } catch { /* next time */ } }, 20000);
+setInterval(async () => { if (D && token && !document.hidden && !$('dlg').open && $('draw').hidden && !(document.activeElement?.closest('.set,.tools')) && !dirty && !busy) try { take(await api('overview')); } catch { /* next time */ } }, 20000);
 
 /* Saving */
 async function save(change) {
@@ -307,18 +311,49 @@ function settings() {
       el('div', {}, el('label', { className: 'chk' }, f.on, 'کات بۆ هەر پرسیارێک دابنێ'), per), pf,
       field('بەشداربوو کەی وەڵامە ڕاستەکان ببینێت؟', f.rev, 'ئەگەر ڕاستەوخۆ بیبینێت، دەتوانێت پێش داخستنی خولەکە وەڵامەکان بۆ کەسانی تر بنێرێت.'),
       field('خەڵاتەکە', f.prize, 'لە پەڕەی سەرەکی دەردەکەوێت. بەتاڵ بێت، پیشان نادرێت.'), field('ناساندنی تەحینەکە', f.about), el('button', { className: 'btn' }, 'پاشەکەوت بکە')),
-    el('h3', {}, 'بەرهەم و نرخ'),
-    ...(c.items || []).map((p, i) => el('div', { className: 'who' }, el('div', {}, el('b', {}, p.name), el('small', {}, [ku(p.size), p.price ? money(p.price) : 'نرخ دانەنراوە'].filter(Boolean).join('، '))),
-      el('div', { style: 'display:flex' }, ib('pencil', 'دەستکاری', () => editItem(p)), ib('trash-2', 'سڕینەوە', () => ask('ئەم بەرهەمە بسڕدرێتەوە؟', p.name, 'بیسڕەوە', () => save(x => { x.items = x.items.filter(y => y.id !== p.id); })), false, true)))),
-    el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: () => editItem() }, icon('plus', 20), 'بەرهەم یان قەبارە زیاد بکە')),
     el('h3', {}, 'خولی نوێ'), el('p', { className: 'note' }, 'بەشداربووانی ئەم خولە دەچنە ئەرشیفەوە و هەمان ژمارەکان دەتوانن دووبارە بەشداری بکەن. خولە نوێیەکە تا خۆت دەستی پێ نەکەیت، داخراو دەبێت.'),
     el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: newRound }, 'خولێکی نوێ ئامادە بکە')),
     el('h3', {}, 'هەژماری بەڕێوەبەر'), el('div', { className: 'acts2' }, el('button', { className: 'btn line', onclick: password }, 'پاسۆرد یان ژمارە بگۆڕە'), el('button', { className: 'btn line', onclick: () => { token = null; store.set(TK, null); gate(); } }, 'چوونەدەرەوە'))];
 }
+/* Products and pictures */
+// Shrinks a photo on the phone before sending it, so the site stays fast.
+async function shrink(file, max = 1000) {
+  let bmp; try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch { throw { code: 'bad_image' }; }
+  for (const [m, q] of [[max, .82], [800, .74], [600, .66]]) {
+    const k = Math.min(1, m / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const g = c.getContext('2d'); let d; g.drawImage(bmp, 0, 0, c.width, c.height); d = c.toDataURL('image/webp', q);
+    if (!d.startsWith('data:image/webp')) { g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#FFFEFB'; g.fillRect(0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); }
+    if (d.length < 680000) return d;
+  }
+  throw { code: 'bad_image' };
+}
+const chooser = (label, multiple, onfiles) => { const f = el('input', { type: 'file', accept: 'image/*', multiple, className: 'file', onchange: () => { if (f.files.length) onfiles([...f.files]); f.value = ''; } }); return el('label', { className: 'btn line up' }, icon('plus', 20), label, f); };
+function products() {
+  const c = D.cfg, items = c.items || [], photos = c.photos || [];
+  const swap = (i, d) => () => save(x => { const [y] = x.items.splice(i, 1); x.items.splice(i + d, 0, y); }).catch(e => toast(msg(e)));
+  return [el('h2', {}, 'بەرهەم و وێنە'),
+    ...(items.length ? items.map((p, i) => el('article', { className: 'prod' }, el('div', { className: 'pic' }, p.img ? photo(p.img, call) : el('img', { src: 'jar.webp', alt: '' })),
+      el('div', {}, el('b', {}, p.name), p.size && el('small', {}, ku(p.size)), el('strong', {}, p.price ? money(p.price) : 'نرخ دانەنراوە'),
+        el('div', { className: 'acts' }, ib('pencil', 'دەستکاری', () => editItem(p)), items.length > 1 && ib('arrow-up', 'بۆ سەرەوە', swap(i, -1), !i), items.length > 1 && ib('arrow-down', 'بۆ خوارەوە', swap(i, 1), i === items.length - 1),
+          ib('trash-2', 'سڕینەوە', () => ask('ئەم بەرهەمە بسڕدرێتەوە؟', p.name, 'بیسڕەوە', () => save(x => { x.items = x.items.filter(y => y.id !== p.id); })), false, true))))) : [el('p', { className: 'none' }, 'هیچ بەرهەمێک نییە. بەشی داواکردن لای خەڵک بەتاڵ دەردەکەوێت.')]),
+    items.length < 12 && el('div', { className: 'acts2' }, el('button', { className: 'btn', onclick: () => editItem() }, icon('plus', 20), 'بەرهەمێک زیاد بکە')),
+    el('h3', {}, 'وێنەکانی پەڕەی سەرەکی'), el('p', { className: 'note' }, photos.length ? `${ku(photos.length)} لە ١٢ وێنە. لە خوارەوەی پەڕەی سەرەکی دەردەکەون.` : 'وێنەی خۆت زیاد بکە. ئێستا وێنەی ڕەفەی قوتووەکان پیشان دەدرێت.'),
+    photos.length ? el('div', { className: 'gal' }, ...photos.map(id => el('div', {}, photo(id, call), ib('trash-2', 'سڕینەوەی وێنە', () => ask('ئەم وێنەیە بسڕدرێتەوە؟', 'لە پەڕەی سەرەکی نامێنێت.', 'بیسڕەوە', () => save(x => { x.photos = x.photos.filter(y => y !== id); })), false, true)))) : null,
+    photos.length < 12 && el('div', { className: 'acts2' }, chooser('وێنە زیاد بکە', true, async fs => {
+      toast('وێنەکان بار دەکرێن…'); busy = true;
+      try { const ids = []; for (const f of fs.slice(0, 12 - photos.length)) ids.push((await api('addImage', { data: await shrink(f) })).id); await save(x => { x.photos = [...(x.photos || []), ...ids]; }); } catch (e) { toast(msg(e)); } finally { busy = false; }
+    }))];
+}
+let busy = false;
 function editItem(p) {
-  const n = el('input', { type: 'text', value: p?.name || 'تەحینی خۆماڵی خاکی', maxLength: 80, required: true }), s = el('input', { type: 'text', value: p?.size || '', maxLength: 40, placeholder: 'وەک: ٥٠٠ گرام' }), m = digits({ value: p?.price || '' });
-  dialog(p ? 'دەستکاریی بەرهەم' : 'بەرهەمێک زیاد بکە', el('div', { style: 'display:grid;gap:18px' }, field('ناو', n), field('قەبارە', s), field('نرخ بە دینار', m, 'بەتاڵ بێت، نرخ لای کڕیار دەرناکەوێت.')), 'پاشەکەوت بکە', () => {
-    const v = { id: p?.id || newId(), name: n.value, size: s.value, price: +lat(m.value).replace(/\D/g, '') || 0 };
+  const n = el('input', { type: 'text', value: p?.name || '', maxLength: 80, required: true, placeholder: 'تەحینی خۆماڵی خاکی' }), s = el('input', { type: 'text', value: ku(p?.size || ''), maxLength: 40, placeholder: 'وەک: ٥٠٠ گرام' }), m = digits({ value: p?.price || '' });
+  s.addEventListener('input', () => { const v = ku(s.value), at = s.selectionStart; if (v !== s.value) { s.value = v; s.setSelectionRange(at, at); } });
+  let img = p?.img || null, fresh = null; const show = el('div', { className: 'pic big' }), off = el('button', { type: 'button', className: 'lk bad', onclick: () => { img = fresh = null; draw(); } }, 'وێنەکە لاببە');
+  const draw = () => { show.replaceChildren(fresh ? el('img', { src: fresh, alt: '', className: 'own' }) : img ? photo(img, call) : el('img', { src: 'jar.webp', alt: '' })); off.hidden = !fresh && !img; }; draw();
+  dialog(p ? 'دەستکاریی بەرهەم' : 'بەرهەمێکی نوێ', el('div', { style: 'display:grid;gap:18px' }, el('div', {}, show, chooser('وێنە هەڵبژێرە', false, async ([f]) => { try { fresh = await shrink(f); draw(); } catch (e) { toast(msg(e)); } }), off),
+    field('ناو', n), field('نرخ بە دینار', m, 'بەتاڵ بێت، نرخ لای کڕیار دەرناکەوێت.'), field('قەبارە', s)), 'پاشەکەوت بکە', async () => {
+    if (fresh) { img = (await api('addImage', { data: fresh })).id; fresh = null; }
+    const v = { id: p?.id || newId(), name: n.value, size: s.value, price: +lat(m.value).replace(/\D/g, '') || 0, img };
     return save(c => { c.items ||= []; const i = c.items.findIndex(x => x.id === v.id); i < 0 ? c.items.push(v) : c.items[i] = v; });
   });
 }
@@ -407,7 +442,7 @@ function stage() {
 }
 
 /* Frame */
-const V = { q: ['پرسیارەکان', questions, 'list-checks'], s: ['ڕێکخستن', settings, 'sliders-horizontal'], p: ['بەشداربووان', people, 'users'], r: ['تیروپشک', raffle, 'gift'] };
+const V = { q: ['پرسیارەکان', questions, 'list-checks'], g: ['بەرهەم', products, 'shopping-bag'], s: ['ڕێکخستن', settings, 'sliders-horizontal'], p: ['بەشداربووان', people, 'users'], r: ['تیروپشک', raffle, 'gift'] };
 function paint() {
   if (!D) return;
   $('st').textContent = `${D.cfg.round.title}، ${D.status === 'open' ? (D.cfg.round.endsAt ? 'کراوەیە تا ' + when(D.cfg.round.endsAt) : 'کراوەیە') : D.cfg.round.opened === false ? 'دەستی پێ نەکردووە' : D.status === 'empty' ? 'پرسیاری تێدا نییە' : 'داخراوە'}`;

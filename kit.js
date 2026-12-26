@@ -10,6 +10,18 @@ export function digits(props) {
   n.addEventListener('input', () => { const v = ku(n.value); if (v !== n.value) { const at = n.selectionStart; n.value = v; try { n.setSelectionRange(at, at); } catch { /* not focused */ } } });
   return n;
 }
+// Pictures the admin added. An id never changes its picture, so each phone downloads it once.
+const pics = {};
+export function picture(id, call) {
+  return pics[id] ||= (async () => {
+    let c = null; const k = 'khaki-img-' + id;
+    try { c = await caches.open('khaki-images'); const hit = await c.match('/' + k); if (hit) return await hit.text(); } catch { /* no cache here */ }
+    const { data } = await call('image', { id }); if (!/^data:image\/(jpeg|webp|png);base64,/.test(data)) throw new Error('bad picture');
+    try { await c?.put('/' + k, new Response(data)); } catch { /* full */ }
+    return data;
+  })().catch(e => { delete pics[id]; throw e; });
+}
+export function photo(id, call, alt = '') { const n = el('img', { alt, className: 'own' }); picture(id, call).then(d => n.src = d, () => n.remove()); return n; }
 export const tel = p => el('span', { className: 'kn' }, ku(p));
 
 export function el(tag, props = {}, ...kids) {

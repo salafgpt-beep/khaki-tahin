@@ -16,6 +16,8 @@ create table if not exists khaki.people  (round text, phone text, name text not 
 create table if not exists khaki.winners (round text, phone text, body jsonb not null, primary key (round, phone));
 create table if not exists khaki.logins  (token text primary key, expires timestamptz not null);
 create table if not exists khaki.hits    (k text primary key, n int not null, until timestamptz not null);
+create table if not exists khaki.images  (id text primary key, data text not null, at timestamptz not null default now());
+alter table khaki.images enable row level security;
 alter table khaki.people add column if not exists ans jsonb;
 alter table khaki.docs enable row level security;    alter table khaki.papers enable row level security;
 alter table khaki.people enable row level security;  alter table khaki.winners enable row level security;
@@ -83,10 +85,11 @@ begin
   end loop;
   for q in select * from jsonb_array_elements(khaki.arr(c, 'items')) limit 12 loop
     if khaki.txt(q, 'name', 80) = '' then perform khaki.fail('bad_item'); end if;
-    items := items || jsonb_build_array(jsonb_build_object('id', coalesce(nullif(khaki.txt(q, 'id', 20), ''), khaki.rid(5)), 'name', khaki.txt(q, 'name', 80), 'size', khaki.txt(q, 'size', 40), 'price', khaki.num(q, 'price', 0, 1000000000, 0)));
+    items := items || jsonb_build_array(jsonb_build_object('id', coalesce(nullif(khaki.txt(q, 'id', 20), ''), khaki.rid(5)), 'name', khaki.txt(q, 'name', 80), 'size', khaki.txt(q, 'size', 40), 'price', khaki.num(q, 'price', 0, 1000000000, 0), 'img', case when q->>'img' ~ '^[0-9a-f]{20}$' then q->>'img' end));
   end loop;
   return jsonb_build_object('mcq', mcq, 'tf', tf, 'tips', tips, 'items', items, 'perQ', khaki.num(c, 'perQ', 0, 600, 0), 'passPercent', khaki.num(c, 'passPercent', 0, 100, 75),
-    'prize', khaki.txt(c, 'prize', 200), 'about', khaki.txt(c, 'about', 1200), 'review', case when c->>'review' = 'end' then 'end' else 'now' end);
+    'prize', khaki.txt(c, 'prize', 200), 'about', khaki.txt(c, 'about', 1200), 'review', case when c->>'review' = 'end' then 'end' else 'now' end,
+    'photos', (select coalesce(jsonb_agg(x order by i), '[]') from jsonb_array_elements_text(khaki.arr(c, 'photos')) with ordinality z(x, i) where x ~ '^[0-9a-f]{20}$' and i <= 12));
 end $$;
 
 create or replace function khaki.winners_of(r text) returns jsonb language sql stable set search_path = '' as
@@ -130,8 +133,12 @@ begin
     if x = '[]' then x := coalesce(khaki.winners_of((select v->0->>'id' from khaki.docs where k = 'archive')), '[]'); end if;
     return jsonb_build_object('now', khaki.now_ms(), 'status', khaki.status(c), 'round', jsonb_build_object('id', r, 'title', c->'round'->'title', 'endsAt', c->'round'->'endsAt'),
       'counts', jsonb_build_object('mcq', jsonb_array_length(c->'mcq'), 'tf', jsonb_array_length(c->'tf'), 'total', n, 'need', khaki.need(n, (c->>'passPercent')::numeric)),
-      'pass', c->'passPercent', 'perQ', c->'perQ', 'prize', c->'prize', 'about', c->'about', 'items', c->'items',
+      'pass', c->'passPercent', 'perQ', c->'perQ', 'prize', c->'prize', 'about', c->'about', 'items', c->'items', 'photos', coalesce(c->'photos', '[]'),
       'winners', (select coalesce(jsonb_agg(jsonb_build_object('name', y->>'name', 'phone', left(y->>'phone', 4) || '•••' || right(y->>'phone', 3))), '[]') from jsonb_array_elements(x) y where (y->>'shown')::boolean));
+
+  elsif action = 'image' then
+    select data into s from khaki.images where id = b->>'id'; if not found then perform khaki.fail('gone'); end if;
+    return jsonb_build_object('data', s);
 
   elsif action = 'start' then
     perform khaki.limit_hits('s:' || ip, 60, 60);
@@ -206,6 +213,14 @@ begin
     update khaki.docs set v = nx || jsonb_build_object('rev', (c->>'rev')::int + 1, 'round', (c->'round') || jsonb_build_object(
       'title', coalesce(nullif(khaki.txt(x, 'title', 80), ''), 'خولی نوێ'), 'endsAt', khaki.num(x, 'endsAt', 0, 4000000000000, null), 'closed', closing,
       'closedAt', case when closing and not was then to_jsonb(khaki.now_ms()) when closing then c->'round'->'closedAt' end)) where k = 'cfg';
+    -- Pictures no longer used by any product or gallery are dropped.
+    delete from khaki.images g where g.at < now() - interval '1 hour' and not exists (select from khaki.docs, jsonb_array_elements(khaki.arr(v, 'items')) q where k = 'cfg' and q->>'img' = g.id)
+      and not exists (select from khaki.docs where k = 'cfg' and khaki.arr(v, 'photos') ? g.id);
+  when 'admin/addImage' then
+    if length(coalesce(b->>'data', '')) > 700000 or coalesce(b->>'data', '') !~ '^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/]+=*$' then perform khaki.fail('bad_image'); end if;
+    if (select count(*) from khaki.images) >= 80 then perform khaki.fail('too_many_images'); end if;
+    insert into khaki.images (id, data) values (khaki.rid(10), b->>'data') returning id into s;
+    return jsonb_build_object('id', s);
   when 'admin/removePerson' then delete from khaki.people where round = r and phone = b->>'phone';
   when 'admin/newRound' then
     select count(*), count(*) filter (where (done->>'ok')::boolean) into m, t from khaki.people where round = r;
