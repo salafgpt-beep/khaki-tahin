@@ -104,10 +104,8 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .good b{font-size:17px;line-height:1.6}.good small{color:var(--soft);font-size:14px;display:block}.good{--cta:var(--olive);--cta2:var(--olive2)}.good b{font-family:var(--kufi)}.good .pr{color:var(--cta);font-weight:700;font-size:17px;display:block}
 .many .good .meta{padding:12px;}.many .good b{font-size:15px}.many .good .pr{font-size:15.5px}
 .add{width:46px;height:46px;border-radius:14px;border:0;background:var(--cta);color:#fff;display:grid;place-items:center;align-self:end}
-.how{padding:6px 18px}
-.how li{display:flex;gap:14px;align-items:center;padding:14px 0}.how li+li{border-top:1px solid var(--line)}
-.ic{width:44px;height:44px;border-radius:13px;background:var(--tint);color:var(--cta2);display:grid;place-items:center;flex:none}
-.how .ic{display:grid!important}.how li:nth-child(1) .ic{background:#F6DFD9;color:var(--pom)}.how li:nth-child(2) .ic{background:#FBE7C4;color:#8A5712}.how li:nth-child(3) .ic{background:#D9EBE6;color:var(--pine)}.how b{font-family:var(--kufi);display:block;font-size:16px;line-height:1.6}.how span{color:var(--soft);font-size:14.5px;line-height:1.6;display:block}
+.how li{display:grid;grid-template-columns:46px 1fr;align-items:start;padding:16px 0;border-top:1px solid #D9C9AE}
+.how i{font:700 38px/1.2 var(--kufi);color:var(--pine)}.how b{display:block;font:700 18px/1.6 var(--kufi)}.how span{color:var(--soft);font-size:15.5px;line-height:1.6;display:block}
 .ph{width:100%;border-radius:22px;object-fit:cover}
 .lines{padding:4px 18px}
 .lines>*{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;min-height:56px;text-decoration:none}.lines>*+*{border-top:1px solid var(--line)}
@@ -121,7 +119,7 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 <div class="sec"><h2>تەحینەکەمان</h2><button data-to="order">داواکردن</button></div>
 <div class="goods" id="goods"></div>
 <div class="sec"><h2>چۆن بەشداری دەکەیت؟</h2></div>
-<ol class="card how" id="how"></ol>
+<ol class="how" id="how"></ol>
 <img class="ph" src="shelf.webp" alt="ڕیزێک قوتووی تەحینی خاکی لەسەر ڕەفە" style="aspect-ratio:16/9" loading="lazy">
 </section>
 
@@ -189,32 +187,39 @@ body{padding-left:calc(100vw - 500px)}.app{max-width:500px;background:var(--bg);
 .stage{flex:1;display:flex;flex-direction:column;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
 .stage>h2{font-size:24px}
 .push{margin-top:auto;padding-top:24px;display:grid;gap:10px}
-.ask{padding:24px 20px;border-radius:22px}.ask h2{font-size:21px;line-height:1.8}
-.opts{border:0;padding:0;margin:16px 0 0;min-width:0;display:grid;gap:11px}
-.opts label{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;font-size:17.5px;font-weight:600;line-height:1.7;cursor:pointer;position:relative;border-radius:16px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sh);transition:border-color .15s,background .15s}
-.opts label:has(:checked){border-color:var(--cta);background:color-mix(in srgb,var(--cta) 10%,#fff)}
-.opts.two label:nth-of-type(1){--cta:var(--olive);--cta2:var(--olive);--tint:#E6EBD3}.opts.two label:nth-of-type(2){--cta:var(--pom);--cta2:var(--pom);--tint:#F6DFD9}
-.opts.two{grid-template-columns:1fr 1fr}
-.opts.two label{flex-direction:column;justify-content:center;gap:12px;min-height:158px;font:700 26px/1.6 var(--kufi)}
-.opts.two .ic{width:58px;height:58px;border-radius:50%;transition:background .15s,color .15s}.opts.two :checked~.ic{background:var(--cta);color:#fff}
-.intro{height:46dvh;min-height:260px;background:#4A301D url(banner.webp) 26% 60%/cover;border-radius:0 0 30px 30px}
+.ask h2{font-size:27px;line-height:1.7}
+.opts{border:0;padding:0;margin:24px 0 0;min-width:0;display:grid}
+.opts label{display:flex;align-items:center;gap:16px;min-height:68px;padding:12px 4px;font-size:19px;line-height:1.65;cursor:pointer;position:relative;border-bottom:1px solid #D9C9AE;transition:color .15s}
+.opts label:first-of-type{border-top:1px solid #D9C9AE}
+.opts label:has(:checked){color:var(--cta2);font-weight:700}
+.opts.two{grid-template-columns:1fr 1fr;gap:12px}
+.opts.two label,.opts.two label:first-of-type{justify-content:center;min-height:150px;padding:8px;font:700 34px/1.6 var(--kufi);border:1.5px solid #CDB99B;border-radius:4px;background:#FFFEFB}
+.opts.two label:nth-of-type(1){--cta:var(--olive)}.opts.two label:nth-of-type(2){--cta:var(--pom)}
+.opts.two label:has(:checked){background:var(--cta);border-color:var(--cta);color:#fff}
+.intro{height:46dvh;min-height:260px;background:#4A301D url(banner.webp) 26% 60%/cover;border-radius:0}
 .intro.tf{background:#C99B57 url(seeds.webp) center/cover}
 .num{font-family:var(--kufi);color:var(--cta);font-weight:700;font-size:16px}
 .stage>.num+h2{font-size:30px;line-height:1.5}
-.tip{padding:26px 22px;border-radius:22px;border-inline-start:5px solid var(--olive);margin-block:auto}
-.tip .ic{background:#E7EBD9;color:var(--olive);margin-bottom:14px}
-.tip h2{font-size:22px}.tip p{font-size:17.5px;line-height:2;margin-top:8px;white-space:pre-line}
+.tip{border-inline-start:3px solid var(--olive);padding-inline-start:22px;margin-block:auto}
+.tip h2{font-size:27px;color:var(--olive2)}.tip p{font-size:18.5px;line-height:2.05;margin-top:10px;white-space:pre-line}
 .form{display:grid;gap:18px;margin-top:22px}
-.res{text-align:center;padding:28px 20px 24px;border-radius:24px}
-.res .ok{width:72px;height:72px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
-.res h2{font-size:21px}.res h2{color:var(--cta)}.res strong{font-family:var(--kufi);display:block;font-size:60px;line-height:1.35;font-weight:800;color:var(--cta2);margin-top:6px}
-.res>span{color:var(--soft)}
-.rev{display:grid;gap:12px}.rev h2{font-size:20px;margin-top:10px}
-.rv{padding:16px 18px;border-inline-start:5px solid var(--c)}.rv.y{--c:var(--olive)}.rv.n{--c:var(--pom)}
-.rv b{display:block;font:700 16.5px/1.75 var(--kufi);margin-bottom:8px}
-.rv p{display:flex;gap:9px;align-items:flex-start;padding:5px 0}.rv p svg{margin-top:5px}.rv .g{color:var(--olive);font-weight:700}.rv .x{color:var(--pom);font-weight:700}.rv p span{color:var(--soft);font-weight:400}
-.stub{border:2px dashed #CFAE7C;background:#FBF0DC;border-radius:18px;padding:16px;text-align:center}
-.stub b{display:block;font-size:35px;line-height:1.5;letter-spacing:.06em;font-weight:700}.stub p{color:var(--soft);font-size:14.5px}
+.paper{padding-top:26px}
+.label{background:#FFFEFB;text-align:center;padding:0 22px;position:relative;margin-top:46px;box-shadow:0 1px 0 #d9ccb5,0 18px 34px -22px #4a301d80}
+.label::before,.label::after{content:"";display:block;height:11px;margin-inline:-22px;background:linear-gradient(var(--olive) 0 7px,#FFFEFB 7px 9px,var(--olive) 9px 11px)}
+.label::after{transform:scaleY(-1)}
+.label img{width:96px;height:96px;margin:-54px auto 12px;position:relative}
+.label h2{font-size:27px;line-height:1.5}.label p{font-size:16.5px;color:#5B4532}
+.label .score{display:flex;justify-content:center;align-items:baseline;gap:12px;font:700 132px/1.18 var(--kufi);color:var(--olive2);margin:6px 0 2px}.label .score small{font-size:25px;color:var(--cta2)}
+.label footer{border-top:1px solid #2B1D1233;margin-top:18px;padding:14px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#5B4532}
+.label .code{font:700 25px/1.4 NRT,sans-serif;letter-spacing:.05em;color:var(--ink)}
+.keep{font-size:14.5px;color:var(--soft);text-align:center;margin-top:12px}
+.rev{margin-top:38px}.rev>h2{font-size:24px;color:var(--ink)}
+.rev li{display:grid;grid-template-columns:38px 1fr;padding:20px 0 18px;border-bottom:1px solid #D9C9AE}
+.rev i{font:700 30px/1.25 var(--kufi);color:#B99B69;font-style:normal}
+.rev h3{font:400 17.5px/1.75 NRT,Ku,sans-serif}
+.rev li p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font:700 20px/1.7 var(--kufi);color:var(--olive);margin-top:3px}
+.rev s{color:var(--pom);text-decoration-thickness:2px}.rev small{font:400 15px/1.7 NRT,Ku,sans-serif;color:var(--soft)}
+.plain{border:0;background:none;min-height:50px;font-weight:700;color:var(--cta2);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
 </style>
 <div class="app" id="play" hidden></div>
 
@@ -258,7 +263,7 @@ function paintClock() {
   clocks.forEach(({ c, cells }) => { c.hidden = !(open() && S.round.endsAt); cells.forEach((b, i) => { const t = ku(String(v[i]).padStart(2, '0')); if (b.textContent !== t) b.textContent = t; }); });
   if (shownOpen !== open()) paintHome();
 }
-const step3 = (i, a, b) => el('li', {}, el('span', { className: 'ic' }, icon(i)), el('div', {}, el('b', {}, a), el('span', {}, b)));
+const step3 = (i, a, b) => el('li', {}, el('i', {}, ku(i)), el('div', {}, el('b', {}, a), el('span', {}, b)));
 function paintHome() {
   const o = shownOpen = open(), c = S.counts, done = me?.result && me.round === S.round.id;
   each('.rt', o ? 'بەشداری بکە و بچۆ ناو تیروپشک' : S.status === 'empty' ? 'پێشبڕکێی نوێ بەم زووانە' : `${S.round.title} کۆتایی هات`);
@@ -269,8 +274,8 @@ function paintHome() {
     c.mcq ? row('list-checks', 'هەڵبژاردن', `${ku(c.mcq)} پرسیار`) : '', c.tf ? row('check', 'ڕاست و هەڵە', `${ku(c.tf)} پرسیار`) : '',
     S.perQ ? row('clock', 'کاتی هەر پرسیارێک', `${ku(S.perQ)} چرکە`) : '', row('ticket', 'بۆ تیروپشک پێویستە', `${ku(c.need)} وەڵامی ڕاست`), S.prize ? row('gift', 'خەڵات', S.prize) : '',
   ] : [el('p', {}, S.status === 'empty' ? 'پەیجی فەیسبووکمان ببینە بۆ ئاگاداربوونەوە لە کاتی دەستپێکردن.' : 'ئەنجامی تیروپشکەکە لە پەیجی فەیسبووک ڕادەگەیەنرێت، و خولی داهاتوو لێرە دەست پێ دەکات.')]).filter(Boolean));
-  $('how').replaceChildren(step3('user', 'ناو و ژمارەکەت بنووسە', 'هەر ژمارەیەک لە هەر خولێکدا یەک جار'), step3('list-checks', 'وەڵامی پرسیارەکان بدەوە', c.total ? `${ku(c.total)} پرسیارە` : 'پرسیارەکان بەم زووانە دادەنرێن'),
-    step3('gift', 'بچۆ ناو تیروپشکەکەوە', c.total ? `بە ${ku(c.need)} وەڵامی ڕاست یان زیاتر` : 'ئەگەر وەڵامەکانت ڕاست بن'));
+  $('how').replaceChildren(step3(1, 'ناو و ژمارەکەت بنووسە', 'هەر ژمارەیەک لە هەر خولێکدا یەک جار'), step3(2, 'وەڵامی پرسیارەکان بدەوە', c.total ? `${ku(c.total)} پرسیارە` : 'پرسیارەکان بەم زووانە دادەنرێن'),
+    step3(3, 'بچۆ ناو تیروپشکەکەوە', c.total ? `بە ${ku(c.need)} وەڵامی ڕاست یان زیاتر` : 'ئەگەر وەڵامەکانت ڕاست بن'));
   $('about').textContent = S.about;
   $('won').hidden = !S.winners.length;
   $('wonList').replaceChildren(...S.winners.map(w => el('div', {}, el('b', {}, w.name), el('span', { className: 'ltr', style: 'color:var(--soft)' }, w.phone))));
@@ -405,16 +410,16 @@ function step() {
       el('p', { style: 'color:var(--soft);margin-top:6px' }, s.sub, me.perQ ? ` بۆ هەر پرسیارێک ${ku(me.perQ)} چرکەت هەیە.` : ''), el('div', { className: 'push' }, el('button', { className: 'btn', onclick: next }, 'با دەست پێ بکەین')))]);
   } else if (s.kind === 'tip') {
     show([bar('ئامۆژگاری', null, segs), el('div', { className: 'stage' },
-      el('div', { className: 'card tip' }, el('span', { className: 'ic' }, icon('lightbulb')), el('h2', {}, s.t.title || 'ئایا دەزانیت؟'), el('p', {}, s.t.text)),
+      el('div', { className: 'tip' }, el('h2', {}, s.t.title || 'ئایا دەزانیت؟'), el('p', {}, s.t.text)),
       el('div', { className: 'push', style: 'margin:0' }, el('button', { className: 'btn', onclick: next }, 'بەردەوام بوون')))]);
   } else {
     const go = el('button', { className: 'btn', disabled: !(s.q.id in me.answers), onclick: next }, passed + 1 === total ? 'تەواوکردن' : 'دواتر');
     const list = s.kind === 'tf' ? [['ڕاست', true], ['هەڵە', false]] : s.q.opts.map((o, i) => [o, i]);
     const info = el('span', {}, `${ku(s.n)} لە ${ku(s.of)}`);
     cur.dataset.on = '';
-    show([bar(s.title, info, segs), el('div', { className: 'stage' }, el('div', { className: 'card ask' }, el('h2', {}, s.q.q)),
+    show([bar(s.title, info, segs), el('div', { className: 'stage' }, el('div', { className: 'ask' }, el('h2', {}, s.q.q)),
       el('fieldset', { className: 'opts' + (s.kind === 'tf' ? ' two' : ''), 'aria-label': 'وەڵامەکان' }, ...list.map(([t, v]) => el('label', {},
-        el('input', { type: 'radio', name: 'a', checked: me.answers[s.q.id] === v, onchange: () => { me.answers[s.q.id] = v; keep(); go.disabled = false; } }), s.kind === 'tf' ? el('span', { className: 'ic' }, icon(v ? 'check' : 'x', 28)) : dot(), t))),
+        el('input', { type: 'radio', name: 'a', checked: me.answers[s.q.id] === v, onchange: () => { me.answers[s.q.id] = v; keep(); go.disabled = false; } }), s.kind === 'mcq' && dot(), t))),
       el('div', { className: 'push' }, go))]);
     if (me.perQ) {
       me.until ||= now() + me.perQ * 1000; keep();
@@ -435,7 +440,7 @@ function step() {
 
 async function finish(late) {
   $('play').dataset.t = 'done';
-  show(el('div', { className: 'stage' }, el('div', { className: 'card tip' }, el('h2', {}, late ? 'کاتی خولەکە تەواو بوو' : 'تەواو بوو'), el('p', {}, 'وەڵامەکانت دەنێردرێن…'))));
+  show(el('div', { className: 'stage' }, el('div', { className: 'tip' }, el('h2', {}, late ? 'کاتی خولەکە تەواو بوو' : 'تەواو بوو'), el('p', {}, 'وەڵامەکانت دەنێردرێن…'))));
   try {
     me.result = await call('submit', { round: me.round, phone: me.phone, sess: me.sess, answers: me.answers });
     delete me.paper; keep(); show(result());
@@ -455,29 +460,31 @@ async function showResult() {
   try { const n = await call('submit', { round: me.round, phone: me.phone, sess: me.sess }); if (n.review && me) { me.result = n; keep(); if (!$('play').hidden) show(result()); } } catch { /* the score stays on screen */ }
 }
 function reviewList(r) {
-  if (r.later) return el('div', { className: 'card box' }, el('p', {}, 'وەڵامە ڕاستەکان دوای داخستنی خولەکە لێرە دەردەکەون. ئەوکات هەمان پەڕە بکەوە.'));
+  if (r.later) return el('div', { className: 'rev' }, el('p', {}, 'وەڵامە ڕاستەکان دوای داخستنی خولەکە لێرە دەردەکەون. ئەوکات هەمان پەڕە بکەوە.'));
   if (!r.review?.length) return null;
   const say = (q, v) => v == null ? 'وەڵامت نەدایەوە' : q.opts ? q.opts[v] : v ? 'ڕاست' : 'هەڵە';
-  return el('section', { className: 'rev' }, el('h2', {}, 'وەڵامەکانت'), ...r.review.map((q, i) => { const ok = q.mine === q.a; return el('div', { className: 'card rv ' + (ok ? 'y' : 'n') }, el('b', {}, `${ku(i + 1)}. ${q.q}`),
-    el('p', { className: ok ? 'g' : 'x' }, icon(ok ? 'check' : 'x', 19), el('div', {}, el('span', {}, ok ? 'وەڵامەکەت ڕاستە: ' : 'وەڵامی تۆ: '), say(q, q.mine))),
-    !ok && el('p', { className: 'g' }, icon('check', 19), el('div', {}, el('span', {}, 'وەڵامی ڕاست: '), say(q, q.a)))); }));
+  return el('section', { className: 'rev' }, el('h2', {}, 'وەڵامەکانت'), el('ol', {}, ...r.review.map((q, i) => { const ok = q.mine === q.a; return el('li', {}, el('i', {}, ku(i + 1)), el('div', {}, el('h3', {}, q.q),
+    ok ? el('p', { className: 'g' }, say(q, q.a), el('small', {}, 'وەڵامت دروست بوو'))
+      : el('p', {}, q.mine == null ? el('small', {}, 'وەڵامت نەدایەوە') : el('s', { 'aria-label': 'وەڵامی تۆ، هەڵەیە: ' + say(q, q.mine) }, say(q, q.mine)), el('b', { 'aria-label': 'وەڵامی ڕاست: ' + say(q, q.a) }, say(q, q.a))))); })));
 }
 
 function result() {
-  const r = me.result, row = (t, a, b) => el('div', {}, t, el('b', {}, `${ku(a)} لە ${ku(b)}`));
+  const r = me.result;
   const text = `لە پێشبڕکێی تەحینی خۆماڵی خاکی ${ku(r.score)} لە ${ku(r.total)}م هێنا. تۆش خۆت تاقی بکەرەوە:`;
   const url = new URL('./', location.href).href.split('#')[0], share = el('button', { className: 'btn', onclick: async () => {
     try { if (navigator.share) return await navigator.share({ text, url }); } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text + ' ' + url); share.textContent = 'کۆپی کرا، ئێستا بۆ هاوڕێکانتی بنێرە'; }
     catch { share.replaceWith(el('p', {}, text + ' ' + url)); }
   } }, 'هاوبەشی بکە لەگەڵ هاوڕێیان');
-  return [bar('ئەنجام'), el('div', { className: 'stage', style: 'gap:16px' },
-    el('div', { className: 'card res' }, el('span', { className: 'ok' }, icon(r.ok ? 'ticket' : 'check', 34)), el('h2', {}, r.ok ? `پیرۆزە ${r.name}، ناوت چووە تیروپشکەوە` : `سوپاس بۆ بەشداریت، ${r.name}`),
-      el('strong', {}, `${ku(r.score)} لە ${ku(r.total)}`), el('span', {}, r.ok ? 'کۆی گشتی' : `بۆ تیروپشک ${ku(r.need)} وەڵامی ڕاست پێویست بوو. لە خولی داهاتوودا چاوەڕێتین.`)),
-    el('div', { className: 'card lines score' }, r.mt ? row('هەڵبژاردن', r.m, r.mt) : null, r.tt ? row('ڕاست و هەڵە', r.t, r.tt) : null),
-    r.ok ? el('div', { className: 'stub' }, el('p', {}, 'کۆدی بەشداریکردنت'), el('b', { dir: 'ltr' }, r.code), el('p', {}, 'وێنەیەکی ئەم پەڕەیە هەڵبگرە.')) : null,
+  const split = [r.mt && `هەڵبژاردن ${ku(r.m)} لە ${ku(r.mt)}`, r.tt && `ڕاست و هەڵە ${ku(r.t)} لە ${ku(r.tt)}`].filter(Boolean).join('، ');
+  return el('div', { className: 'stage paper' },
+    el('article', { className: 'label' }, el('img', { src: 'logo.webp', alt: '', width: 96, height: 96 }),
+      el('h2', {}, r.name), el('p', {}, r.ok ? 'ناوت چووە تیروپشکەوە' : 'سوپاس بۆ بەشداریت'),
+      el('strong', { className: 'score' }, ku(r.score), el('small', {}, `لە ${ku(r.total)}`)), split && r.mt && r.tt ? el('p', {}, split) : null,
+      r.ok ? el('footer', {}, el('span', {}, 'کۆدی بەشداریکردن'), el('b', { className: 'code', dir: 'ltr' }, r.code)) : el('footer', {}, el('span', {}, `بۆ چوونە ناو تیروپشک ${ku(r.need)} وەڵامی ڕاست پێویست بوو`))),
+    r.ok ? el('p', { className: 'keep' }, 'وێنەی شاشەکە هەڵبگرە تا کۆدەکەت لەدەست نەچێت.') : null,
     reviewList(r),
-    el('div', { className: 'push', style: 'padding-top:4px' }, share, el('button', { className: 'btn line', onclick: home }, 'گەڕانەوە بۆ سەرەتا')))];
+    el('div', { className: 'push' }, share, el('button', { className: 'plain', onclick: home }, 'گەڕانەوە بۆ سەرەتا')));
 }
 refresh();
 </script>
